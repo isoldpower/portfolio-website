@@ -35,7 +35,7 @@ const LocaleOnClick: FC<LocaleOnClickProps> = ({
             aria-pressed={isActive}
             onClick={handleLocaleSelect}
             className={cn(
-                "underline-offset-4 decoration-from-font",
+                "underline-offset-4 decoration-2",
                 isActive && "font-bold underline",
                 className
             )}

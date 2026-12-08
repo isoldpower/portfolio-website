@@ -26,13 +26,15 @@ function IntroLoaderScreen() {
                         <IntroNameLine.TypingCursor />
                     </AnimationComposer>
                 </IntroSceneStep>
-                <IntroNameLine.Word ref={refs.lastWord}>{names.lastName}</IntroNameLine.Word>
-                <AnimationComposer>
-                    <GlossFold />
-                    <IntroNameLine.Gloss labelRef={refs.gloss} slotWidth={view.glossWidth}>
-                        {view.gloss}
-                    </IntroNameLine.Gloss>
-                </AnimationComposer>
+                <IntroNameLine.Anchor>
+                    <IntroNameLine.Word ref={refs.lastWord}>{names.lastName}</IntroNameLine.Word>
+                    <AnimationComposer>
+                        <GlossFold />
+                        <IntroNameLine.Gloss labelRef={refs.gloss} slotWidth={view.glossWidth}>
+                            {view.gloss}
+                        </IntroNameLine.Gloss>
+                    </AnimationComposer>
+                </IntroNameLine.Anchor>
                 <AnimationComposer>
                     <ProgressFade />
                     <IntroProgress progress={view.progress} isVisible={view.step === "load"}>

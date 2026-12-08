@@ -5,9 +5,10 @@
     --breakpoint-md: 50.625rem;
     --breakpoint-lg: 75rem;
 
-    --layer-content: 0;
-    --layer-loader: 10;
-    --layer-effects: 20;
+    --layer-effects: 0;
+    --layer-content: 10;
+    --layer-loader: 20;
+    --layer-intro-effects: 25;
     --layer-header: 30;
     --layer-overlay: 40;
 

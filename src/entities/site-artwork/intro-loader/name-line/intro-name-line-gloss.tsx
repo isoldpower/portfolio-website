@@ -21,8 +21,9 @@ const IntroNameLineGloss: FC<IntroNameLineGlossProps> = ({
         <PlainText
             style={{ ...style, width: slotWidth ?? "auto" }}
             className={cn(
-                "inline-flex overflow-hidden",
-                slotWidth === 0 ? "ml-0 opacity-0" : "ml-7 opacity-100 max-xs:ml-3",
+                "absolute bottom-full left-0 inline-flex overflow-hidden",
+                "mb-[calc(0.5rem-min(7.375rem,9vw)*0.2)] max-xs:mb-[calc(0.25rem-7vw*0.2)]",
+                slotWidth === 0 ? "opacity-0" : "opacity-100",
                 className
             )}
             {...props}

@@ -13,7 +13,7 @@ const JourneyShowcasePlaceholder: FC<JourneyShowcasePlaceholderProps> = ({ child
         <div
             className={cn(
                 "flex aspect-2/1 w-full flex-col items-center justify-center gap-3 text-center",
-                "lg:w-[min(540px,36vw)] lg:gap-5",
+                "lg:gap-5",
                 PIXEL_GRID_CLASS
             )}
         >

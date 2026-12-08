@@ -53,7 +53,6 @@ const START_FADE = [0.003, 0.02] as const;
 const FINISH_FADE = [0.975, 0.995] as const;
 const SHOT_MIX = [0.25, 0.6] as const;
 const FADE_EASE = "power1.inOut";
-const SHADE_OPACITY = 0.6;
 const SHOT_SHIFT = 12;
 const VIEW_DIM = 0.35;
 const SHOT_MARKERS = [0, 1] as const;
@@ -141,7 +140,6 @@ export {
     RUN_SPEED,
     SCORE_DIGITS,
     SCROLL_PER_CAMERA,
-    SHADE_OPACITY,
     SHOT_MARKERS,
     SHOT_MIX,
     SHOT_SHIFT,

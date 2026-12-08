@@ -7,6 +7,9 @@ const REVEAL_MARKERS = {
 
 const MOTION_QUERY = "(prefers-reduced-motion: no-preference)";
 const ENTER_START = "top 88%";
+const ENTER_END = "bottom 12%";
+const OFFSCREEN_START = "top bottom";
+const OFFSCREEN_END = "bottom top";
 const PIXEL_GRID = 4;
 
 const RISE_OFFSET = 28;
@@ -28,6 +31,9 @@ export {
     REVEAL_MARKERS,
     MOTION_QUERY,
     ENTER_START,
+    ENTER_END,
+    OFFSCREEN_START,
+    OFFSCREEN_END,
     PIXEL_GRID,
     RISE_OFFSET,
     RISE_STEPS,

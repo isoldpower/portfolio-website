@@ -43,7 +43,14 @@ const useSectionLabelReveal = ({
         }
     }, [text, typeMs]);
 
+    const isShown = useRef(false);
+
     const reveal = useCallback(() => {
+        if (isShown.current) {
+            return;
+        }
+
+        isShown.current = true;
         setIsRevealed(true);
 
         if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
@@ -56,6 +63,18 @@ const useSectionLabelReveal = ({
         }
     }, [text, typeFrom]);
 
+    const conceal = useCallback(() => {
+        if (!isShown.current) {
+            return;
+        }
+
+        isShown.current = false;
+        clearTimeout(timer.current);
+        setIsRevealed(false);
+        setIsTyping(false);
+        setTypedLength(0);
+    }, []);
+
     useEffect(() => {
         if (!element) {
             return;
@@ -63,19 +82,19 @@ const useSectionLabelReveal = ({
 
         const observer = new IntersectionObserver(([entry]) => {
             if (!entry?.isIntersecting) {
-                return;
+                conceal();
+            } else if (entry.intersectionRatio >= VISIBLE_THRESHOLD) {
+                reveal();
             }
-
-            observer.disconnect();
-            reveal();
-        }, { threshold: VISIBLE_THRESHOLD });
+        }, { threshold: [0, VISIBLE_THRESHOLD] });
 
         observer.observe(element);
         return () => {
             observer.disconnect();
             clearTimeout(timer.current);
+            isShown.current = false;
         };
-    }, [element, reveal]);
+    }, [element, reveal, conceal]);
 
     return { ref, typedLength, isTyping, isRevealed };
 };

@@ -12,7 +12,7 @@ const JourneyProjectInfoDescription: FC<JourneyProjectInfoDescriptionProps> = ({
         <Text
             as="p"
             size="sm"
-            className="m-0 mb-3 leading-[1.6] opacity-85 md:text-[0.8125rem] lg:mb-4.5 lg:leading-[1.7]"
+            className="m-0 mb-3 line-clamp-4 leading-[1.6] opacity-85 md:text-[0.8125rem] lg:mb-4.5 lg:leading-[1.7]"
         >
             {children}
         </Text>

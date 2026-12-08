@@ -92,6 +92,10 @@ const en = {
     },
     contacts: {
         label: "[ 04_contacts ]",
+        island_label: "A rabbit tugging at a carrot stuck in the ground",
+        island_pull: "Help the rabbit pull out the carrot",
+        island_title: "Stuck carrot.",
+        island_done_title: "Got it!",
     },
     footer: {
         copyright: "© {{year}} nikita lapin — built line by line.",

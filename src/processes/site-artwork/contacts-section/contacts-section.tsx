@@ -1,6 +1,9 @@
 import { useTranslation } from "react-i18next";
 
 import { ContactsBody } from "@entities/site-artwork/contacts-body";
+import { ScrollRise } from "@features/site-artwork/scroll-reveal";
+import { AnimationComposer } from "@shared/lib/components";
+import { CarrotIslandScene } from "@widgets/site-artwork/carrot-island-scene";
 import { ContactsList } from "@widgets/site-artwork/contacts-list";
 import { SectionHeading } from "@widgets/site-artwork/section-heading";
 
@@ -20,6 +23,12 @@ function ContactsSection({ contacts }: ContactsSectionProps) {
                 <SectionHeading text={t("contacts.label")} />
             </ContactsBody.Header>
             <ContactsList contacts={contacts} />
+            <AnimationComposer>
+                <ScrollRise />
+                <ContactsBody.Aside>
+                    <CarrotIslandScene />
+                </ContactsBody.Aside>
+            </AnimationComposer>
         </ContactsBody>
     );
 }

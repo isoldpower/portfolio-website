@@ -9,7 +9,7 @@ type ContactsBodyListProps = HTMLAttributes<HTMLElement> & {
 
 const ContactsBodyList: FC<ContactsBodyListProps> = ({ className, children, ...props }) => {
     return (
-        <dl className={cn("col-span-12 m-0 flex flex-col gap-3.5", className)} {...props}>
+        <dl className={cn("col-span-12 m-0 flex flex-col gap-3.5 sm:col-span-7", className)} {...props}>
             {children}
         </dl>
     );

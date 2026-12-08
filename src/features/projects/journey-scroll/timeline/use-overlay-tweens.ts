@@ -1,6 +1,6 @@
 import { useCallback } from "react";
 
-import { FADE_EASE, FINISH_FADE, SHADE_OPACITY, START_FADE } from "../constants.ts";
+import { FADE_EASE, FINISH_FADE, START_FADE } from "../constants.ts";
 
 import type { JourneyTweenBuilder } from "../types.ts";
 
@@ -35,12 +35,6 @@ const useOverlayTweens = (): UseOverlayTweensReturn => {
             selectElements('[data-journey="finish"]'),
             { opacity: 0 },
             { opacity: 1, duration: finishFadeDuration, ease: FADE_EASE },
-            finishFadeAt
-        );
-        timeline.fromTo(
-            selectElements('[data-journey="shade"]'),
-            { opacity: SHADE_OPACITY },
-            { opacity: 0, duration: finishFadeDuration, ease: FADE_EASE },
             finishFadeAt
         );
         timeline.fromTo(

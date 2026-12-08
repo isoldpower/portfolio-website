@@ -95,6 +95,10 @@ const ru: Translation = {
     },
     contacts: {
         label: "[ 04_contacts ]",
+        island_label: "Кролик тянет застрявшую в земле морковку",
+        island_pull: "Помочь кролику вытащить морковку",
+        island_title: "Морковка застряла.",
+        island_done_title: "Вытащил!",
     },
     footer: {
         copyright: "© {{year}} никита лапин — написано строка за строкой.",

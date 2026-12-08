@@ -23,7 +23,7 @@ const JourneyPanelsItem: FC<JourneyPanelsItemProps> = ({
             inert={!isLive}
             className={cn(
                 "absolute inset-0 grid content-start gap-4 opacity-0",
-                "lg:grid-cols-[minmax(0,1fr)_auto] lg:content-center lg:items-center lg:gap-10",
+                "sm:grid-cols-[minmax(0,1fr)_minmax(auto,1fr)] sm:content-center sm:items-center sm:gap-6 lg:gap-10",
                 !isLive && "pointer-events-none"
             )}
             style={{ transform: `translate3d(0, ${String(restOffset)}px, 0)` }}

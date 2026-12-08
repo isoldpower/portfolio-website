@@ -8,6 +8,8 @@ import { SiteHeader } from "@processes/site-artwork/site-header";
 import { AnimationComposer, DefaultGutter } from "@shared/lib/components";
 import { IntroLoader } from "@widgets/site-artwork/intro-loader";
 
+import { EffectsLayer } from "./effects-layer.tsx";
+
 import type { PropsWithChildren } from "react";
 
 
@@ -36,9 +38,9 @@ function GlobalLayout({ children }: Readonly<PropsWithChildren<object>>) {
             <div className="pointer-events-none fixed inset-0 layer-loader">
                 <IntroLoader />
             </div>
-            <div className="pointer-events-none fixed inset-0 layer-effects">
+            <EffectsLayer>
                 <CrtOverlay />
-            </div>
+            </EffectsLayer>
             <VisitorTracking />
         </IntroStageProvider>
     );

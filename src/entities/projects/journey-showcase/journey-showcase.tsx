@@ -41,7 +41,7 @@ const JourneyShowcase: JourneyShowcaseObject = ({ children }) => {
         <figure
             className={cn(
                 "w-[min(296px,100%)] border border-accent bg-background p-2 shadow-[0_12px_40px_#00000040]",
-                "m-0 sm:w-[min(356px,100%)] lg:w-fit",
+                "m-0 sm:w-full sm:max-w-140 sm:justify-self-end",
                 PIXEL_GRID_CLASS
             )}
         >
