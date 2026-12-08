@@ -5,6 +5,7 @@ import { AboutSection } from "@processes/site-artwork/about-section";
 import { ContactsSection } from "@processes/site-artwork/contacts-section";
 import { ExperienceSection } from "@processes/site-artwork/experience-section";
 import { HeroSection } from "@processes/site-artwork/hero-section";
+import { SectionTracking } from "@processes/analytics/section-tracking";
 import { ScrollScene } from "@processes/site-artwork/scroll-scene";
 
 import type { HomePageData } from "@pages/home/types.ts";
@@ -37,6 +38,7 @@ const HomePage: ClientLayoutPage<HomePageData> = ({
                 <ContactsSection contacts={contacts} />
             )}
             <ScrollScene sectionIds={SITE_SECTIONS} />
+            <SectionTracking sectionIds={SITE_SECTIONS} />
         </>
     );
 }

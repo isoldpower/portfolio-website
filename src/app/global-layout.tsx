@@ -1,6 +1,7 @@
 import { useRouterState } from "@tanstack/react-router";
 
 import { IntroReveal, IntroStageProvider } from "@features/site-artwork/intro-loader";
+import { VisitorTracking } from "@processes/analytics/visitor-tracking";
 import { CrtOverlay } from "@processes/site-artwork/crt-overlay";
 import { SiteFooter } from "@processes/site-artwork/site-footer";
 import { SiteHeader } from "@processes/site-artwork/site-header";
@@ -38,6 +39,7 @@ function GlobalLayout({ children }: Readonly<PropsWithChildren<object>>) {
             <div className="pointer-events-none fixed inset-0 layer-effects">
                 <CrtOverlay />
             </div>
+            <VisitorTracking />
         </IntroStageProvider>
     );
 }

@@ -96,6 +96,19 @@ const en = {
     footer: {
         copyright: "© {{year}} nikita lapin — built line by line.",
     },
+    consent: {
+        label: "Analytics consent",
+        message: "// I count visits anonymously to see which sections people read. Allow cookies so return visits and session replays count too?",
+        accept: "[ allow ]",
+        decline: "[ keep anonymous ]",
+        opt_out: "[ opt out ]",
+        notice_trigger: "[ privacy ]",
+        notice_label: "Privacy",
+        notice_text: "// This site uses PostHog to count visits and see which sections people read. Cookies let it recognise return visits. No ads, no data sales, no third-party trackers. Opting out removes the cookies; visits are still counted anonymously, without identifiers.",
+        status_cookies: "> cookies: on",
+        status_cookieless: "> cookies: off · counted anonymously",
+        status_signal: "> Global Privacy Control detected · cookies off",
+    },
     project: {
         kicker: "[ project ]",
         roles: "Roles",
