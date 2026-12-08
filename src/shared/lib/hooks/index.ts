@@ -1,4 +1,5 @@
 export { useBreakpointsMapping } from "./use-breakpoints-mapping.ts";
+export { useChainedArranger } from "./use-chained-arranger.ts";
 export { useDocumentSize } from "./use-document-size.ts";
 export { useInView } from "./use-in-view.ts";
 export { usePrefersReducedMotion } from "./use-prefers-reduced-motion.ts";
