@@ -14,20 +14,33 @@ const useStageFit = (stageRef: RefObject<HTMLElement | null>): void => {
     }, []);
 
     useEffect(() => {
-        const frameElement = stageRef.current?.querySelector<HTMLElement>('[data-journey="frame"]');
-        if (!frameElement) {
+        const stageElement = stageRef.current;
+        const frameElement = stageElement?.querySelector<HTMLElement>('[data-journey="frame"]');
+        const columnElement = stageElement?.closest("section")?.querySelector<HTMLElement>('[data-journey="column"]');
+        if (!stageElement || !frameElement) {
             return undefined;
         }
 
-        const applyFitScale = () => {
-            frameElement.style.setProperty("--journey-fit", String(viewportFitScale()));
-        };
+        const applyStageFit = () => {
+            const stageBounds = stageElement.getBoundingClientRect();
+            const columnBounds = columnElement?.getBoundingClientRect() ?? stageBounds;
 
-        applyFitScale();
-        window.addEventListener("resize", applyFitScale);
+            frameElement.style.setProperty("--journey-fit", String(viewportFitScale()));
+            frameElement.style.setProperty("--journey-inset", String(Math.max(0, columnBounds.left - stageBounds.left)));
+            frameElement.style.setProperty("--journey-inset-end", String(Math.max(0, stageBounds.right - columnBounds.right)));
+        };
+        const resizeObserver = new ResizeObserver(applyStageFit);
+
+        applyStageFit();
+        resizeObserver.observe(stageElement);
+        if (columnElement) {
+            resizeObserver.observe(columnElement);
+        }
+        window.addEventListener("resize", applyStageFit);
 
         return () => {
-            window.removeEventListener("resize", applyFitScale);
+            resizeObserver.disconnect();
+            window.removeEventListener("resize", applyStageFit);
         };
     }, [stageRef, viewportFitScale]);
 };

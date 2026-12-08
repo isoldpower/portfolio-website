@@ -1,20 +1,20 @@
 import { JourneyScene } from "@entities/projects/journey-scene";
 import { JOURNEY_HILLS, MEADOW_SPRITES } from "@entities/projects/visual-map";
-import { useJourneyMeadow } from "@features/projects/journey-scroll";
 import { PixelSprite } from "@shared/ui-toolkit/pixel-sprite";
 
+import type { MeadowItem } from "@features/projects/journey-scroll";
 import type { ReactNode } from "react";
 
 
 interface JourneyMeadowSceneProps {
+    scene: string;
+    meadowItems: readonly MeadowItem[];
     children?: ReactNode;
 }
 
-function JourneyMeadowScene({ children }: JourneyMeadowSceneProps) {
-    const { meadowItems } = useJourneyMeadow();
-
+function JourneyMeadowScene({ scene, meadowItems, children }: JourneyMeadowSceneProps) {
     return (
-        <JourneyScene scene="meadow" isInitiallyVisible>
+        <JourneyScene scene={scene}>
             {children}
             {JOURNEY_HILLS.map((journeyHill) => (
                 <JourneyScene.Hills

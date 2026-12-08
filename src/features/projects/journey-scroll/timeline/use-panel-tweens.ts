@@ -28,13 +28,13 @@ const usePanelTweens = (): UsePanelTweensReturn => {
 
         timeline.fromTo(
             panelElements,
-            { x: PANEL_SHIFT, opacity: 0 },
-            { x: 0, opacity: 1, duration: PANEL_APPROACH, ease: APPROACH_EASE },
+            { y: -PANEL_SHIFT, opacity: 0 },
+            { y: 0, opacity: 1, duration: PANEL_APPROACH, ease: APPROACH_EASE },
             stopHoldStart(stopIndex) - PANEL_APPROACH
         );
         timeline.to(
             panelElements,
-            { x: -PANEL_SHIFT, opacity: 0, duration: departDuration, ease: DEPART_EASE },
+            { y: PANEL_SHIFT, opacity: 0, duration: departDuration, ease: DEPART_EASE },
             stopHoldEnd(stopIndex)
         );
     }, []);

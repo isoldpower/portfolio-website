@@ -1,4 +1,5 @@
 import { cn } from "@shared/lib/utilities";
+
 import { JourneyOverlayNote } from "./overlay/journey-overlay-note.tsx";
 import { JourneyOverlayTitle } from "./overlay/journey-overlay-title.tsx";
 
@@ -27,7 +28,8 @@ const JourneyOverlay: JourneyOverlayObject = ({ kind, isInteractive, children })
             aria-hidden={!isInteractive}
             inert={!isInteractive}
             className={cn(
-                "absolute inset-x-[9.8%] top-67.5 text-center",
+                "absolute top-67.5 right-[calc(var(--journey-inset-end)*1px/var(--journey-fit))]",
+                "left-[calc(var(--journey-inset)*1px/var(--journey-fit))]",
                 kind === "finish" && "opacity-0",
                 !isInteractive && "pointer-events-none"
             )}

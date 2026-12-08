@@ -11,7 +11,8 @@ const JourneyStageFooter: FC<JourneyStageFooterProps> = ({ children }) => {
     return (
         <footer
             className={cn(
-                "absolute inset-x-[9.8%] bottom-3.5 flex items-center justify-end gap-4",
+                "absolute right-[calc(var(--journey-inset-end)*1px/var(--journey-fit))] bottom-3.5",
+                "left-[calc(var(--journey-inset)*1px/var(--journey-fit))] flex items-center justify-end gap-4",
                 "text-xs tracking-[0.5px] whitespace-nowrap sm:justify-between sm:text-[0.8125rem]"
             )}
         >

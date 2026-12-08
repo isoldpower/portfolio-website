@@ -26,7 +26,7 @@ const JourneyPanelsItem: FC<JourneyPanelsItemProps> = ({
                 "lg:grid-cols-[minmax(0,1fr)_auto] lg:content-center lg:items-center lg:gap-10",
                 !isLive && "pointer-events-none"
             )}
-            style={{ transform: `translate3d(${String(restOffset)}px, 0, 0)` }}
+            style={{ transform: `translate3d(0, ${String(restOffset)}px, 0)` }}
         >
             {children}
         </article>

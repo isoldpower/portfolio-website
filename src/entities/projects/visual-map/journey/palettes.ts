@@ -36,16 +36,7 @@ const DIM_CARROT_PALETTE = {
     S: JOURNEY_COLORS.deep
 } as const;
 
-const BURIED_CARROT_PALETTE = {
-    L: JOURNEY_COLORS.blue,
-    H: JOURNEY_COLORS.highlight,
-    O: JOURNEY_COLORS.foreground,
-    S: JOURNEY_COLORS.extrude,
-    D: JOURNEY_COLORS.deep,
-} as const;
-
 export {
-    BURIED_CARROT_PALETTE,
     DIM_CARROT_PALETTE,
     HIGHLIGHTED_FLAG_PALETTE,
     LIT_CARROT_PALETTE,

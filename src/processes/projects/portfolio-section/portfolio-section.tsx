@@ -20,7 +20,7 @@ function PortfolioSection({ journey }: PortfolioSectionProps) {
     return (
         <JourneyProvider journeyStops={journey.stops} skipTargetHref={SKIP_TARGET}>
             <PortfolioBody id="portfolio" className="mt-20 md:mt-24">
-                <PortfolioBody.Header>
+                <PortfolioBody.Header data-journey="column">
                     <SectionHeading text={t("journey.label")} />
                 </PortfolioBody.Header>
                 <PortfolioBody.Stage>

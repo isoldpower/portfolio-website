@@ -14,8 +14,22 @@ interface JourneyState {
 
 type JourneySelector = (selector: string) => Element[];
 
+interface JumpState {
+    index: number;
+    progress: number;
+}
+
+type RabbitPose = "idle" | "run" | "rise" | "fall" | "carrot";
+
+interface FloorLayout {
+    holeCenters: readonly number[];
+    entryLandmarkX: number | null;
+    exitLandmarkX: number | null;
+}
+
 interface JourneyTimelineContext {
     timeline: gsap.core.Timeline;
+    frameElement: HTMLElement;
     selectElements: JourneySelector;
     stopCount: number;
     travelEnd: number;
@@ -49,6 +63,7 @@ interface JourneyContextValue {
 }
 
 export type {
+    FloorLayout,
     JourneyContextValue,
     JourneyPhase,
     JourneyScrollFrame,
@@ -56,7 +71,9 @@ export type {
     JourneyState,
     JourneyTimelineContext,
     JourneyTweenBuilder,
+    JumpState,
     MeadowDecoration,
     MeadowItem,
     MeadowLandmark,
+    RabbitPose,
 };

@@ -1,7 +1,8 @@
+import { cn } from "@shared/lib/utilities";
+
 import { HILL_TILE_WIDTH } from "../../visual-map";
 
 import type { CSSProperties, FC } from "react";
-import {cn} from "@shared/lib/utilities";
 
 
 interface JourneySceneHillsProps {

@@ -3,11 +3,11 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useCallback, useRef } from "react";
 
-import { HEADER_OFFSET } from "../constants.ts";
-import { cameraTravelEnd, pinnedScrollDistance } from "../geometry/journey-geometry.ts";
+import { HEADER_OFFSET, SNAP_DELAY, SNAP_DURATION, SNAP_EASE } from "../constants.ts";
+import { cameraTravelEnd, nearestLanding, pinnedScrollDistance } from "../geometry/journey-geometry.ts";
+import { useJumpTweens } from "./use-jump-tweens.ts";
 import { useOverlayTweens } from "./use-overlay-tweens.ts";
 import { usePanelTweens } from "./use-panel-tweens.ts";
-import { useSceneryTweens } from "./use-scenery-tweens.ts";
 
 import type { JourneyScrollFrame, JourneySelector } from "../types.ts";
 import type { RefObject } from "react";
@@ -18,6 +18,7 @@ gsap.registerPlugin(ScrollTrigger, useGSAP);
 interface UseJourneyTimelineParams {
     stageRef: RefObject<HTMLElement | null>;
     stopCount: number;
+    isReducedMotion: boolean;
     onScroll: (scrollFrame: JourneyScrollFrame) => void;
     onTeardown: () => void;
 }
@@ -27,11 +28,12 @@ type UseJourneyTimelineReturn = RefObject<ScrollTrigger | null>;
 const useJourneyTimeline = ({
     stageRef,
     stopCount,
+    isReducedMotion,
     onScroll,
     onTeardown
 }: UseJourneyTimelineParams): UseJourneyTimelineReturn => {
     const scrollTriggerRef = useRef<ScrollTrigger | null>(null);
-    const addSceneryTweens = useSceneryTweens();
+    const addJumpTweens = useJumpTweens(isReducedMotion);
     const addPanelTweens = usePanelTweens();
     const addOverlayTweens = useOverlayTweens();
 
@@ -56,6 +58,16 @@ const useJourneyTimeline = ({
                 end: `+=${String(pinnedScrollDistance(stopCount))}`,
                 scrub: true,
                 invalidateOnRefresh: true,
+                snap: {
+                    snapTo: (scrollProgress: number, activeTrigger?: ScrollTrigger) => {
+                        const scrollDirection = activeTrigger?.direction ?? 1;
+                        return nearestLanding(scrollProgress * travelEnd, stopCount, scrollDirection) / travelEnd;
+                    },
+                    delay: SNAP_DELAY,
+                    duration: SNAP_DURATION,
+                    ease: SNAP_EASE,
+                    inertia: false,
+                },
                 onUpdate: (activeTrigger) => {
                     onScroll({
                         frameElement,
@@ -66,20 +78,14 @@ const useJourneyTimeline = ({
                 },
             },
         });
-        const timelineContext = { timeline: journeyTimeline, selectElements, stopCount, travelEnd };
+        const timelineContext = { timeline: journeyTimeline, frameElement, selectElements, stopCount, travelEnd };
 
-        journeyTimeline.fromTo(
-            frameElement,
-            { "--journey-cam": 0 },
-            { "--journey-cam": travelEnd, duration: travelEnd },
-            0
-        );
-        addSceneryTweens(timelineContext);
+        addJumpTweens(timelineContext);
         addPanelTweens(timelineContext);
         addOverlayTweens(timelineContext);
 
         return journeyTimeline;
-    }, [stopCount, onScroll, addSceneryTweens, addPanelTweens, addOverlayTweens]);
+    }, [stopCount, onScroll, addJumpTweens, addPanelTweens, addOverlayTweens]);
 
     useGSAP(() => {
         const stageElement = stageRef.current;
