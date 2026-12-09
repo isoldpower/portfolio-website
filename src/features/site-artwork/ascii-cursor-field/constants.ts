@@ -1,3 +1,6 @@
+import type { CursorFieldState } from "./types.ts";
+
+
 const FIELD_RADIUS = 84;
 const FIELD_PUSH = 3;
 
@@ -11,6 +14,16 @@ const MAX_MOTION = 8;
 const MOTION_DECAY = 7;
 const MAX_FRAME_DELTA = 0.05;
 
+const RESTING_FIELD: CursorFieldState = {
+    clientX: 0,
+    clientY: 0,
+    localX: 0,
+    localY: 0,
+    motionX: 0,
+    motionY: 0,
+    intensity: 0,
+};
+
 export {
     ATTACK_RATE,
     FIELD_PUSH,
@@ -21,5 +34,6 @@ export {
     MOTION_DECAY,
     MOTION_GAIN,
     RELEASE_RATE,
+    RESTING_FIELD,
     SETTLE_EPSILON,
 };

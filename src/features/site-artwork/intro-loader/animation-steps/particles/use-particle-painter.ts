@@ -1,4 +1,6 @@
 import { useCallback } from "react";
+import { clamp } from "@shared/lib/utilities";
+
 import {
     PARTICLE_GLYPH_STRIDE,
     PARTICLE_REST_GLYPHS,
@@ -51,7 +53,7 @@ const useParticlePainter = (): UseParticlePainterReturn => {
     }, []);
 
     return useCallback((context, particle, time) => {
-        const progress = Math.min(1, Math.max(0, (time - particle.delay) / PARTICLE_TRAVEL_SHARE));
+        const progress = clamp((time - particle.delay) / PARTICLE_TRAVEL_SHARE, 0, 1);
         const taken = Math.floor(easeInOutQuad(progress) * (particle.stepsX + particle.stepsY));
         const [takenX, takenY] = splitSteps(particle, taken);
         const positionX = particle.sourceX + (particle.targetX - particle.sourceX) * travelledShare(takenX, particle.stepsX, progress);

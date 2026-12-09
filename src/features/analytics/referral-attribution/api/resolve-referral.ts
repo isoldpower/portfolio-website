@@ -1,7 +1,6 @@
 import { createClient } from "@sanity/client";
 import { createServerFn } from "@tanstack/react-start";
-
-import { REFERRAL_CODE_PATTERN } from "../constants.ts";
+import { REFERRAL_CODE_PATTERN, REFERRAL_QUERY } from "../constants.ts";
 
 
 interface ResolveReferralInput {
@@ -12,11 +11,6 @@ interface ResolvedReferral {
     company: string;
     position: string | null;
 }
-
-const REFERRAL_QUERY = `*[_type == "referral" && code == $code][0]{
-    company,
-    "position": coalesce(position, null)
-}`;
 
 const resolveReferral = createServerFn({ method: "POST" })
     .validator((input: ResolveReferralInput): ResolveReferralInput => {
@@ -32,17 +26,20 @@ const resolveReferral = createServerFn({ method: "POST" })
             return null;
         }
 
-        const client = createClient({
-            projectId: import.meta.env.CLIENT_SANITY_PROJECT_ID,
-            dataset: import.meta.env.CLIENT_SANITY_DATASET,
-            apiVersion: import.meta.env.CLIENT_SANITY_API_VERSION,
-            perspective: "published",
-            useCdn: false,
-            token,
-        });
-
         try {
-            return await client.fetch<ResolvedReferral | null>(REFERRAL_QUERY, { code: data.code });
+            const sanityClient = createClient({
+                projectId: import.meta.env.CLIENT_SANITY_PROJECT_ID,
+                dataset: import.meta.env.CLIENT_SANITY_DATASET,
+                apiVersion: import.meta.env.CLIENT_SANITY_API_VERSION,
+                perspective: "published",
+                useCdn: false,
+                token,
+            });
+
+            return await sanityClient.fetch<ResolvedReferral | null>(
+                REFERRAL_QUERY,
+                { code: data.code }
+            );
         } catch {
             return null;
         }

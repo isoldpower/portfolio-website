@@ -1,10 +1,7 @@
-import { useGSAP } from "@gsap/react";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useState } from "react";
 
+import { ScrollTrigger, useGSAP } from "@shared/lib/gsap";
 
-gsap.registerPlugin(ScrollTrigger, useGSAP);
 
 const usePageProgress = (): number => {
     const [percent, setPercent] = useState(0);

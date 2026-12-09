@@ -1,5 +1,7 @@
 import { useCallback, useMemo } from "react";
 
+import { range } from "@shared/lib/utilities";
+
 import { RGBA_CHANNELS, SUPERSAMPLE, SUPERSAMPLE_AXIS } from "../constants.ts";
 
 import type { AsciiCell, AsciiGrid, AsciiLayout } from "../types.ts";
@@ -20,12 +22,8 @@ const useAsciiLayout = (grid: AsciiGrid | null, cell: number): UseAsciiLayoutRet
         const sampleWidth = columns * SUPERSAMPLE;
         const originX = width - columns * cell + cell / 2;
         const originY = (height - rows * cell) / 2 + cell / 2;
-        const columnIndices = Array.from({ length: columns }, (_, index) => {
-            return index;
-        });
-        const rowIndices = Array.from({ length: rows }, (_, index) => {
-            return index;
-        });
+        const columnIndices = range(columns);
+        const rowIndices = range(rows);
 
         return rowIndices.flatMap((row) => {
             const flippedRow = rows - 1 - row;

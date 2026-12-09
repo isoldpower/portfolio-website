@@ -1,5 +1,7 @@
 import { useCallback, useMemo, useRef, useState } from "react";
 
+import { range } from "@shared/lib/utilities";
+
 import { FINISH_FADE, INITIAL_JOURNEY_STATE, START_MIDPOINT, STOP_RANGE } from "../constants.ts";
 import {
     cameraDistanceToStop,
@@ -27,9 +29,7 @@ const useJourneyState = (stopCount: number): UseJourneyStateReturn => {
     const [journeyState, setJourneyState] = useState<JourneyState>(INITIAL_JOURNEY_STATE);
     const currentJourneyState = useRef<JourneyState>(INITIAL_JOURNEY_STATE);
     const stopIndices = useMemo(() => {
-        return Array.from({ length: stopCount }, (_, stopIndex) => {
-            return stopIndex;
-        });
+        return range(stopCount);
     }, [stopCount]);
 
     const nearestStopIndex = useCallback((cameraPosition: number): number => {

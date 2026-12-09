@@ -1,6 +1,9 @@
-import { useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 
 import { POSTHOG_KEY, POSTHOG_OPTIONS } from "./config.ts";
+import { IDLE_POSTHOG_INSTANCE } from "./constants.ts";
+import { usePosthogModule } from "./use-posthog-module.ts";
+import { usePrivacySignal } from "./use-privacy-signal.ts";
 
 import type { PostHog } from "posthog-js";
 
@@ -10,51 +13,65 @@ interface UsePosthogInstanceParams {
 }
 
 interface UsePosthogInstanceReturn {
-    client: PostHog | null;
+    posthogClient: PostHog | null;
     hasPrivacySignal: boolean;
 }
 
-const usePosthogInstance = ({ isConsentRequired }: UsePosthogInstanceParams): UsePosthogInstanceReturn => {
-    const [client, setClient] = useState<PostHog | null>(null);
-    const [hasPrivacySignal, setHasPrivacySignal] = useState(false);
+const usePosthogInstance = ({
+    isConsentRequired
+}: UsePosthogInstanceParams): UsePosthogInstanceReturn => {
+    const posthogSdk = usePosthogModule();
+    const readPrivacySignal = usePrivacySignal();
+    const [instance, setInstance] = useState<UsePosthogInstanceReturn>(IDLE_POSTHOG_INSTANCE);
 
-    useEffect(() => {
-        if (!POSTHOG_KEY) {
-            return;
+    const optInUnrestrictedVisitor = useCallback((
+        posthogClient: PostHog,
+        isOptOutByDefault: boolean
+    ) => {
+        const isUndecided = posthogClient.get_explicit_consent_status() === "pending";
+
+        if (!isOptOutByDefault && isUndecided) {
+            posthogClient.opt_in_capturing({ captureEventName: false });
+        }
+    }, []);
+
+    const startPosthog = useCallback((
+        posthogClient: PostHog,
+        isOptOutByDefault: boolean
+    ): PostHog => {
+        if (posthogClient.__loaded) {
+            return posthogClient;
         }
 
-        let isCurrent = true;
-        const isSignalled = (navigator as Navigator & { globalPrivacyControl?: boolean }).globalPrivacyControl === true;
-
-        const isOptOutByDefault = isConsentRequired || isSignalled;
-
-        import("posthog-js").then(({ default: posthog }) => {
-            const instance = posthog.__loaded
-                ? posthog
-                : posthog.init(POSTHOG_KEY, {
-                    ...POSTHOG_OPTIONS,
-                    opt_out_capturing_by_default: isOptOutByDefault,
-                    loaded: () => {
-                        if (!isOptOutByDefault && posthog.get_explicit_consent_status() === "pending") {
-                            posthog.opt_in_capturing({ captureEventName: false });
-                        }
-                    },
-                }) ?? posthog;
-
-            if (isCurrent) {
-                setHasPrivacySignal(isSignalled);
-                setClient(instance);
-            }
+        posthogClient.init(POSTHOG_KEY, {
+            ...POSTHOG_OPTIONS,
+            opt_out_capturing_by_default: isOptOutByDefault,
+            loaded: () => optInUnrestrictedVisitor(
+                posthogClient,
+                isOptOutByDefault
+            )
         });
 
-        return () => {
-            isCurrent = false;
-        };
-    }, [isConsentRequired]);
+        return posthogClient;
+    }, [optInUnrestrictedVisitor]);
 
-    return useMemo(() => {
-        return { client, hasPrivacySignal };
-    }, [client, hasPrivacySignal]);
+    const connectPosthog = useCallback((loadedSdk: PostHog) => {
+        const hasPrivacySignal = readPrivacySignal();
+        const posthogClient = startPosthog(
+            loadedSdk,
+            isConsentRequired || hasPrivacySignal
+        );
+
+        setInstance({ posthogClient, hasPrivacySignal });
+    }, [isConsentRequired, readPrivacySignal, startPosthog]);
+
+    useEffect(() => {
+        if (posthogSdk) {
+            connectPosthog(posthogSdk);
+        }
+    }, [posthogSdk, connectPosthog]);
+
+    return instance;
 };
 
 export { usePosthogInstance };

@@ -6,7 +6,7 @@ import type { PostHog, Properties } from "posthog-js";
 type AnalyticsConsentStatus = "granted" | "denied" | "pending";
 
 interface UseVisitorChoiceParams {
-    client: PostHog | null;
+    posthogClient: PostHog | null;
     preservedProperties: readonly string[];
 }
 
@@ -17,35 +17,43 @@ interface UseVisitorChoiceReturn {
     decline: () => void;
 }
 
-const useVisitorChoice = ({ client, preservedProperties }: UseVisitorChoiceParams): UseVisitorChoiceReturn => {
+const useVisitorChoice = ({
+    posthogClient,
+    preservedProperties
+}: UseVisitorChoiceParams): UseVisitorChoiceReturn => {
     const [decision, setDecision] = useState<AnalyticsConsentStatus | null>(null);
-    const consentStatus = decision ?? client?.get_explicit_consent_status() ?? null;
-    const isCookieless = client?.has_opted_out_capturing() ?? false;
+    const consentStatus = decision ?? posthogClient?.get_explicit_consent_status() ?? null;
+    const isCookieless = posthogClient?.has_opted_out_capturing() ?? false;
 
-    const switchMode = useCallback((applyChoice: (instance: PostHog) => void) => {
-        if (!client) {
-            return;
-        }
+    const collectPreservedProperties = useCallback((activeClient: PostHog): Properties => {
+        return preservedProperties.reduce<Properties>((properties, propertyKey) => {
+            const propertyValue: unknown = activeClient.get_property(propertyKey);
 
-        const preserved = preservedProperties.reduce<Properties>((properties, key) => {
-            const value: unknown = client.get_property(key);
-            return value === undefined ? properties : { ...properties, [key]: value };
+            return propertyValue === undefined
+                ? properties
+                : { ...properties, [propertyKey]: propertyValue };
         }, {});
+    }, [preservedProperties]);
 
-        applyChoice(client);
-        client.register(preserved);
-    }, [client, preservedProperties]);
+    const switchMode = useCallback((applyChoice: (activeClient: PostHog) => void) => {
+        if (posthogClient) {
+            const preserved = collectPreservedProperties(posthogClient);
+
+            applyChoice(posthogClient);
+            posthogClient.register(preserved);
+        }
+    }, [posthogClient, collectPreservedProperties]);
 
     const accept = useCallback(() => {
-        switchMode((instance) => {
-            instance.opt_in_capturing();
+        switchMode((activeClient) => {
+            activeClient.opt_in_capturing();
         });
         setDecision("granted");
     }, [switchMode]);
 
     const decline = useCallback(() => {
-        switchMode((instance) => {
-            instance.opt_out_capturing();
+        switchMode((activeClient) => {
+            activeClient.opt_out_capturing();
         });
         setDecision("denied");
     }, [switchMode]);

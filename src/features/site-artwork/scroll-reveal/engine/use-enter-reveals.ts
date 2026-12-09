@@ -1,30 +1,30 @@
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useCallback } from "react";
 
+import { gsap } from "@shared/lib/gsap";
+
 import {
-    ENTER_END,
-    ENTER_START,
-    OFFSCREEN_END,
-    OFFSCREEN_START,
     REVEAL_MARKERS,
     RISE_DURATION,
-    RISE_OFFSET,
+    RISE_HIDDEN_STATE,
     RISE_STAGGER,
     RISE_STEPS,
     SCAN_DURATION,
+    SCAN_HIDDEN_STATE,
     SCAN_STEPS,
     STAGGER_DURATION,
+    STAGGER_HIDDEN_STATE,
     STAGGER_INTERVAL,
-    STAGGER_OFFSET,
     STAGGER_STEPS
 } from "../constants.ts";
+import { useReplayBatch } from "./use-replay-batch.ts";
 
 
 type UseEnterRevealsReturn = () => void;
 
 const useEnterReveals = (): UseEnterRevealsReturn => {
-    const riseEffectCallback = useCallback((batch: Element[]) => {
+    const bindReplay = useReplayBatch();
+
+    const playRise = useCallback((batch: Element[]) => {
         gsap.to(batch, {
             autoAlpha: 1,
             y: 0,
@@ -35,7 +35,7 @@ const useEnterReveals = (): UseEnterRevealsReturn => {
         });
     }, []);
 
-    const scanEffectCallback = useCallback((batch: Element[]) => {
+    const playScan = useCallback((batch: Element[]) => {
         gsap.timeline()
             .to(batch, {
                 clipPath: "inset(0% 0% 0% 0%)",
@@ -51,7 +51,7 @@ const useEnterReveals = (): UseEnterRevealsReturn => {
             }, 0);
     }, []);
 
-    const stagerEffectCallback = useCallback((batch: Element[]) => {
+    const playStagger = useCallback((batch: Element[]) => {
         gsap.to(batch, {
             autoAlpha: 1,
             x: 0,
@@ -62,83 +62,29 @@ const useEnterReveals = (): UseEnterRevealsReturn => {
         });
     }, []);
 
-    const bindReplay = useCallback((
-        targets: HTMLElement[],
-        hiddenState: () => gsap.TweenVars,
-        play: (batch: Element[]) => void
-    ) => {
-        const hidden = new Set<Element>(targets);
-
-        const show = (batch: Element[]) => {
-            const pending = batch.filter((element) => {
-                return hidden.delete(element);
-            });
-
-            if (pending.length > 0) {
-                play(pending);
-            }
-        };
-
-        const hide = (batch: Element[]) => {
-            const shown = batch.filter((element) => {
-                return !hidden.has(element);
-            });
-
-            if (shown.length === 0) {
-                return;
-            }
-
-            gsap.killTweensOf(shown);
-            gsap.set(shown, hiddenState());
-            shown.forEach((element) => {
-                hidden.add(element);
-            });
-        };
-
-        gsap.set(targets, hiddenState());
-        ScrollTrigger.batch(targets, {
-            start: ENTER_START,
-            end: ENTER_END,
-            onEnter: show,
-            onEnterBack: show,
-        });
-        ScrollTrigger.batch(targets, {
-            start: OFFSCREEN_START,
-            end: OFFSCREEN_END,
-            onLeave: hide,
-            onLeaveBack: hide,
-        });
-    }, []);
-
     const addRise = useCallback(() => {
         bindReplay(
             gsap.utils.toArray<HTMLElement>(`.${REVEAL_MARKERS.rise}`),
-            () => {
-                return { autoAlpha: 0, y: RISE_OFFSET };
-            },
-            riseEffectCallback
+            RISE_HIDDEN_STATE,
+            playRise
         );
-    }, [bindReplay, riseEffectCallback]);
+    }, [bindReplay, playRise]);
 
     const addScan = useCallback(() => {
-        bindReplay(
-            gsap.utils.toArray<HTMLElement>(`.${REVEAL_MARKERS.scan}`),
-            () => {
-                return { clipPath: "inset(0% 0% 100% 0%)", opacity: 0.4 };
-            },
-            scanEffectCallback
+        bindReplay(gsap.utils.toArray<HTMLElement>(
+            `.${REVEAL_MARKERS.scan}`),
+            SCAN_HIDDEN_STATE,
+            playScan
         );
-    }, [bindReplay, scanEffectCallback]);
+    }, [bindReplay, playScan]);
 
     const addStagger = useCallback(() => {
-        bindReplay(
-            gsap.utils.toArray<HTMLElement>(`.${REVEAL_MARKERS.stagger} > *`),
-            () => {
-                return { autoAlpha: 0, x: STAGGER_OFFSET };
-            },
-            stagerEffectCallback
+        bindReplay(gsap.utils.toArray<HTMLElement>(
+            `.${REVEAL_MARKERS.stagger} > *`),
+            STAGGER_HIDDEN_STATE,
+            playStagger
         );
-    }, [bindReplay, stagerEffectCallback]);
+    }, [bindReplay, playStagger]);
 
     return useCallback(() => {
         addRise();

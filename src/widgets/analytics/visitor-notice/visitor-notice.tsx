@@ -7,7 +7,7 @@ import { useAnalytics } from "@features/analytics/posthog-client";
 
 function VisitorNotice() {
     const { t } = useTranslation();
-    const { client, hasPrivacySignal, consentStatus, isCookieless, accept, decline } = useAnalytics();
+    const { posthogClient, hasPrivacySignal, consentStatus, isCookieless, accept, decline } = useAnalytics();
     const isSignalOnly = hasPrivacySignal && consentStatus !== "granted";
 
     return (
@@ -15,14 +15,14 @@ function VisitorNotice() {
             <VisitorNoticeBody.Trigger>{t("consent.notice_trigger")}</VisitorNoticeBody.Trigger>
             <VisitorNoticeBody.Content label={t("consent.notice_label")}>
                 <VisitorNoticeBody.Text>{t("consent.notice_text")}</VisitorNoticeBody.Text>
-                {client && (
+                {posthogClient && (
                     <VisitorNoticeBody.Status>
                         {isSignalOnly
                             ? t("consent.status_signal")
                             : t(isCookieless ? "consent.status_cookieless" : "consent.status_cookies")}
                     </VisitorNoticeBody.Status>
                 )}
-                {client && (
+                {posthogClient && (
                     <VisitorChoice.Actions>
                         {isCookieless ? (
                             <VisitorChoice.Action isPrimary onClick={accept}>

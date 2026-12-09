@@ -6,7 +6,9 @@ function RuleDraw() {
     return (
         <RegisterAnimation
             id="rule-draw"
-            className={cn("transition-[clip-path] duration-900 ease-[steps(40,end)] motion-reduce:transition-none")}
+            className={cn(
+                "transition-[clip-path] duration-900 ease-[steps(40,end)] motion-reduce:transition-none"
+            )}
         />
     );
 }

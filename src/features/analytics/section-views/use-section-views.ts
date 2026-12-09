@@ -1,10 +1,7 @@
-import { useEffect, useEffectEvent } from "react";
+import { useCallback, useEffect, useEffectEvent } from "react";
 
+import { VIEW_SHARE, VIEW_THRESHOLDS } from "./constants.ts";
 
-const VIEW_SHARE = 0.5;
-const VIEW_THRESHOLDS = Array.from({ length: 21 }, (_, step) => {
-    return step / 20;
-});
 
 interface UseSectionViewsParams {
     sectionIds: readonly string[];
@@ -15,43 +12,55 @@ interface UseSectionViewsParams {
 const useSectionViews = ({ sectionIds, isEnabled, onView }: UseSectionViewsParams): void => {
     const reportView = useEffectEvent(onView);
 
-    useEffect(() => {
-        if (!isEnabled) {
-            return;
-        }
+    const isViewed = useCallback((entry: IntersectionObserverEntry): boolean => {
+        const viewportHeight = entry.rootBounds?.height ?? window.innerHeight;
 
-        const isViewed = (entry: IntersectionObserverEntry) => {
-            const viewportHeight = entry.rootBounds?.height ?? window.innerHeight;
-            return entry.isIntersecting && (
-                entry.intersectionRatio >= VIEW_SHARE ||
-                entry.intersectionRect.height >= viewportHeight * VIEW_SHARE
-            );
-        };
+        return entry.isIntersecting && (
+            entry.intersectionRatio >= VIEW_SHARE ||
+            entry.intersectionRect.height >= viewportHeight * VIEW_SHARE
+        );
+    }, []);
 
-        const observer = new IntersectionObserver((entries) => {
-            entries
-                .filter(isViewed)
-                .forEach((entry) => {
-                    observer.unobserve(entry.target);
-                    reportView(entry.target.id, sectionIds.indexOf(entry.target.id));
-                });
-        }, { threshold: VIEW_THRESHOLDS });
-
-        sectionIds
+    const findSections = useCallback((): HTMLElement[] => {
+        return sectionIds
             .map((sectionId) => {
                 return document.getElementById(sectionId);
             })
             .filter((section): section is HTMLElement => {
                 return section !== null;
-            })
-            .forEach((section) => {
-                observer.observe(section);
             });
+    }, [sectionIds]);
+
+    const createViewObserver = useCallback((onViewed: (section: Element) => void): IntersectionObserver => {
+        const viewObserver = new IntersectionObserver((entries) => {
+            entries
+                .filter(isViewed)
+                .forEach((entry) => {
+                    viewObserver.unobserve(entry.target);
+                    onViewed(entry.target);
+                });
+        }, { threshold: VIEW_THRESHOLDS });
+
+        return viewObserver;
+    }, [isViewed]);
+
+    useEffect(() => {
+        if (!isEnabled) {
+            return undefined;
+        }
+
+        const viewObserver = createViewObserver((section) => {
+            reportView(section.id, sectionIds.indexOf(section.id));
+        });
+
+        findSections().forEach((section) => {
+            viewObserver.observe(section);
+        });
 
         return () => {
-            observer.disconnect();
+            viewObserver.disconnect();
         };
-    }, [sectionIds, isEnabled]);
+    }, [sectionIds, isEnabled, createViewObserver, findSections]);
 };
 
 export { useSectionViews };

@@ -1,5 +1,7 @@
 import { useCallback, useState } from "react";
 
+import { useIntersectionRef } from "./use-intersection-ref.ts";
+
 import type { RefCallback } from "react";
 
 
@@ -12,27 +14,19 @@ interface UseInViewReturn<TElement extends Element> {
     isInView: boolean | null;
 }
 
-function useInView<TElement extends Element>({ rootMargin = "0px" }: UseInViewOptions = {}): UseInViewReturn<TElement> {
+const useInView = <TElement extends Element>({
+    rootMargin = "0px"
+}: UseInViewOptions = {}): UseInViewReturn<TElement> => {
     const [isInView, setIsInView] = useState<boolean | null>(null);
 
-    const ref = useCallback<RefCallback<TElement>>((element) => {
-        if (element === null) {
-            return undefined;
-        }
+    const trackIntersection = useCallback((entry: IntersectionObserverEntry) => {
+        setIsInView(entry.isIntersecting);
+    }, []);
 
-        const observer = new IntersectionObserver(([entry]) => {
-            setIsInView(entry?.isIntersecting ?? false);
-        }, { rootMargin });
-
-        observer.observe(element);
-
-        return () => {
-            observer.disconnect();
-        };
-    }, [rootMargin]);
+    const ref = useIntersectionRef<TElement>({ onChange: trackIntersection, rootMargin });
 
     return { ref, isInView };
-}
+};
 
 export { useInView };
 export type { UseInViewOptions, UseInViewReturn };

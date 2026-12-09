@@ -1,5 +1,7 @@
 import { useCallback, useEffect, useState } from "react";
 
+import { range } from "@shared/lib/utilities";
+
 import {
     CELLS_PER_SIDE,
     NOISE_SEED,
@@ -46,9 +48,7 @@ const useNoiseTile = (): UseNoiseTileReturn => {
 
     const generateCells = useCallback((): NoiseCell[] => {
         const random = createRandom();
-        const axis = Array.from({ length: CELLS_PER_SIDE }, (_, index) => {
-            return index;
-        });
+        const axis = range(CELLS_PER_SIDE);
 
         return axis
             .flatMap((row) => {

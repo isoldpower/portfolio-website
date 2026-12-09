@@ -1,48 +1,67 @@
 import { useCallback, useEffect } from "react";
 
+import { clamp } from "@shared/lib/utilities";
+
 import { HEADER_OFFSET, MIN_STAGE_FIT, STAGE_HEIGHT } from "../constants.ts";
 
 import type { RefObject } from "react";
 
 
+interface StageFitElements {
+    stageElement: HTMLElement;
+    frameElement: HTMLElement;
+    columnElement: HTMLElement | null;
+}
+
 const useStageFit = (stageRef: RefObject<HTMLElement | null>): void => {
     const viewportFitScale = useCallback((): number => {
-        return Math.min(
-            1,
-            Math.max(MIN_STAGE_FIT, (window.innerHeight - HEADER_OFFSET) / STAGE_HEIGHT)
-        );
+        return clamp((window.innerHeight - HEADER_OFFSET) / STAGE_HEIGHT, MIN_STAGE_FIT, 1);
     }, []);
 
-    useEffect(() => {
+    const findFitElements = useCallback((): StageFitElements | null => {
         const stageElement = stageRef.current;
         const frameElement = stageElement?.querySelector<HTMLElement>('[data-journey="frame"]');
-        const columnElement = stageElement?.closest("section")?.querySelector<HTMLElement>('[data-journey="column"]');
         if (!stageElement || !frameElement) {
+            return null;
+        }
+
+        const columnElement = stageElement.closest("section")?.querySelector<HTMLElement>('[data-journey="column"]') ?? null;
+
+        return { stageElement, frameElement, columnElement };
+    }, [stageRef]);
+
+    const applyStageFit = useCallback(({ stageElement, frameElement, columnElement }: StageFitElements) => {
+        const stageBounds = stageElement.getBoundingClientRect();
+        const columnBounds = columnElement?.getBoundingClientRect() ?? stageBounds;
+
+        frameElement.style.setProperty("--journey-fit", String(viewportFitScale()));
+        frameElement.style.setProperty("--journey-inset", String(Math.max(0, columnBounds.left - stageBounds.left)));
+        frameElement.style.setProperty("--journey-inset-end", String(Math.max(0, stageBounds.right - columnBounds.right)));
+    }, [viewportFitScale]);
+
+    useEffect(() => {
+        const fitElements = findFitElements();
+        if (!fitElements) {
             return undefined;
         }
 
-        const applyStageFit = () => {
-            const stageBounds = stageElement.getBoundingClientRect();
-            const columnBounds = columnElement?.getBoundingClientRect() ?? stageBounds;
-
-            frameElement.style.setProperty("--journey-fit", String(viewportFitScale()));
-            frameElement.style.setProperty("--journey-inset", String(Math.max(0, columnBounds.left - stageBounds.left)));
-            frameElement.style.setProperty("--journey-inset-end", String(Math.max(0, stageBounds.right - columnBounds.right)));
+        const refitStage = () => {
+            applyStageFit(fitElements);
         };
-        const resizeObserver = new ResizeObserver(applyStageFit);
+        const resizeObserver = new ResizeObserver(refitStage);
 
-        applyStageFit();
-        resizeObserver.observe(stageElement);
-        if (columnElement) {
-            resizeObserver.observe(columnElement);
+        refitStage();
+        resizeObserver.observe(fitElements.stageElement);
+        if (fitElements.columnElement) {
+            resizeObserver.observe(fitElements.columnElement);
         }
-        window.addEventListener("resize", applyStageFit);
+        window.addEventListener("resize", refitStage);
 
         return () => {
             resizeObserver.disconnect();
-            window.removeEventListener("resize", applyStageFit);
+            window.removeEventListener("resize", refitStage);
         };
-    }, [stageRef, viewportFitScale]);
+    }, [findFitElements, applyStageFit]);
 };
 
 export { useStageFit };

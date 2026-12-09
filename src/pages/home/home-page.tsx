@@ -7,6 +7,7 @@ import { ExperienceSection } from "@processes/site-artwork/experience-section";
 import { HeroSection } from "@processes/site-artwork/hero-section";
 import { SectionTracking } from "@processes/analytics/section-tracking";
 import { ScrollScene } from "@processes/site-artwork/scroll-scene";
+import { ShowWhen } from "@shared/lib/components";
 
 import type { HomePageData } from "@pages/home/types.ts";
 import type { ClientLayoutPage } from "@shared/lib/types";
@@ -22,21 +23,21 @@ const HomePage: ClientLayoutPage<HomePageData> = ({
     return (
         <>
             <HeroSection />
-            {about && (
-                <AboutSection profile={about} />
-            )}
-            {experience && (
-                <ExperienceSection section={experience} />
-            )}
-            {journey.stops.length > 0 && (
+            <ShowWhen when={about}>
+                {(about) => <AboutSection profile={about} />}
+            </ShowWhen>
+            <ShowWhen when={experience}>
+                {(experience) => <ExperienceSection section={experience} />}
+            </ShowWhen>
+            <ShowWhen when={journey.stops.length > 0}>
                 <PortfolioSection journey={journey} />
-            )}
-            {projects.length > 0 && (
+            </ShowWhen>
+            <ShowWhen when={projects.length > 0}>
                 <ProjectBrowserSection projects={projects} />
-            )}
-            {contacts.length > 0 && (
+            </ShowWhen>
+            <ShowWhen when={contacts.length > 0}>
                 <ContactsSection contacts={contacts} />
-            )}
+            </ShowWhen>
             <ScrollScene sectionIds={SITE_SECTIONS} />
             <SectionTracking sectionIds={SITE_SECTIONS} />
         </>

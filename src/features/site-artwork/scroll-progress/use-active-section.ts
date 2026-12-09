@@ -1,12 +1,9 @@
-import { useGSAP } from "@gsap/react";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useCallback, useState } from "react";
+
+import { ScrollTrigger, useGSAP } from "@shared/lib/gsap";
 
 import { SECTION_LINE } from "./constants.ts";
 
-
-gsap.registerPlugin(ScrollTrigger, useGSAP);
 
 interface UseActiveSectionReturn {
     activeIndex: number;

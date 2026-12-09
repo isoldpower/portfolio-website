@@ -5,7 +5,7 @@ import type { PostHog } from "posthog-js";
 
 
 interface AnalyticsContextValue {
-    client: PostHog | null;
+    posthogClient: PostHog | null;
     isConsentRequired: boolean;
     hasPrivacySignal: boolean;
     consentStatus: AnalyticsConsentStatus | null;
@@ -15,7 +15,7 @@ interface AnalyticsContextValue {
 }
 
 const AnalyticsContext = createContext<AnalyticsContextValue>({
-    client: null,
+    posthogClient: null,
     isConsentRequired: true,
     hasPrivacySignal: false,
     consentStatus: null,

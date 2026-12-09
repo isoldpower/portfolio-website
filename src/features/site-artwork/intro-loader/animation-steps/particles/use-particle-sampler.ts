@@ -1,5 +1,7 @@
 import { useCallback } from "react";
 
+import { range } from "@shared/lib/utilities";
+
 import {
     CHANNEL_MAX,
     PARTICLE_LEVEL_THRESHOLDS,
@@ -110,12 +112,8 @@ const useParticleSampler = (): UseParticleSamplerReturn => {
 
     const sampleParticles = useCallback((group: ParticleGroup, { columns, rows, pixels }: Thumbnail): Particle[] => {
         const cell = Math.max(PARTICLE_MIN_CELL, group.destination.width / columns);
-        const columnIndices = Array.from({ length: columns }, (_, index) => {
-            return index;
-        });
-        const rowIndices = Array.from({ length: rows }, (_, index) => {
-            return index;
-        });
+        const columnIndices = range(columns);
+        const rowIndices = range(rows);
 
         return rowIndices
             .flatMap((row) => columnIndices.map((column) => {

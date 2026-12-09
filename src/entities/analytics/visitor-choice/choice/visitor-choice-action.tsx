@@ -17,10 +17,15 @@ const VisitorChoiceAction: FC<VisitorChoiceActionProps> = ({
     return (
         <button
             type="button"
-            className={cn("cursor-pointer border-none bg-transparent p-0 py-1 text-left", className)}
+            className={cn(
+                "cursor-pointer border-none bg-transparent p-0 py-1 text-left",
+                className
+            )}
             {...props}
         >
-            <Text family="mono" size="sm" tone={isPrimary ? "highlight" : "muted"}>{children}</Text>
+            <Text family="mono" size="sm" tone={isPrimary ? "highlight" : "muted"}>
+                {children}
+            </Text>
         </button>
     );
 };

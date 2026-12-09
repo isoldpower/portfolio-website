@@ -1,30 +1,19 @@
 import { useCallback } from "react";
 
+import { range } from "@shared/lib/utilities";
+
 import {
-    APEX_POINT,
-    BURROW_POINT,
-    DIVE_EASE,
-    EMERGE_EASE,
+    DIG_TWEENS,
     EMERGE_POINT,
-    HOP_RISE_EASE,
-    LEAP_APEX_POINT,
-    TAKEOFF_POINT,
-    TRAVEL_LENGTH,
-    TUNNEL_EASE
+    FLOOR_TWEEN,
+    HOP_TWEENS,
+    RUN_LEG,
+    TRAVEL_LENGTH
 } from "../constants.ts";
 import { cameraTravelEnd, jumpEnd, jumpStart, runDistanceAt, stopHoldEnd, stopHoldStart } from "../geometry/journey-geometry.ts";
 
-import type { JourneyTimelineContext, JourneyTweenBuilder } from "../types.ts";
+import type { JourneyTimelineContext, JourneyTweenBuilder, JumpVariableTween } from "../types.ts";
 
-
-interface JumpVariableTween {
-    variable: string;
-    from: number;
-    to: number;
-    span: readonly [number, number];
-    ease: string;
-    isFirst: boolean;
-}
 
 type UseJumpTweensReturn = JourneyTweenBuilder;
 
@@ -52,7 +41,7 @@ const useJumpTweens = (isReducedMotion: boolean): UseJumpTweensReturn => {
     const addRun = useCallback((timelineContext: JourneyTimelineContext, jumpIndex: number) => {
         const legStart = jumpStart(jumpIndex);
 
-        addCameraRun(timelineContext, legStart, legStart + BURROW_POINT * TRAVEL_LENGTH, jumpIndex === 0);
+        addCameraRun(timelineContext, legStart, legStart + RUN_LEG, jumpIndex === 0);
         addCameraRun(timelineContext, legStart + EMERGE_POINT * TRAVEL_LENGTH, jumpEnd(jumpIndex), false);
         if (jumpIndex < timelineContext.stopCount) {
             addCameraRun(timelineContext, stopHoldStart(jumpIndex), stopHoldEnd(jumpIndex), false);
@@ -85,70 +74,24 @@ const useJumpTweens = (isReducedMotion: boolean): UseJumpTweensReturn => {
 
     const addTunnel = useCallback((timelineContext: JourneyTimelineContext, jumpIndex: number) => {
         addJumpVariable(timelineContext, jumpIndex, {
-            variable: "--journey-floor",
-            from: jumpIndex,
-            to: jumpIndex + 1,
-            span: [BURROW_POINT, EMERGE_POINT],
-            ease: isReducedMotion ? "none" : TUNNEL_EASE,
-            isFirst: true,
+            ...FLOOR_TWEEN,
+            from: FLOOR_TWEEN.from + jumpIndex,
+            to: FLOOR_TWEEN.to + jumpIndex,
+            ease: isReducedMotion ? "none" : FLOOR_TWEEN.ease,
         });
-        addJumpVariable(timelineContext, jumpIndex, {
-            variable: "--journey-dig",
-            from: 0,
-            to: 1,
-            span: [APEX_POINT, BURROW_POINT],
-            ease: DIVE_EASE,
-            isFirst: true,
-        });
-        addJumpVariable(timelineContext, jumpIndex, {
-            variable: "--journey-dig",
-            from: 1,
-            to: 0,
-            span: [EMERGE_POINT, LEAP_APEX_POINT],
-            ease: EMERGE_EASE,
-            isFirst: false,
+        DIG_TWEENS.forEach((digTween) => {
+            addJumpVariable(timelineContext, jumpIndex, digTween);
         });
     }, [isReducedMotion, addJumpVariable]);
 
     const addHop = useCallback((timelineContext: JourneyTimelineContext, jumpIndex: number) => {
-        addJumpVariable(timelineContext, jumpIndex, {
-            variable: "--journey-hop",
-            from: 0,
-            to: 1,
-            span: [TAKEOFF_POINT, APEX_POINT],
-            ease: HOP_RISE_EASE,
-            isFirst: true,
-        });
-        addJumpVariable(timelineContext, jumpIndex, {
-            variable: "--journey-hop",
-            from: 1,
-            to: 0,
-            span: [APEX_POINT, BURROW_POINT],
-            ease: DIVE_EASE,
-            isFirst: false,
-        });
-        addJumpVariable(timelineContext, jumpIndex, {
-            variable: "--journey-hop",
-            from: 0,
-            to: 1,
-            span: [EMERGE_POINT, LEAP_APEX_POINT],
-            ease: HOP_RISE_EASE,
-            isFirst: false,
-        });
-        addJumpVariable(timelineContext, jumpIndex, {
-            variable: "--journey-hop",
-            from: 1,
-            to: 0,
-            span: [LEAP_APEX_POINT, 1],
-            ease: DIVE_EASE,
-            isFirst: false,
+        HOP_TWEENS.forEach((hopTween) => {
+            addJumpVariable(timelineContext, jumpIndex, hopTween);
         });
     }, [addJumpVariable]);
 
     return useCallback((timelineContext) => {
-        Array.from({ length: timelineContext.stopCount + 1 }, (_, jumpIndex) => {
-            return jumpIndex;
-        }).forEach((jumpIndex) => {
+        range(timelineContext.stopCount + 1).forEach((jumpIndex) => {
             addRun(timelineContext, jumpIndex);
             addTunnel(timelineContext, jumpIndex);
             if (!isReducedMotion) {

@@ -1,4 +1,4 @@
-import type { JourneyState, MeadowDecoration, MeadowLandmark } from "./types.ts";
+import type { JourneyState, JumpVariableTween, MeadowDecoration, MeadowItem, MeadowLandmark } from "./types.ts";
 
 
 const TRAVEL_LENGTH = 1200;
@@ -35,6 +35,29 @@ const FORWARD_LANDING_SPLIT = 0.3;
 const BACKWARD_LANDING_SPLIT = 0.7;
 const FINISH_RUN = 360;
 const FINISH_TOLERANCE = 4;
+const RUN_LEG = BURROW_POINT * TRAVEL_LENGTH;
+const LEAP_START = EMERGE_POINT * TRAVEL_LENGTH;
+
+const FLOOR_TWEEN: JumpVariableTween = {
+    variable: "--journey-floor",
+    from: 0,
+    to: 1,
+    span: [BURROW_POINT, EMERGE_POINT],
+    ease: TUNNEL_EASE,
+    isFirst: true,
+};
+
+const DIG_TWEENS: readonly JumpVariableTween[] = [
+    { variable: "--journey-dig", from: 0, to: 1, span: [APEX_POINT, BURROW_POINT], ease: DIVE_EASE, isFirst: true },
+    { variable: "--journey-dig", from: 1, to: 0, span: [EMERGE_POINT, LEAP_APEX_POINT], ease: EMERGE_EASE, isFirst: false },
+];
+
+const HOP_TWEENS: readonly JumpVariableTween[] = [
+    { variable: "--journey-hop", from: 0, to: 1, span: [TAKEOFF_POINT, APEX_POINT], ease: HOP_RISE_EASE, isFirst: true },
+    { variable: "--journey-hop", from: 1, to: 0, span: [APEX_POINT, BURROW_POINT], ease: DIVE_EASE, isFirst: false },
+    { variable: "--journey-hop", from: 0, to: 1, span: [EMERGE_POINT, LEAP_APEX_POINT], ease: HOP_RISE_EASE, isFirst: false },
+    { variable: "--journey-hop", from: 1, to: 0, span: [LEAP_APEX_POINT, 1], ease: DIVE_EASE, isFirst: false },
+];
 
 const RUN_FRAME_LENGTH = 43;
 const RUN_FRAME_COUNT = 6;
@@ -44,9 +67,18 @@ const RISE_FRAME = 1;
 const FALL_FRAME = 3;
 const HOP_FRAME = 1;
 const HOP_CYCLE = 3;
-const SNAP_DELAY = 0.15;
-const SNAP_DURATION = { min: 0.2, max: 0.6 } as const;
-const SNAP_EASE = "power1.inOut";
+const TIMELINE_DEFAULTS = { ease: "none" } as const;
+const PIN_SETTINGS = {
+    pin: true,
+    scrub: true,
+    invalidateOnRefresh: true,
+} as const;
+const SNAP_SETTINGS = {
+    delay: 0.15,
+    duration: { min: 0.2, max: 0.6 },
+    ease: "power1.inOut",
+    inertia: false,
+} as const;
 const LANDING_OVERSHOOT = 8;
 
 const START_FADE = [0.003, 0.02] as const;
@@ -85,6 +117,19 @@ const MEADOW_FINISH_LANDMARKS: readonly MeadowLandmark[] = [
     { key: "finish", spriteName: "finish", worldX: 252 },
 ];
 
+const MEADOW_START_ITEMS: readonly MeadowItem[] = [
+    ...MEADOW_REPEATS.flatMap((repeatIndex) => {
+        return MEADOW_DECORATIONS.map(([spriteName, offsetX], decorationOrder) => {
+            return {
+                key: `${spriteName}-${String(repeatIndex)}-${String(decorationOrder)}`,
+                spriteName,
+                worldX: repeatIndex * MEADOW_REPEAT + offsetX,
+            };
+        });
+    }),
+    ...MEADOW_START_LANDMARKS,
+];
+
 const SCORE_DIGITS = 5;
 const ORDER_DIGITS = 2;
 const PERCENT = 100;
@@ -97,6 +142,7 @@ export {
     BURROW_POINT,
     DEPART_EASE,
     DIG_DEPTH,
+    DIG_TWEENS,
     DIVE_EASE,
     EMERGE_EASE,
     EMERGE_POINT,
@@ -109,6 +155,7 @@ export {
     FINISH_RUN,
     FINISH_TOLERANCE,
     FLOOR_HEIGHT,
+    FLOOR_TWEEN,
     FORWARD_LANDING_SPLIT,
     HEADER_OFFSET,
     HOLD_LENGTH,
@@ -116,41 +163,45 @@ export {
     HOP_FRAME,
     HOP_HEIGHT,
     HOP_RISE_EASE,
+    HOP_TWEENS,
     INITIAL_JOURNEY_STATE,
     LANDING_OVERSHOOT,
     LEAP_APEX_POINT,
     LEAP_DISTANCE,
+    LEAP_START,
     MEADOW_DECORATIONS,
     MEADOW_FINISH_LANDMARKS,
     MEADOW_REPEAT,
     MEADOW_REPEATS,
     MEADOW_START_LANDMARKS,
+    MEADOW_START_ITEMS,
     MIN_STAGE_FIT,
     ORDER_DIGITS,
     PANEL_APPROACH,
     PANEL_DEPART,
     PANEL_SHIFT,
     PERCENT,
+    PIN_SETTINGS,
     RABBIT_CENTER,
     RISE_FRAME,
     RUN_FRAME_COUNT,
     RUN_FRAME_LENGTH,
     RUN_FRAME_WIDTH,
     RUN_IDLE_MS,
+    RUN_LEG,
     RUN_SPEED,
     SCORE_DIGITS,
     SCROLL_PER_CAMERA,
     SHOT_MARKERS,
     SHOT_MIX,
     SHOT_SHIFT,
-    SNAP_DELAY,
-    SNAP_DURATION,
-    SNAP_EASE,
+    SNAP_SETTINGS,
     STAGE_HEIGHT,
     START_FADE,
     START_MIDPOINT,
     STOP_RANGE,
     TAKEOFF_POINT,
+    TIMELINE_DEFAULTS,
     TOWER_HEADROOM,
     TRAVEL_LENGTH,
     TUNNEL_EASE,

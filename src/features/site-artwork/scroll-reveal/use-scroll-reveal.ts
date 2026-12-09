@@ -1,12 +1,9 @@
-import gsap from "gsap";
-import { useGSAP } from "@gsap/react";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { gsap, useGSAP } from "@shared/lib/gsap";
+
 import { MOTION_QUERY } from "./constants.ts";
 import { useEnterReveals } from "./engine/use-enter-reveals.ts";
 import { useParallaxDrift } from "./engine/use-parallax-drift.ts";
 
-
-gsap.registerPlugin(ScrollTrigger, useGSAP);
 
 const useScrollReveal = (): void => {
     const addEnterReveals = useEnterReveals();

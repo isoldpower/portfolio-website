@@ -7,20 +7,29 @@ import type { CaptureOptions, Properties } from "posthog-js";
 
 
 type UseAnalyticsReturn = AnalyticsContextValue & {
-    capture: (event: string, properties?: Properties, options?: CaptureOptions) => void;
+    capture: (
+        event: string,
+        properties?: Properties,
+        options?: CaptureOptions
+    ) => void;
 };
 
 const useAnalytics = (): UseAnalyticsReturn => {
     const context = use(AnalyticsContext);
-    const { client } = context;
+    const { posthogClient } = context;
 
-    const capture = useCallback((event: string, properties?: Properties, options?: CaptureOptions) => {
-        client?.capture(event, properties, options);
-    }, [client]);
+    const capture = useCallback((
+        event: string,
+        properties?: Properties,
+        options?: CaptureOptions,
+    ) => {
+        posthogClient?.capture(event, properties, options);
+    }, [posthogClient]);
 
-    return useMemo(() => {
-        return { ...context, capture };
-    }, [context, capture]);
+    return useMemo(() => ({
+        ...context,
+        capture
+    }), [context, capture]);
 };
 
 export { useAnalytics };

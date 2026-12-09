@@ -1,5 +1,10 @@
-import { useCallback, useEffect, useRef, useState } from "react";
-import { TYPE_JITTER_MS, CURSOR_HOLD_MS, START_DELAY_MS, VISIBLE_THRESHOLD } from './config.ts';
+import { useCallback, useRef, useState } from "react";
+
+import { usePrefersReducedMotion } from "@shared/lib/hooks";
+
+import { DEFAULT_TYPE_MS } from "./config.ts";
+import { useTypewriter } from "./use-typewriter.ts";
+import { useVisibilityRef } from "./use-visibility-ref.ts";
 
 import type { RefCallback } from "react";
 
@@ -18,34 +23,21 @@ interface UseSectionLabelRevealReturn {
 
 const useSectionLabelReveal = ({
     text,
-    typeMs = 28
+    typeMs = DEFAULT_TYPE_MS
 }: UseSectionLabelRevealParams): UseSectionLabelRevealReturn => {
-    const [element, setElement] = useState<HTMLElement | null>(null);
-    const [typedLength, setTypedLength] = useState(0);
-    const [isTyping, setIsTyping] = useState(false);
-    const [isRevealed, setIsRevealed] = useState(false);
-    const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
-
-    const ref: RefCallback<HTMLElement> = useCallback((node) => {
-        setElement(node);
-    }, []);
-    const typeFrom = useCallback((length: number) => {
-        setTypedLength(length);
-
-        if (length < text.length) {
-            timer.current = setTimeout(() => {
-                typeFrom(length + 1);
-            }, typeMs + Math.random() * TYPE_JITTER_MS);
-        } else {
-            timer.current = setTimeout(() => {
-                setIsTyping(false);
-            }, CURSOR_HOLD_MS);
-        }
-    }, [text, typeMs]);
-
     const isShown = useRef(false);
+    const [isRevealed, setIsRevealed] = useState(false);
+    const isReducedMotion = usePrefersReducedMotion();
 
-    const reveal = useCallback(() => {
+    const {
+        typedLength,
+        isTyping,
+        startTyping,
+        showFullText,
+        resetTyping
+    } = useTypewriter({ text, typeMs });
+
+    const revealLabel = useCallback(() => {
         if (isShown.current) {
             return;
         }
@@ -53,48 +45,28 @@ const useSectionLabelReveal = ({
         isShown.current = true;
         setIsRevealed(true);
 
-        if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-            setTypedLength(text.length);
-        } else {
-            setIsTyping(true);
-            timer.current = setTimeout(() => {
-                typeFrom(1);
-            }, START_DELAY_MS);
+        if (isReducedMotion) {
+            showFullText();
+            return;
         }
-    }, [text, typeFrom]);
 
-    const conceal = useCallback(() => {
+        startTyping();
+    }, [isReducedMotion, showFullText, startTyping]);
+
+    const concealLabel = useCallback(() => {
         if (!isShown.current) {
             return;
         }
 
         isShown.current = false;
-        clearTimeout(timer.current);
         setIsRevealed(false);
-        setIsTyping(false);
-        setTypedLength(0);
-    }, []);
+        resetTyping();
+    }, [resetTyping]);
 
-    useEffect(() => {
-        if (!element) {
-            return;
-        }
-
-        const observer = new IntersectionObserver(([entry]) => {
-            if (!entry?.isIntersecting) {
-                conceal();
-            } else if (entry.intersectionRatio >= VISIBLE_THRESHOLD) {
-                reveal();
-            }
-        }, { threshold: [0, VISIBLE_THRESHOLD] });
-
-        observer.observe(element);
-        return () => {
-            observer.disconnect();
-            clearTimeout(timer.current);
-            isShown.current = false;
-        };
-    }, [element, reveal, conceal]);
+    const ref = useVisibilityRef({
+        onVisible: revealLabel,
+        onHidden: concealLabel
+    });
 
     return { ref, typedLength, isTyping, isRevealed };
 };

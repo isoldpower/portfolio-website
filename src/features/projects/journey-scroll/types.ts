@@ -27,12 +27,27 @@ interface FloorLayout {
     exitLandmarkX: number | null;
 }
 
+interface JourneyStageElements {
+    stageElement: HTMLElement;
+    frameElement: HTMLElement;
+    selectElements: JourneySelector;
+}
+
 interface JourneyTimelineContext {
     timeline: gsap.core.Timeline;
     frameElement: HTMLElement;
     selectElements: JourneySelector;
     stopCount: number;
     travelEnd: number;
+}
+
+interface JumpVariableTween {
+    variable: string;
+    from: number;
+    to: number;
+    span: readonly [number, number];
+    ease: string;
+    isFirst: boolean;
 }
 
 type JourneyTweenBuilder = (context: JourneyTimelineContext) => void;
@@ -68,10 +83,12 @@ export type {
     JourneyPhase,
     JourneyScrollFrame,
     JourneySelector,
+    JourneyStageElements,
     JourneyState,
     JourneyTimelineContext,
     JourneyTweenBuilder,
     JumpState,
+    JumpVariableTween,
     MeadowDecoration,
     MeadowItem,
     MeadowLandmark,

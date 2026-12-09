@@ -11,9 +11,9 @@ import { AnimationComposer } from "@shared/lib/components";
 
 function VisitorChoice() {
     const { t } = useTranslation();
-    const { client, isConsentRequired, hasPrivacySignal, consentStatus, accept, decline } = useAnalytics();
+    const { posthogClient, isConsentRequired, hasPrivacySignal, consentStatus, accept, decline } = useAnalytics();
 
-    if (!client || !isConsentRequired || hasPrivacySignal || consentStatus !== "pending") {
+    if (!posthogClient || !isConsentRequired || hasPrivacySignal || consentStatus !== "pending") {
         return null;
     }
 

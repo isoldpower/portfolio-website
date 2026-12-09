@@ -16,8 +16,13 @@ interface ProjectLoaderParams {
 
 async function projectPageLoader({ params, context }: ProjectLoaderParams): Promise<ProjectPageData> {
     const [project, projectOrder] = await Promise.all([
-        getProjectBySlug({ client: context.apiServers.projectApi, slug: params.slug }),
-        listProjectOrder({ client: context.apiServers.projectApi }),
+        getProjectBySlug({
+            client: context.apiServers.projectApi,
+            slug: params.slug
+        }),
+        listProjectOrder({
+            client: context.apiServers.projectApi
+        }),
     ]);
 
     if (project === null) {

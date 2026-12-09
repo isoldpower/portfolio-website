@@ -18,12 +18,15 @@ const AnalyticsProvider: FC<AnalyticsProviderProps> = ({
     isConsentRequired,
     preservedProperties
 }) => {
-    const { client, hasPrivacySignal } = usePosthogInstance({ isConsentRequired });
-    const choice = useVisitorChoice({ client, preservedProperties });
+    const { posthogClient, hasPrivacySignal } = usePosthogInstance({ isConsentRequired });
+    const choice = useVisitorChoice({ posthogClient, preservedProperties });
 
-    const value = useMemo(() => {
-        return { client, isConsentRequired, hasPrivacySignal, ...choice };
-    }, [client, isConsentRequired, hasPrivacySignal, choice]);
+    const value = useMemo(() => ({
+        posthogClient,
+        isConsentRequired,
+        hasPrivacySignal,
+        ...choice
+    }), [posthogClient, isConsentRequired, hasPrivacySignal, choice]);
 
     return (
         <AnalyticsContext value={value}>

@@ -1,5 +1,7 @@
 import { useCallback } from "react";
 
+import { range } from "@shared/lib/utilities";
+
 import {
     APPROACH_EASE,
     DEPART_EASE,
@@ -81,9 +83,7 @@ const usePanelTweens = (): UsePanelTweensReturn => {
     }, []);
 
     return useCallback((timelineContext) => {
-        Array.from({ length: timelineContext.stopCount }, (_, stopIndex) => {
-            return stopIndex;
-        }).forEach((stopIndex) => {
+        range(timelineContext.stopCount).forEach((stopIndex) => {
             addPanelTravel(timelineContext, stopIndex);
             addScreenshotMix(timelineContext, stopIndex);
         });

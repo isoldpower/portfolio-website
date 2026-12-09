@@ -4,8 +4,8 @@ import { VisitorChoice } from "@widgets/analytics/visitor-choice";
 
 
 function VisitorTracking() {
-    const { client } = useAnalytics();
-    useReferralAttribution({ client });
+    const { posthogClient } = useAnalytics();
+    useReferralAttribution({ posthogClient });
 
     return (
         <VisitorChoice />

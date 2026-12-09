@@ -7,11 +7,11 @@ interface SectionTrackingProps {
 }
 
 function SectionTracking({ sectionIds }: SectionTrackingProps) {
-    const { client, capture } = useAnalytics();
+    const { posthogClient, capture } = useAnalytics();
 
     useSectionViews({
         sectionIds,
-        isEnabled: client !== null,
+        isEnabled: posthogClient !== null,
         onView: (section, index) => {
             capture("section_viewed", {
                 section,

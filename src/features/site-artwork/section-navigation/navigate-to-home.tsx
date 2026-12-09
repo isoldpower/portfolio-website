@@ -1,6 +1,6 @@
 import { Link, useRouterState } from "@tanstack/react-router";
 
-import type { MouseEvent, ReactNode } from "react";
+import {type MouseEvent, type ReactNode, useCallback} from "react";
 
 
 interface NavigateToHomeProps {
@@ -18,13 +18,13 @@ function NavigateToHome({
         select: (state) => state.location.pathname === "/"
     });
 
-    const scrollToTop = (event: MouseEvent<HTMLAnchorElement>) => {
+    const scrollToTop = useCallback((event: MouseEvent<HTMLAnchorElement>) => {
         if (isHome) {
             event.preventDefault();
             window.history.replaceState(null, "", "/");
             window.scrollTo({ top: 0, behavior: "smooth" });
         }
-    };
+    }, []);
 
     return (
         <Link

@@ -1,15 +1,17 @@
+import { clamp } from "@shared/lib/utilities";
+
 import {
     BACKWARD_LANDING_SPLIT,
-    BURROW_POINT,
-    EMERGE_POINT,
     FINISH_RUN,
     FORWARD_LANDING_SPLIT,
     HOLD_LENGTH,
     LANDING_OVERSHOOT,
     LEAP_DISTANCE,
+    LEAP_START,
     PANEL_APPROACH,
     PANEL_DEPART,
     RABBIT_CENTER,
+    RUN_LEG,
     RUN_SPEED,
     SCROLL_PER_CAMERA,
     TRAVEL_LENGTH
@@ -60,7 +62,7 @@ const jumpEnd = (jumpIndex: number): number => {
 };
 
 const jumpIndexAt = (cameraPosition: number, stopCount: number): number => {
-    return Math.min(stopCount, Math.max(0, Math.floor(cameraPosition / (TRAVEL_LENGTH + HOLD_LENGTH))));
+    return clamp(Math.floor(cameraPosition / (TRAVEL_LENGTH + HOLD_LENGTH)), 0, stopCount);
 };
 
 const jumpAt = (cameraPosition: number, stopCount: number): JumpState | null => {
@@ -84,11 +86,8 @@ const nearestLanding = (cameraPosition: number, stopCount: number, scrollDirecti
         ? jumpStart(activeJump.index) - LANDING_OVERSHOOT
         : jumpEnd(activeJump.index) + LANDING_OVERSHOOT;
 
-    return Math.min(cameraTravelEnd(stopCount), Math.max(0, landingPosition));
+    return clamp(landingPosition, 0, cameraTravelEnd(stopCount));
 };
-
-const RUN_LEG = BURROW_POINT * TRAVEL_LENGTH;
-const LEAP_START = EMERGE_POINT * TRAVEL_LENGTH;
 
 const runUnitsBefore = (jumpIndex: number): number => {
     return jumpIndex * (RUN_LEG + HOLD_LENGTH);
@@ -98,8 +97,8 @@ const runDistanceAt = (cameraPosition: number, stopCount: number): number => {
     const jumpIndex = jumpIndexAt(cameraPosition, stopCount);
     const jumpOffset = Math.max(0, cameraPosition - jumpStart(jumpIndex));
     const legUnits = Math.min(jumpOffset, RUN_LEG);
-    const holdUnits = Math.min(HOLD_LENGTH, Math.max(0, jumpOffset - TRAVEL_LENGTH));
-    const leapProgress = Math.min(1, Math.max(0, (jumpOffset - LEAP_START) / (TRAVEL_LENGTH - LEAP_START)));
+    const holdUnits = clamp(jumpOffset - TRAVEL_LENGTH, 0, HOLD_LENGTH);
+    const leapProgress = clamp((jumpOffset - LEAP_START) / (TRAVEL_LENGTH - LEAP_START), 0, 1);
 
     return RUN_SPEED * (runUnitsBefore(jumpIndex) + legUnits + holdUnits) + LEAP_DISTANCE * (jumpIndex + leapProgress);
 };

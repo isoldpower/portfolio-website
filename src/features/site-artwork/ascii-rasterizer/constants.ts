@@ -1,8 +1,9 @@
+import { range } from "@shared/lib/utilities";
+
+
 const SUPERSAMPLE = 3;
 const SAMPLES_PER_CELL = SUPERSAMPLE * SUPERSAMPLE;
-const SUPERSAMPLE_AXIS = Array.from({ length: SUPERSAMPLE }, (_, index) => {
-    return index;
-});
+const SUPERSAMPLE_AXIS = range(SUPERSAMPLE);
 const RGBA_CHANNELS = 4;
 const CHANNEL_MAX = 255;
 

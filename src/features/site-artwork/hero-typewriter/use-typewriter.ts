@@ -1,5 +1,9 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 
+import { usePrefersReducedMotion, useTimeout } from "@shared/lib/hooks";
+
+import { NEXT_WORD_DELAY_MS, REDUCED_MOTION_HOLD_FACTOR, START_DELAY_MS, TYPE_JITTER_MS } from "./constants.ts";
+
 
 interface UseTypewriterParams {
     words: readonly string[];
@@ -13,23 +17,19 @@ interface UseTypewriterReturn {
     activeIndex: number;
 }
 
-const START_DELAY_MS = 400;
-const NEXT_WORD_DELAY_MS = 300;
-const TYPE_JITTER_MS = 45;
-const REDUCED_MOTION_HOLD_FACTOR = 1.6;
-
 const useTypewriter = ({
     words,
     typeMs = 75,
     eraseMs = 38,
     holdMs = 1700
 }: UseTypewriterParams): UseTypewriterReturn => {
+    const isReducedMotion = usePrefersReducedMotion();
+    const { schedule, cancel } = useTimeout();
     const [text, setText] = useState("");
     const [activeIndex, setActiveIndex] = useState(0);
     const wordsKey = useMemo(() => words.join("|"), [words]);
 
-    const runCycle = useCallback((schedule: (callback: () => void, delay: number) => void) => {
-        const isReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const runCycle = useCallback(() => {
         let index = 0;
 
         if (isReducedMotion) {
@@ -67,29 +67,17 @@ const useTypewriter = ({
         };
 
         schedule(() => { type(words[0], 1); }, START_DELAY_MS);
-    }, [words, typeMs, eraseMs, holdMs]);
+    }, [words, typeMs, eraseMs, holdMs, isReducedMotion, schedule]);
 
     useEffect(() => {
         if (words.length === 0) {
             return;
         }
 
-        let timer: ReturnType<typeof setTimeout> | undefined;
-        let isAlive = true;
+        runCycle();
 
-        runCycle((callback, delay) => {
-            timer = setTimeout(() => {
-                if (isAlive) {
-                    callback();
-                }
-            }, delay);
-        });
-
-        return () => {
-            isAlive = false;
-            clearTimeout(timer);
-        };
-    }, [wordsKey, runCycle, words.length]);
+        return cancel;
+    }, [wordsKey, runCycle, cancel, words.length]);
 
     return useMemo(() => ({ text, activeIndex }), [text, activeIndex]);
 };

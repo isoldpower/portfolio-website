@@ -1,5 +1,7 @@
 import { useCallback, useState } from "react";
 
+import { useIntersectionRef } from "@shared/lib/hooks";
+
 import type { CarrotState } from "@entities/site-artwork/carrot-island";
 import type { RefCallback } from "react";
 
@@ -13,23 +15,13 @@ interface UseCarrotIslandReturn {
 const useCarrotIsland = (): UseCarrotIslandReturn => {
     const [carrot, setCarrot] = useState<CarrotState>("buried");
 
-    const ref = useCallback<RefCallback<HTMLElement>>((element) => {
-        if (element === null) {
-            return undefined;
+    const buryWhenHidden = useCallback((islandEntry: IntersectionObserverEntry) => {
+        if (!islandEntry.isIntersecting) {
+            setCarrot("buried");
         }
-
-        const observer = new IntersectionObserver(([entry]) => {
-            if (!entry?.isIntersecting) {
-                setCarrot("buried");
-            }
-        });
-
-        observer.observe(element);
-
-        return () => {
-            observer.disconnect();
-        };
     }, []);
+
+    const ref = useIntersectionRef<HTMLElement>({ onChange: buryWhenHidden });
 
     const pull = useCallback(() => {
         setCarrot("pulled");

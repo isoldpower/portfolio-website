@@ -1,6 +1,7 @@
 import { useCallback, useMemo } from "react";
 
 import { usePrefersReducedMotion } from "@shared/lib/hooks";
+import { range } from "@shared/lib/utilities";
 
 import {
     DIG_DEPTH,
@@ -27,17 +28,17 @@ interface UseJourneyTowerReturn {
     floorLayoutAt: (floorLevel: number) => FloorLayout;
 }
 
-const TREE_HOLE_X = rabbitHoleAt(0);
-
 const useJourneyTower = (): UseJourneyTowerReturn => {
     const isReducedMotion = usePrefersReducedMotion();
     const { journeyStops } = useJourney();
     const finishLevel = journeyStops.length + 1;
 
+    const treeHoleX = useMemo(() => {
+        return rabbitHoleAt(0);
+    }, []);
+
     const floorLevels = useMemo(() => {
-        return Array.from({ length: finishLevel + 1 }, (_, floorLevel) => {
-            return floorLevel;
-        });
+        return range(finishLevel + 1);
     }, [finishLevel]);
 
     const floorLayoutAt = useCallback((floorLevel: number): FloorLayout => {
@@ -60,9 +61,9 @@ const useJourneyTower = (): UseJourneyTowerReturn => {
         digDepth: DIG_DEPTH,
         finishLevel,
         floorLevels,
-        treeHoleX: TREE_HOLE_X,
+        treeHoleX,
         floorLayoutAt
-    }), [isReducedMotion, finishLevel, floorLevels, floorLayoutAt]);
+    }), [isReducedMotion, finishLevel, floorLevels, treeHoleX, floorLayoutAt]);
 };
 
 export { useJourneyTower };

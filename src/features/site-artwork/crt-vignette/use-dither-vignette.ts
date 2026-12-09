@@ -1,5 +1,8 @@
 import { useCallback } from "react";
 
+import { clamp, range } from "@shared/lib/utilities";
+import { useTimeout } from "@shared/lib/hooks";
+
 import {
     BAYER_LEVELS,
     BAYER_MATRIX,
@@ -31,6 +34,8 @@ interface DitherCell {
 }
 
 const useDitherVignette = (): UseDitherVignetteReturn => {
+    const resizeTimeout = useTimeout();
+
     const measureGrid = useCallback((): DitherGrid => {
         return {
             width: Math.ceil(window.innerWidth / DITHER_CELL),
@@ -44,7 +49,7 @@ const useDitherVignette = (): UseDitherVignetteReturn => {
         const radius = Math.sqrt(dx * dx * VIGNETTE_HORIZONTAL_SQUASH + dy * dy);
         const falloff = (radius - VIGNETTE_INNER_RADIUS) / VIGNETTE_FALLOFF;
 
-        return Math.min(1, Math.max(0, falloff)) * VIGNETTE_STRENGTH;
+        return clamp(falloff, 0, 1) * VIGNETTE_STRENGTH;
     }, []);
 
     const ditherThreshold = useCallback(({ row, column }: DitherCell): number => {
@@ -53,12 +58,8 @@ const useDitherVignette = (): UseDitherVignetteReturn => {
     }, []);
 
     const collectShadedOffsets = useCallback((grid: DitherGrid): number[] => {
-        const rows = Array.from({ length: grid.height }, (_, index) => {
-            return index;
-        });
-        const columns = Array.from({ length: grid.width }, (_, index) => {
-            return index;
-        });
+        const rows = range(grid.height);
+        const columns = range(grid.width);
 
         return rows
             .flatMap((row) => {
@@ -92,11 +93,8 @@ const useDitherVignette = (): UseDitherVignetteReturn => {
     }, [measureGrid, collectShadedOffsets]);
 
     const subscribeToResize = useCallback((canvas: HTMLCanvasElement) => {
-        let timer: ReturnType<typeof setTimeout> | undefined;
-
         const handleResize = () => {
-            clearTimeout(timer);
-            timer = setTimeout(() => {
+            resizeTimeout.schedule(() => {
                 paintVignette(canvas);
             }, RESIZE_DEBOUNCE_MS);
         };
@@ -105,9 +103,9 @@ const useDitherVignette = (): UseDitherVignetteReturn => {
 
         return () => {
             window.removeEventListener("resize", handleResize);
-            clearTimeout(timer);
+            resizeTimeout.cancel();
         };
-    }, [paintVignette]);
+    }, [resizeTimeout, paintVignette]);
 
     return useCallback((canvas: HTMLCanvasElement | null) => {
         if (!canvas) {

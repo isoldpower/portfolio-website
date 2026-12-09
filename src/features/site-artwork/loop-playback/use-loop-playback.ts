@@ -1,6 +1,6 @@
 import { useCallback } from "react";
 
-import { usePrefersReducedMotion } from "@shared/lib/hooks";
+import { useIntersectionRef, usePrefersReducedMotion } from "@shared/lib/hooks";
 
 import { VISIBLE_THRESHOLD } from "./constants.ts";
 
@@ -12,38 +12,24 @@ type UseLoopPlaybackReturn = RefCallback<HTMLVideoElement>;
 const useLoopPlayback = (): UseLoopPlaybackReturn => {
     const isReducedMotion = usePrefersReducedMotion();
 
-    const playWhileVisible = useCallback((videoElement: HTMLVideoElement) => {
-        const visibilityObserver = new IntersectionObserver(([visibilityEntry]) => {
-            if (visibilityEntry?.isIntersecting) {
-                void videoElement.play().catch(() => {
-                    return undefined;
-                });
-                return;
-            }
-
-            videoElement.pause();
-        }, { threshold: VISIBLE_THRESHOLD });
-
-        visibilityObserver.observe(videoElement);
-
-        return () => {
-            visibilityObserver.disconnect();
-        };
+    const playVideo = useCallback((videoElement: HTMLVideoElement) => {
+        void videoElement.play().catch(() => {
+            return undefined;
+        });
     }, []);
 
-    return useCallback((videoElement: HTMLVideoElement | null) => {
-        if (!videoElement) {
-            return undefined;
-        }
-
+    const playWhileVisible = useCallback((visibilityEntry: IntersectionObserverEntry, videoElement: HTMLVideoElement) => {
         videoElement.muted = true;
-        if (isReducedMotion) {
-            videoElement.pause();
-            return undefined;
+
+        if (visibilityEntry.isIntersecting && !isReducedMotion) {
+            playVideo(videoElement);
+            return;
         }
 
-        return playWhileVisible(videoElement);
-    }, [isReducedMotion, playWhileVisible]);
+        videoElement.pause();
+    }, [isReducedMotion, playVideo]);
+
+    return useIntersectionRef<HTMLVideoElement>({ onChange: playWhileVisible, threshold: VISIBLE_THRESHOLD });
 };
 
 export { useLoopPlayback };
