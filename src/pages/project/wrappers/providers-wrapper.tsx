@@ -18,7 +18,7 @@ const ProvidersWrapper: FC<ProvidersWrapperProps> = ({
     children
 }) => {
     return (
-        <DemoContextProvider>
+        <DemoContextProvider frameSource={project.kind === "web" ? project.deployUrl : null}>
             <IntegrationProviderWrapper project={project} integrations={integrations}>
                 {children}
             </IntegrationProviderWrapper>

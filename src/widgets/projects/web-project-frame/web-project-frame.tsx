@@ -10,26 +10,23 @@ interface WebProjectFrameProps {
     projectSource: string;
     integratedProps?: object;
     description: string;
-    deferred?: boolean;
 }
 
 const WebProjectFrame: FC<WebProjectFrameProps> = ({
     description,
     projectSource,
     integratedProps,
-    deferred = false,
 }) => {
     const sourceUrl = useIntegratedUrl({
         url: projectSource,
         params: integratedProps ?? {}
     });
-    const frameSource = deferred ? undefined : sourceUrl;
-    const frameLoading = useFrameLoading({ src: frameSource, address: projectSource });
+    const frameLoading = useFrameLoading({ src: sourceUrl, address: projectSource });
 
     return (
         <ProjectFrame.Stage>
             <ProjectFrame
-                src={frameSource}
+                src={sourceUrl}
                 title={description}
                 onLoad={frameLoading.handleLoad}
             />
