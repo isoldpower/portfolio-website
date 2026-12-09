@@ -9,6 +9,7 @@ export type { IntroScreenParticleCanvasProps } from "./screen/intro-screen-parti
 export type { IntroNameLineProps } from "./intro-name-line.tsx";
 export type { IntroNameLineWordProps } from "./name-line/intro-name-line-word.tsx";
 export type { IntroNameLineTypingCursorProps } from "./name-line/intro-name-line-typing-cursor.tsx";
+export type { IntroNameLineAnchorProps } from "./name-line/intro-name-line-anchor.tsx";
 export type { IntroNameLineGlossProps } from "./name-line/intro-name-line-gloss.tsx";
 export type { IntroProgressProps } from "./intro-progress.tsx";
 export type { IntroProgressBarProps } from "./progress/intro-progress-bar.tsx";

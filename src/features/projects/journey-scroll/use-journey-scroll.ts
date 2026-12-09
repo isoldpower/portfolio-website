@@ -2,8 +2,9 @@ import { useCallback, useMemo } from "react";
 
 import { usePrefersReducedMotion } from "@shared/lib/hooks";
 
-import { FINISH_FADE } from "./constants.ts";
-import { cameraTravelEnd } from "./geometry/journey-geometry.ts";
+import { FINISH_TOLERANCE } from "./constants.ts";
+
+import { cameraTravelEnd, jumpAt, runDistanceAt } from "./geometry/journey-geometry.ts";
 import { useRabbitMotion } from "./motion/use-rabbit-motion.ts";
 import { useJourneyJump } from "./navigation/use-journey-jump.ts";
 import { useJourneyState } from "./state/use-journey-state.ts";
@@ -30,22 +31,25 @@ const useJourneyScroll = ({ stageRef, stopCount }: UseJourneyScrollParams): UseJ
 
     const handleScroll = useCallback((scrollFrame: JourneyScrollFrame) => {
         const { frameElement, selectElements, scrollProgress, scrollDirection } = scrollFrame;
-        const cameraPosition = scrollProgress * cameraTravelEnd(stopCount);
-        const isCrashed = scrollProgress >= FINISH_FADE[1];
+        const travelEnd = cameraTravelEnd(stopCount);
+        const cameraPosition = scrollProgress * travelEnd;
 
         syncJourneyState(cameraPosition);
         moveRabbit({
             frameElement,
             selectElements,
-            cameraPosition,
+            activeJump: jumpAt(cameraPosition, stopCount),
+            runDistance: runDistanceAt(cameraPosition, stopCount),
             scrollDirection,
-            isRunning: !isReducedMotion && !isCrashed && cameraPosition > 0,
+            isAtFinish: cameraPosition >= travelEnd - FINISH_TOLERANCE,
+            isAnimated: !isReducedMotion,
         });
     }, [stopCount, isReducedMotion, syncJourneyState, moveRabbit]);
 
     const scrollTriggerRef = useJourneyTimeline({
         stageRef,
         stopCount,
+        isReducedMotion,
         onScroll: handleScroll,
         onTeardown: stopRabbit,
     });

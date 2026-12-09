@@ -7,6 +7,8 @@ const FALLBACK_LOCALE: Locale = "en";
 
 const LOCALE_COOKIE = "locale";
 
+const LOCALE_PARAM = "lang";
+
 const LOCALE_COOKIE_MAX_AGE = 60 * 60 * 24 * 365;
 
 const isSupportedLocale = (value: string | undefined | null): value is Locale => {
@@ -18,6 +20,7 @@ export {
     isSupportedLocale,
     LOCALE_COOKIE,
     LOCALE_COOKIE_MAX_AGE,
+    LOCALE_PARAM,
     SUPPORTED_LOCALES
 };
 export type { Locale };

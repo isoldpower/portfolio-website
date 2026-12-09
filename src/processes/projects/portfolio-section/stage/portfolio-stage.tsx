@@ -15,7 +15,6 @@ function PortfolioStage() {
 
     return (
         <JourneyStage ref={stageRef} aria-label={t("journey.region_label")}>
-            <JourneyStage.Shade />
             <JourneyScenery />
             <JourneyHud />
             <JourneyCheckpoints />

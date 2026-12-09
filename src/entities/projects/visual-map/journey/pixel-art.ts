@@ -1,7 +1,6 @@
 import { toPixelArt } from "@shared/ui-toolkit/pixel-sprite";
 
 import {
-    BURIED_CARROT_PALETTE,
     DIM_CARROT_PALETTE,
     HIGHLIGHTED_FLAG_PALETTE,
     LIT_CARROT_PALETTE,
@@ -11,7 +10,6 @@ import {
     REACHED_FLAG_PALETTE,
 } from "./palettes.ts";
 import {
-    BURIED_CARROT_ROWS,
     BURROW_ROWS,
     BUSH_ROWS,
     FINISH_ROWS,
@@ -57,7 +55,5 @@ const MINI_CARROT = {
     dim: toPixelArt(MINI_CARROT_ROWS, DIM_CARROT_PALETTE),
 } as const;
 
-const BURIED_CARROT = toPixelArt(BURIED_CARROT_ROWS, BURIED_CARROT_PALETTE);
-
-export { BURIED_CARROT, FLAG_SPRITES, MEADOW_SPRITES, MINI_CARROT, MINI_RABBIT };
+export { FLAG_SPRITES, MEADOW_SPRITES, MINI_CARROT, MINI_RABBIT };
 export type { MeadowSpriteName };

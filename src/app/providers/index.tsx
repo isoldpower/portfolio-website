@@ -2,6 +2,8 @@ import { QueryClientProvider } from "@tanstack/react-query";
 import { useLoaderData, useRouteContext } from "@tanstack/react-router";
 import { useMemo } from "react";
 
+import { AnalyticsProvider } from "@features/analytics/posthog-client";
+import { REFERRAL_PROPERTIES } from "@features/analytics/referral-attribution";
 import { mergeTranslationResources } from "@shared/lib/i18n";
 
 import { ApiProvider } from "./api-provider.tsx";
@@ -14,7 +16,7 @@ function WebsiteProviders({
     children
 }: PropsWithChildren<object>) {
     const { apiServers, queryClient, locale } = useRouteContext({ from: "__root__" });
-    const { translationOverrides } = useLoaderData({ from: "__root__" });
+    const { translationOverrides, isConsentRequired } = useLoaderData({ from: "__root__" });
     const resources = useMemo(() => {
         return mergeTranslationResources(translationOverrides);
     }, [translationOverrides]);
@@ -23,7 +25,9 @@ function WebsiteProviders({
         <InternationalizationProvider locale={locale} resources={resources}>
             <QueryClientProvider client={queryClient}>
                 <ApiProvider servers={apiServers}>
-                    {children}
+                    <AnalyticsProvider isConsentRequired={isConsentRequired} preservedProperties={REFERRAL_PROPERTIES}>
+                        {children}
+                    </AnalyticsProvider>
                 </ApiProvider>
             </QueryClientProvider>
         </InternationalizationProvider>

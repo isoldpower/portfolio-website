@@ -1,9 +1,11 @@
 import { cn } from "@shared/lib/utilities";
 
+import { IntroNameLineAnchor } from "./name-line/intro-name-line-anchor.tsx";
 import { IntroNameLineGloss } from "./name-line/intro-name-line-gloss.tsx";
 import { IntroNameLineTypingCursor } from "./name-line/intro-name-line-typing-cursor.tsx";
 import { IntroNameLineWord } from "./name-line/intro-name-line-word.tsx";
 
+import type { IntroNameLineAnchorProps } from "./name-line/intro-name-line-anchor.tsx";
 import type { IntroNameLineGlossProps } from "./name-line/intro-name-line-gloss.tsx";
 import type { IntroNameLineTypingCursorProps } from "./name-line/intro-name-line-typing-cursor.tsx";
 import type { IntroNameLineWordProps } from "./name-line/intro-name-line-word.tsx";
@@ -16,6 +18,7 @@ type IntroNameLineObject = FC<IntroNameLineProps> & {
     Word: FC<IntroNameLineWordProps>;
     TypingCursor: FC<IntroNameLineTypingCursorProps>;
     Gloss: FC<IntroNameLineGlossProps>;
+    Anchor: FC<IntroNameLineAnchorProps>;
 };
 
 const IntroNameLine: IntroNameLineObject = ({ className, ...props }) => {
@@ -30,6 +33,7 @@ const IntroNameLine: IntroNameLineObject = ({ className, ...props }) => {
 IntroNameLine.Word = IntroNameLineWord;
 IntroNameLine.TypingCursor = IntroNameLineTypingCursor;
 IntroNameLine.Gloss = IntroNameLineGloss;
+IntroNameLine.Anchor = IntroNameLineAnchor;
 IntroNameLine.displayName = "IntroNameLine";
 
 export { IntroNameLine };

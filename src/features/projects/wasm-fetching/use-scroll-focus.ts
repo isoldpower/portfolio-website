@@ -1,25 +1,23 @@
-import { useEffect } from "react";
+import { useCallback, useEffect } from "react";
+
+import { usePreferredScrollBehavior } from "@shared/lib/hooks";
 
 
 const useScrollFocus = (isFocused: boolean, targetId?: string): void => {
-    function scrollBehavior(): ScrollBehavior {
-        return window.matchMedia("(prefers-reduced-motion: reduce)").matches
-            ? "instant"
-            : "smooth";
-    }
+    const scrollBehavior = usePreferredScrollBehavior();
 
-    function scrollToFocus(targetId: string): void {
-        document.getElementById(targetId)?.scrollIntoView({
-            behavior: scrollBehavior(),
+    const scrollToFocus = useCallback((focusTargetId: string) => {
+        document.getElementById(focusTargetId)?.scrollIntoView({
+            behavior: scrollBehavior,
             block: "center",
         });
-    }
+    }, [scrollBehavior]);
 
     useEffect(() => {
         if (isFocused && targetId !== undefined) {
             scrollToFocus(targetId);
         }
-    }, [isFocused, targetId]);
+    }, [isFocused, targetId, scrollToFocus]);
 };
 
 export { useScrollFocus };

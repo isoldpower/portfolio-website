@@ -5,6 +5,7 @@ export {
     isSupportedLocale,
     LOCALE_COOKIE,
     LOCALE_COOKIE_MAX_AGE,
+    LOCALE_PARAM,
     SUPPORTED_LOCALES
 } from "./config.ts";
 

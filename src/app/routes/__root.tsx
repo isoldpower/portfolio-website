@@ -2,6 +2,7 @@ import { createRootRouteWithContext } from "@tanstack/react-router";
 import { resolveLocale } from "@app/providers/i18n";
 import { RootLayout } from "@app/root-layout.tsx";
 import mainCss from "@app/style/globals.css?url";
+import { resolveChoiceRequirement } from "@features/analytics/visitor-region";
 import { loadTranslationOverrides } from "@features/localization/translation-overrides";
 import { TRANSLATION_RESOURCES } from "@shared/lib/i18n";
 
@@ -20,9 +21,16 @@ export const Route = createRootRouteWithContext<RouterContext>()({
     beforeLoad: () => ({
         locale: resolveLocale()
     }),
-    loader: async ({ context }) => ({
-        translationOverrides: await loadTranslationOverrides({ client: context.apiServers.translationApi })
-    }),
+    loader: async ({ context }) => {
+        const [translationOverrides, isConsentRequired] = await Promise.all([
+            loadTranslationOverrides({ client: context.apiServers.translationApi }),
+            resolveChoiceRequirement().catch(() => {
+                return true;
+            }),
+        ]);
+
+        return { translationOverrides, isConsentRequired };
+    },
     staleTime: Infinity,
     shouldReload: false,
     head: ({ match, loaderData }) => ({

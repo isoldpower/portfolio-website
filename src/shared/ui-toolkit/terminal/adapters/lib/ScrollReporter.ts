@@ -1,3 +1,5 @@
+import { clamp } from "@shared/lib/utilities";
+
 import type { TerminalSurface } from "../model/types.ts";
 
 
@@ -23,10 +25,6 @@ interface TerminalCell {
 
 function reportOf(button: number, cell: TerminalCell): string {
     return `\x1b[<${button};${cell.column};${cell.row}M`;
-}
-
-function clamp(value: number, max: number): number {
-    return Math.min(Math.max(value, 1), max);
 }
 
 function readPixels(element: HTMLElement, property: string): number {
@@ -68,8 +66,8 @@ class ScrollReporter {
 
         const origin = viewportRow.getBoundingClientRect();
         return {
-            column: clamp(Math.floor((clientX - origin.left) / width) + 1, cols),
-            row: clamp(Math.floor((clientY - origin.top) / height) + 1, rows),
+            column: clamp(Math.floor((clientX - origin.left) / width) + 1, 1, cols),
+            row: clamp(Math.floor((clientY - origin.top) / height) + 1, 1, rows),
             width,
             height,
         };

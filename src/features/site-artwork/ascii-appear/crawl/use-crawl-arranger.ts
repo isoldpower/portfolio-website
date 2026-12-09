@@ -1,5 +1,7 @@
 import { useCallback, useRef } from "react";
 
+import { clamp } from "@shared/lib/utilities";
+
 import { CRAWL_MS, CRAWL_STAGGER_MS, CRAWL_STEPS, RING_RADIUS } from "../constants.ts";
 
 import type { CellArranger } from "@shared/lib/types";
@@ -15,7 +17,7 @@ const useCrawlArranger = ({ cell, isEnabled }: UseCrawlArrangerParams): CellArra
     const isCrawlSettled = useRef(!isEnabled);
 
     const steppedCrawlProgress = useCallback((elapsedMs: number, delayMs: number): number => {
-        const linearProgress = Math.min(1, Math.max(0, (elapsedMs - delayMs) / CRAWL_MS));
+        const linearProgress = clamp((elapsedMs - delayMs) / CRAWL_MS, 0, 1);
         const easedProgress = 1 - Math.pow(1 - linearProgress, 2);
 
         return Math.floor(easedProgress * CRAWL_STEPS) / CRAWL_STEPS;

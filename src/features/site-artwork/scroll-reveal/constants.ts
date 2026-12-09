@@ -7,6 +7,9 @@ const REVEAL_MARKERS = {
 
 const MOTION_QUERY = "(prefers-reduced-motion: no-preference)";
 const ENTER_START = "top 88%";
+const ENTER_END = "bottom 12%";
+const OFFSCREEN_START = "top bottom";
+const OFFSCREEN_END = "bottom top";
 const PIXEL_GRID = 4;
 
 const RISE_OFFSET = 28;
@@ -24,10 +27,26 @@ const STAGGER_INTERVAL = 0.07;
 
 const SINK_DISTANCE = 160;
 
+const RISE_HIDDEN_STATE = {
+    autoAlpha: 0,
+    y: RISE_OFFSET
+} as const;
+const SCAN_HIDDEN_STATE = {
+    clipPath: "inset(0% 0% 100% 0%)",
+    opacity: 0.4
+} as const;
+const STAGGER_HIDDEN_STATE = {
+    autoAlpha: 0,
+    x: STAGGER_OFFSET
+} as const;
+
 export {
     REVEAL_MARKERS,
     MOTION_QUERY,
     ENTER_START,
+    ENTER_END,
+    OFFSCREEN_START,
+    OFFSCREEN_END,
     PIXEL_GRID,
     RISE_OFFSET,
     RISE_STEPS,
@@ -39,5 +58,8 @@ export {
     STAGGER_STEPS,
     STAGGER_DURATION,
     STAGGER_INTERVAL,
-    SINK_DISTANCE
+    SINK_DISTANCE,
+    RISE_HIDDEN_STATE,
+    SCAN_HIDDEN_STATE,
+    STAGGER_HIDDEN_STATE
 };

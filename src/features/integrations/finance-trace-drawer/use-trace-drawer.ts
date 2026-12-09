@@ -1,13 +1,11 @@
 import { useCallback, useMemo, useRef } from "react";
 
-import { useInView } from "@shared/lib/hooks";
+import { useInView, usePreferredScrollBehavior } from "@shared/lib/hooks";
 
 import type { RefCallback, RefObject } from "react";
 
 
 const PANEL_VIEW_MARGIN = "0px 0px -80px 0px";
-
-const REDUCED_MOTION_QUERY = "(prefers-reduced-motion: reduce)";
 
 interface UseTraceDrawerReturn {
     panelRef: RefCallback<HTMLDivElement>;
@@ -19,6 +17,7 @@ interface UseTraceDrawerReturn {
 const useTraceDrawer = (): UseTraceDrawerReturn => {
     const { ref: panelRef, isInView: isPanelInView } = useInView<HTMLDivElement>({ rootMargin: PANEL_VIEW_MARGIN });
     const triggerRef = useRef<HTMLButtonElement | null>(null);
+    const scrollBehavior = usePreferredScrollBehavior();
     const isDrawerHidden = isPanelInView !== false;
 
     const revealPanel = useCallback(() => {
@@ -29,13 +28,11 @@ const useTraceDrawer = (): UseTraceDrawerReturn => {
         }
 
         trigger.scrollIntoView({
-            behavior: window.matchMedia(REDUCED_MOTION_QUERY).matches
-                ? "auto"
-                : "smooth",
+            behavior: scrollBehavior,
             block: "center",
         });
         trigger.focus({ preventScroll: true });
-    }, []);
+    }, [scrollBehavior]);
 
     return useMemo(() => ({
         panelRef,

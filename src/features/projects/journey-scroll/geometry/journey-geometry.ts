@@ -1,8 +1,27 @@
-import { HOLD_LENGTH, PANEL_APPROACH, PANEL_DEPART, SCROLL_PER_CAMERA, TRAVEL_LENGTH } from "../constants.ts";
+import { clamp } from "@shared/lib/utilities";
+
+import {
+    BACKWARD_LANDING_SPLIT,
+    FINISH_RUN,
+    FORWARD_LANDING_SPLIT,
+    HOLD_LENGTH,
+    LANDING_OVERSHOOT,
+    LEAP_DISTANCE,
+    LEAP_START,
+    PANEL_APPROACH,
+    PANEL_DEPART,
+    RABBIT_CENTER,
+    RUN_LEG,
+    RUN_SPEED,
+    SCROLL_PER_CAMERA,
+    TRAVEL_LENGTH
+} from "../constants.ts";
+
+import type { JumpState } from "../types.ts";
 
 
 const cameraTravelEnd = (stopCount: number): number => {
-    return (stopCount + 1) * TRAVEL_LENGTH + stopCount * HOLD_LENGTH;
+    return (stopCount + 1) * TRAVEL_LENGTH + stopCount * HOLD_LENGTH + FINISH_RUN;
 };
 
 const pinnedScrollDistance = (stopCount: number): number => {
@@ -34,12 +53,77 @@ const checkpointTrackPosition = (stopIndex: number, stopCount: number): number =
     return stopHoldStart(stopIndex) / cameraTravelEnd(stopCount);
 };
 
+const jumpStart = (jumpIndex: number): number => {
+    return jumpIndex === 0 ? 0 : stopHoldEnd(jumpIndex - 1);
+};
+
+const jumpEnd = (jumpIndex: number): number => {
+    return jumpStart(jumpIndex) + TRAVEL_LENGTH;
+};
+
+const jumpIndexAt = (cameraPosition: number, stopCount: number): number => {
+    return clamp(Math.floor(cameraPosition / (TRAVEL_LENGTH + HOLD_LENGTH)), 0, stopCount);
+};
+
+const jumpAt = (cameraPosition: number, stopCount: number): JumpState | null => {
+    const jumpIndex = jumpIndexAt(cameraPosition, stopCount);
+    const jumpOffset = cameraPosition - jumpStart(jumpIndex);
+    if (jumpOffset <= 0 || jumpOffset >= TRAVEL_LENGTH) {
+        return null;
+    }
+
+    return { index: jumpIndex, progress: jumpOffset / TRAVEL_LENGTH };
+};
+
+const nearestLanding = (cameraPosition: number, stopCount: number, scrollDirection: number): number => {
+    const activeJump = jumpAt(cameraPosition, stopCount);
+    if (!activeJump) {
+        return cameraPosition;
+    }
+
+    const landingSplit = scrollDirection < 0 ? BACKWARD_LANDING_SPLIT : FORWARD_LANDING_SPLIT;
+    const landingPosition = activeJump.progress < landingSplit
+        ? jumpStart(activeJump.index) - LANDING_OVERSHOOT
+        : jumpEnd(activeJump.index) + LANDING_OVERSHOOT;
+
+    return clamp(landingPosition, 0, cameraTravelEnd(stopCount));
+};
+
+const runUnitsBefore = (jumpIndex: number): number => {
+    return jumpIndex * (RUN_LEG + HOLD_LENGTH);
+};
+
+const runDistanceAt = (cameraPosition: number, stopCount: number): number => {
+    const jumpIndex = jumpIndexAt(cameraPosition, stopCount);
+    const jumpOffset = Math.max(0, cameraPosition - jumpStart(jumpIndex));
+    const legUnits = Math.min(jumpOffset, RUN_LEG);
+    const holdUnits = clamp(jumpOffset - TRAVEL_LENGTH, 0, HOLD_LENGTH);
+    const leapProgress = clamp((jumpOffset - LEAP_START) / (TRAVEL_LENGTH - LEAP_START), 0, 1);
+
+    return RUN_SPEED * (runUnitsBefore(jumpIndex) + legUnits + holdUnits) + LEAP_DISTANCE * (jumpIndex + leapProgress);
+};
+
+const finishRunDistance = (stopCount: number): number => {
+    return runDistanceAt(cameraTravelEnd(stopCount), stopCount);
+};
+
+const rabbitHoleAt = (floorLevel: number): number => {
+    return RUN_SPEED * (runUnitsBefore(floorLevel) + RUN_LEG) + LEAP_DISTANCE * floorLevel + RABBIT_CENTER;
+};
+
 export {
     cameraDistanceToStop,
     cameraTravelEnd,
     checkpointTrackPosition,
+    finishRunDistance,
     isPanelLiveAt,
+    jumpAt,
+    jumpEnd,
+    jumpStart,
+    nearestLanding,
     pinnedScrollDistance,
+    rabbitHoleAt,
+    runDistanceAt,
     stopHoldEnd,
     stopHoldMiddle,
     stopHoldStart,

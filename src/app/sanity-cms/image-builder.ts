@@ -6,8 +6,8 @@ import { sanityConfigOf } from "../providers/api-servers";
 
 import type { SanityImageSource, ImageUrlBuilder } from "@sanity/image-url";
 
-const builder = createImageUrlBuilder(sanityConfigOf(import.meta.env));
 
+const builder = createImageUrlBuilder(sanityConfigOf(import.meta.env));
 
 function getImageBuilder(source: SanityImageSource): ImageUrlBuilder {
     return builder.image(source);

@@ -2,6 +2,7 @@ import { useTranslation } from "react-i18next";
 
 import { SiteFooter as SiteFooterBody } from "@entities/site-artwork/site-footer";
 import { CursorBlink } from "@features/site-artwork/cursor-blink";
+import { VisitorNotice } from "@widgets/analytics/visitor-notice";
 import { AnimationComposer } from "@shared/lib/components";
 
 
@@ -17,6 +18,7 @@ function SiteFooter() {
                     <SiteFooterBody.Cursor />
                 </AnimationComposer>
             </SiteFooterBody.Copyright>
+            <VisitorNotice />
         </SiteFooterBody>
     );
 }

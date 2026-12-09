@@ -12,7 +12,10 @@ const projectHeadersLoader = ({
     loaderData
 }: ProjectHeadersLoaderParams): ResponseHeaders => {
     if (loaderData?.project.kind === "terminal") {
-        return { ...PAGE_CACHE_HEADERS, ...CROSS_ORIGIN_ISOLATION_HEADERS };
+        return {
+            ...PAGE_CACHE_HEADERS,
+            ...CROSS_ORIGIN_ISOLATION_HEADERS
+        };
     }
 
     return PAGE_CACHE_HEADERS;

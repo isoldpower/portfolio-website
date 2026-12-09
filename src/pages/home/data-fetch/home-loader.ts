@@ -5,16 +5,15 @@ import { listContacts, mapContacts } from "@features/site-artwork/contacts";
 import { getExperienceSection, mapExperienceSection } from "@features/site-artwork/experience-section";
 import { preloadRabbitModel } from "@features/site-artwork/rabbit-model";
 
-import type { ProjectApiServers } from "@features/projects/api";
-import type { JourneyApiServers } from "@features/projects/portfolio-journey";
-import type { AboutApiServers } from "@features/site-artwork/about-profile";
-import type { ContactsApiServers } from "@features/site-artwork/contacts";
-import type { ExperienceApiServers } from "@features/site-artwork/experience-section";
+import type { ApiServers } from "@app/providers";
 
 
 interface HomeLoaderParams {
     context: {
-        apiServers: ProjectApiServers & AboutApiServers & ExperienceApiServers & JourneyApiServers & ContactsApiServers;
+        apiServers: Pick<
+            ApiServers,
+            'projectApi' | 'aboutApi' | 'experienceApi' | 'journeyApi' | 'contactsApi'
+        >;
     };
 }
 

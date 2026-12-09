@@ -1,4 +1,6 @@
 import { ContactsBody } from "@entities/site-artwork/contacts-body";
+import { useContactClickTracking } from "@features/analytics/contact-clicks";
+import { useAnalytics } from "@features/analytics/posthog-client";
 import { useContactLinks } from "@features/site-artwork/contacts";
 import { FocusOutline } from "@features/site-artwork/focus-outline";
 import { LinkHover } from "@features/site-artwork/link-hover";
@@ -14,6 +16,8 @@ interface ContactsListProps {
 
 function ContactsList({ contacts }: ContactsListProps) {
     const { contactLinkViews } = useContactLinks(contacts);
+    const { capture } = useAnalytics();
+    const { trackContactClick } = useContactClickTracking({ capture });
 
     return (
         <AnimationComposer>
@@ -28,7 +32,14 @@ function ContactsList({ contacts }: ContactsListProps) {
                             <AnimationComposer>
                                 <FocusOutline />
                                 <LinkHover />
-                                <ContactsBody.Link href={contactEntry.url} target={linkTarget} rel={linkRel}>
+                                <ContactsBody.Link
+                                    href={contactEntry.url}
+                                    target={linkTarget}
+                                    rel={linkRel}
+                                    onClick={() => {
+                                        trackContactClick(contactEntry);
+                                    }}
+                                >
                                     {contactEntry.value}
                                 </ContactsBody.Link>
                             </AnimationComposer>

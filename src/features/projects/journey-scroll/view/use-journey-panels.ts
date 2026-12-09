@@ -68,7 +68,7 @@ const useJourneyPanels = (): UseJourneyPanelsReturn => {
         return {
             journeyStop,
             stopIndex,
-            restOffset: PANEL_SHIFT,
+            restOffset: -PANEL_SHIFT,
             isLive: journeyState.livePanelIndex === stopIndex,
             showcasePath: `~/projects/${journeyStop.slug.replaceAll("-", "_")}`,
             screenAspectRatio: firstScreenshot ? firstScreenshot.width / firstScreenshot.height : null,

@@ -25,7 +25,7 @@ const SiteFooter: SiteFooterObject = ({ children }) => {
                 "border-t border-accent bg-background lg:h-footer"
             )}
         >
-            <DefaultGutter className="py-3">
+            <DefaultGutter className="flex-row flex-wrap items-center justify-center gap-x-4 gap-y-1 py-3">
                 {children}
             </DefaultGutter>
         </footer>

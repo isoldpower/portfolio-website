@@ -9,7 +9,9 @@ const projectHeadLoader = ({
    loaderData
 }: ProjectHeadLoaderParams) => ({
     meta: [{
-        title: loaderData ? `${loaderData.project.title} | Portfolio` : "Portfolio"
+        title: loaderData
+            ? `${loaderData.project.title} | Portfolio`
+            : "Portfolio"
     }]
 });
 

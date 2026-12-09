@@ -50,5 +50,8 @@ jobs:
             CLIENT_SANITY_API_VERSION=${{ vars.CLIENT_SANITY_API_VERSION }}
             CLIENT_SANITY_USE_CDN=${{ vars.CLIENT_SANITY_USE_CDN }}
             CLIENT_FINANCE_API_BASE_URL=${{ vars.CLIENT_FINANCE_API_BASE_URL }}
+            CLIENT_POSTHOG_KEY=${{ vars.CLIENT_POSTHOG_KEY }}
+            CLIENT_POSTHOG_HOST=${{ vars.CLIENT_POSTHOG_HOST }}
+            CLIENT_POSTHOG_UI_HOST=${{ vars.CLIENT_POSTHOG_UI_HOST }}
           cache-from: type=gha
           cache-to: type=gha,mode=max

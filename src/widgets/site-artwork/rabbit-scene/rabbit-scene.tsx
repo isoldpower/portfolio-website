@@ -2,11 +2,13 @@ import { Suspense, useRef } from "react";
 
 import { AsciiCanvas, AsciiRabbitFrame, RabbitMesh, RabbitRenderStage } from "@entities/site-artwork/ascii-rabbit";
 import { useAsciiAppear } from "@features/site-artwork/ascii-appear";
+import { useCursorField } from "@features/site-artwork/ascii-cursor-field";
 import { AsciiRasterizer } from "@features/site-artwork/ascii-rasterizer";
 import { IntroHandoff, useIntroSnapshot, useRabbitReporter } from "@features/site-artwork/intro-loader";
 import { EarSway, useEarSwayMaterial } from "@features/site-artwork/rabbit-ear-sway";
 import { RabbitModel } from "@features/site-artwork/rabbit-model";
 import { AnimationComposer } from "@shared/lib/components";
+import { useChainedArranger } from "@shared/lib/hooks";
 
 import { CELL_SIZE, EAR_SWAY_DEGREES, GLYPHS } from "./config.ts";
 
@@ -23,6 +25,8 @@ function RabbitScene() {
         isIntroDone: introPhase === "done",
         onDraw: reporter.markReady,
     });
+    const cursorField = useCursorField({ canvas: asciiCanvas });
+    const arrange = useChainedArranger(asciiAppear.arrange, cursorField);
 
     return (
         <AnimationComposer>
@@ -46,7 +50,7 @@ function RabbitScene() {
                         cell={CELL_SIZE}
                         glyphs={GLYPHS}
                         onDraw={asciiAppear.handleDraw}
-                        arrange={asciiAppear.arrange}
+                        arrange={arrange}
                     />
                 </RabbitRenderStage>
             </AsciiRabbitFrame>

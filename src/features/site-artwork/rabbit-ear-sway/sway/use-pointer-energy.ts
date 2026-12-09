@@ -1,4 +1,6 @@
-import { useCallback, useEffect, useRef } from "react";
+import { useCallback, useRef } from "react";
+
+import { useEventListener } from "@shared/lib/hooks";
 
 import { ENERGY_DECAY, ENERGY_PER_PIXEL } from "../constants.ts";
 
@@ -13,17 +15,7 @@ const usePointerEnergy = (isEnabled: boolean): UsePointerEnergyReturn => {
         energy.current = Math.min(1, energy.current + travelled * ENERGY_PER_PIXEL);
     }, []);
 
-    useEffect(() => {
-        if (!isEnabled) {
-            return;
-        }
-
-        window.addEventListener("pointermove", handlePointerMove, { passive: true });
-
-        return () => {
-            window.removeEventListener("pointermove", handlePointerMove);
-        };
-    }, [isEnabled, handlePointerMove]);
+    useEventListener("pointermove", handlePointerMove, { isEnabled, isPassive: true });
 
     return useCallback((delta: number): number => {
         energy.current *= Math.exp(-ENERGY_DECAY * delta);

@@ -1,5 +1,6 @@
-import gsap from "gsap";
 import { useCallback } from "react";
+
+import { gsap } from "@shared/lib/gsap";
 
 import { PIXEL_GRID, REVEAL_MARKERS, SINK_DISTANCE } from "../constants.ts";
 

@@ -32,7 +32,10 @@ function RootLayout() {
                 </GlobalLayout>
             </WebsiteProviders>
             {import.meta.env.DEV ? (
-                <TanStackRouterDevtools initialIsOpen={false} position="bottom-left" />
+                <TanStackRouterDevtools
+                    initialIsOpen={false}
+                    position="bottom-left"
+                />
             ) : null}
         </RootDocument>
     );

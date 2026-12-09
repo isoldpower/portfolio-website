@@ -147,26 +147,7 @@ const MINI_CARROT_ROWS = [
     "..O...",
 ];
 
-const BURIED_CARROT_ROWS = [
-    "......L....L......",
-    ".....LL...LL..L...",
-    ".L...LHL.LHL.LL...",
-    ".LL..LHL.LHLLHL...",
-    "..LL.LHLLLHLHL....",
-    "...LLLHLLHLLL.....",
-    "....LLLHLHLL......",
-    ".....LLLHLL.......",
-    "......LLHL........",
-    ".....OOOOOOO......",
-    ".....OSOOOSO......",
-    ".....OOOSOOO......",
-    "....OOOOOOOOO.....",
-    "..DDOSOOOOSODD....",
-    ".DDDDDDDDDDDDDDD..",
-];
-
 export {
-    BURIED_CARROT_ROWS,
     BURROW_ROWS,
     BUSH_ROWS,
     FINISH_ROWS,

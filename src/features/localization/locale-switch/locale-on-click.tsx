@@ -1,32 +1,34 @@
-import { cn } from "@shared/lib/utilities";
-import { useActiveLocale } from "./use-active-locale.ts";
+import { useCallback } from "react";
 
-import {type ButtonHTMLAttributes, type FC, useCallback, useMemo} from "react";
+import { cn } from "@shared/lib/utilities";
+
+import { useActiveLocale } from "./use-active-locale.ts";
+import { useChangeLocale } from "./use-change-locale.ts";
+
 import type { Locale } from "@shared/lib/i18n";
-import {useChangeLocale} from "@features/localization/locale-switch/use-change-locale.ts";
+import type { ButtonHTMLAttributes, FC } from "react";
 
 
 interface LocaleOnClickProps extends Omit<
     ButtonHTMLAttributes<HTMLButtonElement>,
-    'type' | 'aria-pressed' | 'lang'
+    "type" | "aria-pressed" | "lang"
 > {
-    locale: Locale
+    locale: Locale;
 }
 
 const LocaleOnClick: FC<LocaleOnClickProps> = ({
     locale,
     className,
+    children,
     ...props
 }) => {
     const activeLocale = useActiveLocale();
     const changeLocale = useChangeLocale();
-    const isActive = useMemo(() => {
-        return activeLocale === locale;
-    }, [activeLocale, locale]);
+    const isActive = activeLocale === locale;
 
     const handleLocaleSelect = useCallback(() => {
         void changeLocale(locale);
-    }, []);
+    }, [changeLocale, locale]);
 
     return (
         <button
@@ -35,15 +37,15 @@ const LocaleOnClick: FC<LocaleOnClickProps> = ({
             aria-pressed={isActive}
             onClick={handleLocaleSelect}
             className={cn(
-                "underline-offset-4 decoration-from-font",
+                "underline-offset-4 decoration-2",
                 isActive && "font-bold underline",
                 className
             )}
             {...props}
         >
-
+            {children}
         </button>
     );
-}
+};
 
 export { LocaleOnClick };

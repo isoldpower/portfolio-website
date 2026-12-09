@@ -13,7 +13,7 @@ const AboutBodyPortrait: FC<AboutBodyPortraitProps> = ({ className, alt, ...prop
         <figure
             className={cn(
                 "col-span-12 self-start max-md:order-2 md:col-span-5 lg:col-span-4 lg:row-span-2",
-                "border border-rule"
+                "border border-accent"
             )}
         >
             <img

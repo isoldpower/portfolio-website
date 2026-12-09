@@ -1,16 +1,28 @@
 import { useCallback, useMemo, useRef } from "react";
 
-import { HOP_CYCLE, HOP_FRAME, RUN_FRAME_COUNT, RUN_FRAME_LENGTH, RUN_FRAME_WIDTH, RUN_IDLE_MS } from "../constants.ts";
+import { useTimeout } from "@shared/lib/hooks";
+import { isHtmlElement } from "@shared/lib/utilities";
 
-import type { JourneySelector } from "../types.ts";
+import { RUN_FRAME_WIDTH, RUN_IDLE_MS } from "../constants.ts";
+import { useRabbitPose } from "./use-rabbit-pose.ts";
+
+import type { JourneySelector, JumpState, RabbitPose } from "../types.ts";
 
 
 interface RabbitMotionFrame {
     frameElement: HTMLElement;
     selectElements: JourneySelector;
-    cameraPosition: number;
+    activeJump: JumpState | null;
+    runDistance: number;
     scrollDirection: number;
-    isRunning: boolean;
+    isAtFinish: boolean;
+    isAnimated: boolean;
+}
+
+interface RabbitElements {
+    rabbitElement: HTMLElement | undefined;
+    runStripElement: HTMLElement | undefined;
+    miniRabbitElement: HTMLElement | undefined;
 }
 
 interface UseRabbitMotionReturn {
@@ -19,49 +31,119 @@ interface UseRabbitMotionReturn {
 }
 
 const useRabbitMotion = (): UseRabbitMotionReturn => {
-    const idleTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+    const { rabbitPoseOf, stripFrameOf, isHopFrameOf, isAirborne } = useRabbitPose();
+    const currentPose = useRef<RabbitPose>("idle");
+    const idleTimeout = useTimeout();
+    const lastRunDistance = useRef<number | null>(null);
+    const strideDistance = useRef(0);
 
     const stopRabbit = useCallback(() => {
-        clearTimeout(idleTimer.current);
+        idleTimeout.cancel();
+        currentPose.current = "idle";
+        lastRunDistance.current = null;
+        strideDistance.current = 0;
+    }, [idleTimeout]);
+
+    const advanceStride = useCallback((runDistance: number): number => {
+        const previousRunDistance = lastRunDistance.current ?? runDistance;
+
+        strideDistance.current += Math.abs(runDistance - previousRunDistance);
+        lastRunDistance.current = runDistance;
+        return strideDistance.current;
     }, []);
 
     const findHtmlElement = useCallback((
         selectElements: JourneySelector,
         selector: string
     ): HTMLElement | undefined => {
-        return selectElements(selector).find((candidateElement): candidateElement is HTMLElement => {
-            return candidateElement instanceof HTMLElement;
-        });
+        return selectElements(selector).find(isHtmlElement);
     }, []);
 
-    const scheduleIdlePose = useCallback((
+    const findRabbitElements = useCallback((selectElements: JourneySelector): RabbitElements => {
+        return {
+            rabbitElement: findHtmlElement(selectElements, '[data-journey="rabbit"]'),
+            runStripElement: findHtmlElement(selectElements, '[data-journey="rabbit-run"]'),
+            miniRabbitElement: findHtmlElement(selectElements, '[data-journey="mini-rabbit"]'),
+        };
+    }, [findHtmlElement]);
+
+    const applyPose = useCallback((
+        frameElement: HTMLElement,
         rabbitElement: HTMLElement | undefined,
-        miniRabbitElement: HTMLElement | undefined
+        rabbitPose: RabbitPose
     ) => {
-        clearTimeout(idleTimer.current);
-        idleTimer.current = setTimeout(() => {
-            rabbitElement?.setAttribute("data-running", "false");
+        frameElement.dataset.rabbitPose = rabbitPose;
+        rabbitElement?.setAttribute("data-pose", rabbitPose);
+        currentPose.current = rabbitPose;
+    }, []);
+
+    const applyStripFrame = useCallback((runStripElement: HTMLElement | undefined, stripFrame: number) => {
+        if (runStripElement) {
+            runStripElement.style.backgroundPositionX = `${String(-stripFrame * RUN_FRAME_WIDTH)}px`;
+        }
+    }, []);
+
+    const applyLanding = useCallback((rabbitElement: HTMLElement | undefined, rabbitPose: RabbitPose) => {
+        if (isAirborne(rabbitPose)) {
+            rabbitElement?.setAttribute("data-landing", "false");
+        }
+        if (isAirborne(currentPose.current) && !isAirborne(rabbitPose)) {
+            rabbitElement?.setAttribute("data-landing", "true");
+        }
+    }, [isAirborne]);
+
+    const scheduleRestPose = useCallback((
+        frameElement: HTMLElement,
+        { rabbitElement, miniRabbitElement }: RabbitElements,
+        restPose: RabbitPose
+    ) => {
+        idleTimeout.schedule(() => {
+            if (isAirborne(currentPose.current)) {
+                return;
+            }
+
+            applyPose(frameElement, rabbitElement, restPose);
             miniRabbitElement?.setAttribute("data-hop", "false");
         }, RUN_IDLE_MS);
-    }, []);
+    }, [idleTimeout, isAirborne, applyPose]);
 
     const moveRabbit = useCallback((motionFrame: RabbitMotionFrame) => {
-        const { frameElement, selectElements, cameraPosition, scrollDirection, isRunning } = motionFrame;
-        const rabbitElement = findHtmlElement(selectElements, '[data-journey="rabbit"]');
-        const runStripElement = findHtmlElement(selectElements, '[data-journey="rabbit-run"]');
-        const miniRabbitElement = findHtmlElement(selectElements, '[data-journey="mini-rabbit"]');
-        const runFrameIndex = Math.floor(cameraPosition / RUN_FRAME_LENGTH) % RUN_FRAME_COUNT;
-        const isHopFrame = runFrameIndex % HOP_CYCLE === HOP_FRAME;
+        const {
+            frameElement,
+            selectElements,
+            activeJump,
+            runDistance,
+            scrollDirection,
+            isAtFinish,
+            isAnimated
+        } = motionFrame;
+        const rabbitElements = findRabbitElements(selectElements);
+        const { rabbitElement, runStripElement, miniRabbitElement } = rabbitElements;
+        const restPose: RabbitPose = isAtFinish ? "carrot" : "idle";
+        const rabbitPose = isAnimated ? rabbitPoseOf(activeJump, scrollDirection) : restPose;
+        const stripFrame = stripFrameOf(rabbitPose, advanceStride(runDistance));
 
         frameElement.dataset.direction = scrollDirection < 0 ? "backward" : "forward";
-        if (runStripElement) {
-            runStripElement.style.backgroundPositionX = `${String(-runFrameIndex * RUN_FRAME_WIDTH)}px`;
+        applyStripFrame(runStripElement, stripFrame);
+        applyLanding(rabbitElement, rabbitPose);
+        if (!isAtFinish) {
+            rabbitElement?.setAttribute("data-carrot", "buried");
         }
 
-        rabbitElement?.setAttribute("data-running", String(isRunning));
-        miniRabbitElement?.setAttribute("data-hop", String(isRunning && isHopFrame));
-        scheduleIdlePose(rabbitElement, miniRabbitElement);
-    }, [findHtmlElement, scheduleIdlePose]);
+        applyPose(frameElement, rabbitElement, rabbitPose);
+        miniRabbitElement?.setAttribute("data-hop", String(isHopFrameOf(rabbitPose, stripFrame)));
+        scheduleRestPose(frameElement, rabbitElements, restPose);
+    }, [
+        findRabbitElements,
+        rabbitPoseOf,
+        stripFrameOf,
+        advanceStride,
+        applyStripFrame,
+        applyLanding,
+        applyPose,
+        isHopFrameOf,
+        scheduleRestPose
+    ]);
 
     return useMemo(() => {
         return { moveRabbit, stopRabbit };

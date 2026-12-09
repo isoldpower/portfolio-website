@@ -13,7 +13,7 @@ const ExperienceBodyVideo: FC<ExperienceBodyVideoProps> = ({ className, ...props
         <figure
             className={cn(
                 "relative col-span-12 aspect-2/1 self-start overflow-hidden",
-                "border border-rule bg-background max-sm:w-full max-sm:max-w-125 max-sm:justify-self-center",
+                "border border-accent bg-background max-sm:w-full max-sm:max-w-125 max-sm:justify-self-center",
                 "max-sm:@container-size sm:col-span-4 sm:aspect-auto sm:self-stretch lg:col-span-3 lg:col-start-10"
             )}
         >
