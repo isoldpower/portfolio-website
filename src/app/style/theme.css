@@ -60,6 +60,7 @@
     --animate-callout-bob: callout-bob 2.4s steps(1) infinite;
     --animate-attention-ping: attention-ping 3.6s steps(12) 1s infinite;
     --animate-attention-glow: attention-glow 3.6s steps(18) 1s infinite;
+    --animate-pixel-run: pixel-run 1.6s steps(16) infinite;
 
     @keyframes blink {
         50% {
@@ -165,6 +166,22 @@
         }
         20% {
             text-shadow: var(--text-shadow-glow);
+        }
+    }
+
+    @keyframes pixel-run {
+        0% {
+            opacity: 1;
+        }
+        12% {
+            opacity: 0.55;
+        }
+        25% {
+            opacity: 0.3;
+        }
+        40%,
+        100% {
+            opacity: 0.12;
         }
     }
 

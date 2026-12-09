@@ -70,7 +70,7 @@ const WARSHIPS_SOURCE: ThemeSpriteSource = {
     height: 133,
     blinkSeconds: 2.2,
     entry: { width: 56, height: 58 },
-    exit: { width: 100, height: 98 },
+    exit: { width: 168, height: 124 },
 };
 const NETWORK_SOURCE: ThemeSpriteSource = {
     location: "dns",

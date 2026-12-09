@@ -9,3 +9,6 @@ export { TraceDrawerBar } from './trace-drawer-bar.tsx';
 export { TraceSelectorBar } from './trace-selector-bar.tsx';
 export { TraceStatusLine } from './trace-status-line.tsx';
 export { TraceDeliveryNote } from './trace-delivery-note.tsx';
+export { TraceDesktopNotice } from './trace-desktop-notice.tsx';
+export { TraceMapLoading } from './trace-map-loading.tsx';
+export { TraceMapError } from './trace-map-error.tsx';

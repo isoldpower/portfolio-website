@@ -15,7 +15,7 @@ const FinanceInfraLaneExternal: FC<FinanceInfraLaneExternalProps> = ({ nodes, ch
     }
 
     return (
-        <div className="mt-3 flex flex-wrap items-center gap-2 rounded-md border border-external/40 bg-external/[0.06] px-2 py-1.5">
+        <div className="mt-3 flex flex-wrap items-center gap-2 border border-external/40 bg-external/[0.06] px-2 py-1.5">
             <Overline as="span" className="mr-1 text-external">External</Overline>
             {nodes.map(children)}
         </div>

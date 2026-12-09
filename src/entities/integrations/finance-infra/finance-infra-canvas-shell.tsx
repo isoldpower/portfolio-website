@@ -20,7 +20,7 @@ const FinanceInfraCanvasShell: FinanceInfraCanvasShellObject = ({ children }) =>
     return (
         <div
             ref={registry.containerRef}
-            className="relative grid grid-cols-[10fr_70fr_20fr] gap-x-6 rounded-xl border border-foreground/10 p-4"
+            className="relative grid grid-cols-[10fr_70fr_20fr] gap-x-6 border border-accent/40 bg-background p-4"
         >
             {children}
         </div>

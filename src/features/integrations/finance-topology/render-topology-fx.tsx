@@ -1,9 +1,9 @@
-import { Caption, ErrorText } from "@shared/ui-toolkit";
-
 import type { ReactNode } from "react";
 
 
 type Falsy = false | 0 | "" | null | undefined;
+
+const UNKNOWN_ERROR_MESSAGE = "Anonymous Error";
 
 interface RenderTopologyFx<T> {
     children: ((topology: Exclude<T, Falsy>) => ReactNode) | ReactNode;
@@ -11,6 +11,8 @@ interface RenderTopologyFx<T> {
     isPending: boolean;
     isError: boolean;
     error: { message: string } | null;
+    pendingFallback: ReactNode;
+    renderError: (message: string) => ReactNode;
 }
 
 function RenderTopologyFx<T>({
@@ -18,20 +20,14 @@ function RenderTopologyFx<T>({
     isError,
     error,
     topology,
+    pendingFallback,
+    renderError,
     children
 }: RenderTopologyFx<T>) {
     if (isPending) {
-        return (
-            <Caption>
-                Loading the infrastructure map...
-            </Caption>
-        );
+        return pendingFallback;
     } else if (isError || !topology) {
-        return (
-            <ErrorText>
-                Couldn't load the infrastructure map: {error?.message ?? 'Anonymous Error'}
-            </ErrorText>
-        );
+        return renderError(error?.message ?? UNKNOWN_ERROR_MESSAGE);
     }
 
     return typeof children === 'function'

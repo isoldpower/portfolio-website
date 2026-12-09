@@ -17,13 +17,13 @@ const InfoHintContent: FC<InfoHintContentProps> = ({ className, children }) => (
             sideOffset={6}
             collisionPadding={16}
             className={cn(
-                "layer-overlay max-w-xs rounded-md border border-foreground/10 bg-background px-3 py-2",
+                "layer-overlay max-w-xs border border-accent bg-surface px-3 py-2 font-mono",
                 "text-xs leading-relaxed text-muted shadow-lg",
                 className
             )}
         >
             {children}
-            <Tooltip.Arrow className="fill-background" />
+            <Tooltip.Arrow className="fill-accent" />
         </Tooltip.Content>
     </Tooltip.Portal>
 );

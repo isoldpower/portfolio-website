@@ -22,7 +22,7 @@ type FinanceInfraCanvasGatewayObject = FC<FinanceInfraCanvasGatewayProps> & {
 };
 
 const FinanceInfraCanvasGateway: FinanceInfraCanvasGatewayObject = ({ children }) => (
-    <div className="flex h-full gap-2 rounded-lg border border-dashed border-accent/40 bg-accent/[0.04] py-3 pr-2 pl-1.5">
+    <div className="flex h-full gap-2 border border-dashed border-accent/40 bg-accent/[0.04] py-3 pr-2 pl-1.5">
         {children}
     </div>
 );

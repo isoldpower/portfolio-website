@@ -11,12 +11,12 @@ function ExternalLinkIcon({ size = 14, className }: IconProps) {
     return <Icons.ArrowUpRight size={size} className={className} aria-hidden />;
 }
 
-function ArrowDownIcon({ size = 14, className }: IconProps) {
-    return <Icons.ArrowDown size={size} className={className} aria-hidden />;
+function ArrowUpIcon({ size = 14, className }: IconProps) {
+    return <Icons.ArrowUp size={size} className={className} aria-hidden />;
 }
 
 function ChevronRightIcon({ size = 14, className }: IconProps) {
     return <Icons.ChevronRight size={size} className={className} aria-hidden />;
 }
 
-export { ArrowDownIcon, BackIcon, ExternalLinkIcon, ChevronRightIcon };
+export { ArrowUpIcon, BackIcon, ExternalLinkIcon, ChevronRightIcon };

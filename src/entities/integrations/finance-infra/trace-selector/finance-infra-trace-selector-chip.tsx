@@ -24,14 +24,14 @@ const FinanceInfraTraceSelectorChip: FC<FinanceInfraTraceSelectorChipProps> = ({
             aria-checked={isSelected}
             onClick={() => { flow.selectTrace(trace?.traceId ?? null); }}
             className={cn(
-                "flex shrink-0 cursor-pointer items-center gap-2 rounded-md border px-2.5 py-1.5 text-xs",
-                "outline-none transition-colors duration-150 focus-visible:ring-2 focus-visible:ring-accent/40",
+                "flex shrink-0 cursor-pointer items-center gap-2 border px-2.5 py-1.5 text-xs",
+                "outline-none transition-colors duration-150 focus-visible:ring-2 focus-visible:ring-accent/60",
                 isSelected
-                    ? "border-accent bg-accent/10 text-foreground"
-                    : "border-foreground/15 text-muted hover:border-foreground/30 hover:text-foreground"
+                    ? "border-accent bg-accent/15 text-highlight"
+                    : "border-accent/35 bg-background text-muted hover:border-accent hover:text-accent"
             )}
         >
-            {trace?.hasError === true && <span className="size-1.5 rounded-full bg-negative" />}
+            {trace?.hasError === true && <span className="size-1.5 bg-negative" />}
             {children}
         </button>
     );

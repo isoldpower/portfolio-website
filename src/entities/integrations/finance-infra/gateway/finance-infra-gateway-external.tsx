@@ -13,7 +13,7 @@ const FinanceInfraGatewayExternal: FC<FinanceInfraGatewayExternalProps> = ({ nod
     }
 
     return (
-        <div className="flex flex-col items-center gap-2 rounded-md border border-external/40 bg-external/[0.06] p-1.5">
+        <div className="flex flex-col items-center gap-2 border border-external/40 bg-external/[0.06] p-1.5">
             {nodes.map(children)}
         </div>
     );

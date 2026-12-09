@@ -1,7 +1,7 @@
 import {
     Activity,
     AlertTriangle,
-    ArrowDown,
+    ArrowUp,
     ArrowLeft,
     ArrowUpRight,
     BookLock,
@@ -34,7 +34,7 @@ import type { LucideProps } from "lucide-react";
 const Icons = {
     Activity,
     AlertTriangle,
-    ArrowDown,
+    ArrowUp,
     ArrowLeft,
     ArrowUpRight,
     BookLock,

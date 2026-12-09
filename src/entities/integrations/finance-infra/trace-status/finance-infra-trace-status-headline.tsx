@@ -9,7 +9,7 @@ import type { FC, ReactNode } from "react";
 const STATUS_HEADLINES: Record<FinanceTraceStatus, string> = {
     idle: "Live tracing starts once the demo loads",
     connecting: "Connecting to the live trace stream…",
-    waiting: "Listening · use the app above to send a request",
+    waiting: "Listening · use the app below to send a request",
     tracing: "Tracing the latest request",
     viewing: "Viewing an earlier request",
     error: "Live trace stream is unavailable",
@@ -23,7 +23,7 @@ const FinanceInfraTraceStatusHeadline: FC<FinanceInfraTraceStatusHeadlineProps> 
     const { flow } = useFinanceInfraCanvas();
 
     return (
-        <Text tone="strong">
+        <Text tone="accent">
             {STATUS_HEADLINES[flow.status]}
             {children}
         </Text>

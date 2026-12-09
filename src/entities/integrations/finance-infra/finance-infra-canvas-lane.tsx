@@ -22,7 +22,7 @@ type FinanceInfraCanvasLaneObject = FC<FinanceInfraCanvasLaneProps> & {
 };
 
 const FinanceInfraCanvasLane: FinanceInfraCanvasLaneObject = ({ children }) => (
-    <div className="rounded-lg border border-foreground/10 bg-foreground/[0.02] p-3">
+    <div className="border border-dashed border-accent/30 bg-surface/60 p-3">
         {children}
     </div>
 );

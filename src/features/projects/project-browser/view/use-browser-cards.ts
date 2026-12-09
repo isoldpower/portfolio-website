@@ -1,10 +1,12 @@
-import { useMemo } from "react";
+import { useCallback, useMemo } from "react";
 import { useTranslation } from "react-i18next";
 import { resolveKindLabel } from "@entities/projects/visual-map";
 import { useLocalize } from "@features/localization/localized-value";
 import { PROJECTS_PER_PAGE } from "../constants.ts";
 import { useProjectBrowser } from "../context/use-project-browser.ts";
+import { useWireframeSlots } from "./use-wireframe-slots.ts";
 
+import type { BrowserWireframeSlot } from "./use-wireframe-slots.ts";
 import type { ProjectCard } from "@entities/projects/model";
 
 
@@ -19,7 +21,7 @@ interface BrowserCardView {
 
 interface UseBrowserCardsReturn {
     cardViews: readonly BrowserCardView[];
-    fillerCount: number;
+    wireframeSlots: readonly BrowserWireframeSlot[];
     statusText: string;
     isEmpty: boolean;
 }
@@ -27,26 +29,29 @@ interface UseBrowserCardsReturn {
 const useBrowserCards = (): UseBrowserCardsReturn => {
     const { t } = useTranslation();
     const localize = useLocalize();
-    const { pageProjects, matchingProjects, pageIndex, pageCount } = useProjectBrowser();
+    const { pageProjects, matchingProjects, pageIndex } = useProjectBrowser();
+    const wireframeSlots = useWireframeSlots(pageProjects.length);
+
+    const buildBrowserCard = useCallback((project: ProjectCard) => {
+        const kindLabel = resolveKindLabel(project.kind);
+
+        return {
+            project,
+            kindLabel,
+            descriptionText: localize(project.description),
+            techText: project.tech.join(", "),
+            imageAlt: (project.image && localize(project.image.alt)) || project.title,
+            placeholderTitle: `[ ${kindLabel.toUpperCase()} ]`,
+        };
+    }, []);
 
     return useMemo(() => {
-        const cardViews = pageProjects.map((project): BrowserCardView => {
-            const kindLabel = resolveKindLabel(project.kind);
-
-            return {
-                project,
-                kindLabel,
-                descriptionText: localize(project.description),
-                techText: project.tech.join(", "),
-                imageAlt: (project.image && localize(project.image.alt)) || project.title,
-                placeholderTitle: `[ ${kindLabel.toUpperCase()} ]`,
-            };
-        });
+        const cardViews = pageProjects.map(buildBrowserCard);
         const firstShownPosition = pageIndex * PROJECTS_PER_PAGE + 1;
 
         return {
             cardViews,
-            fillerCount: pageCount > 1 ? PROJECTS_PER_PAGE - pageProjects.length : 0,
+            wireframeSlots,
             statusText: matchingProjects.length === 0
                 ? t("browser.status_empty")
                 : t("browser.status", {
@@ -56,7 +61,7 @@ const useBrowserCards = (): UseBrowserCardsReturn => {
                 }),
             isEmpty: matchingProjects.length === 0,
         };
-    }, [pageProjects, matchingProjects.length, pageIndex, pageCount, localize, t]);
+    }, [pageProjects, matchingProjects.length, pageIndex, wireframeSlots, localize, t]);
 };
 
 export { useBrowserCards };

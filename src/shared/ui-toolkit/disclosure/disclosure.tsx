@@ -23,7 +23,7 @@ type DisclosureObject = FC<DisclosureProps> & {
 const Disclosure: DisclosureObject = ({ className, ...props }) => {
     return (
         <Collapsible.Root
-            className={cn("min-w-0 rounded-xl border border-foreground/10", className)}
+            className={cn("min-w-0 border border-accent bg-surface font-mono", className)}
             {...props}
         />
     );

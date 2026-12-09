@@ -19,7 +19,7 @@ const FinanceInfraTraceDrawerHeadline: FC = () => {
     const { flow } = useFinanceInfraCanvas();
 
     return (
-        <Text tone="strong" truncate className="min-w-0 flex-1">
+        <Text tone="accent" truncate className="min-w-0 flex-1">
             {DRAWER_HEADLINES[flow.status]}
             {flow.status === "tracing" && (
                 <Text tone="muted">{` · ${String(flow.hops.length)} hops`}</Text>

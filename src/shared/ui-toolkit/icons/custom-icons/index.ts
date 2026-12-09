@@ -1,4 +1,4 @@
-export { ArrowDownIcon, BackIcon, ExternalLinkIcon, ChevronRightIcon } from "./navigation-icons.tsx";
+export { ArrowUpIcon, BackIcon, ExternalLinkIcon, ChevronRightIcon } from "./navigation-icons.tsx";
 export { CheckIcon, CopyIcon, LockIcon, AlertIcon, InfoIcon } from "./status-icons.tsx";
 export { TerminalIcon, GlobeIcon, ChipIcon, PlayIcon } from "./media-icons.tsx";
 export { GithubIcon } from "./github-icon.tsx";

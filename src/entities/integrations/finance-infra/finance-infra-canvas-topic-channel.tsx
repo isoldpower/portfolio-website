@@ -30,7 +30,7 @@ const FinanceInfraCanvasTopicChannel: FinanceInfraCanvasTopicChannelObject = ({ 
             aria-label={`${channel.title} channel`}
             style={placement === undefined ? undefined : { left: placement.x, top: placement.y }}
             className={cn(
-                "absolute flex items-start gap-1 rounded-full border border-foreground/20 p-0.5",
+                "absolute flex items-start gap-1 border border-dashed border-accent/30 p-0.5",
                 placement === undefined ? "invisible left-0 top-0" : "transition-[top,left] duration-200"
             )}
         >

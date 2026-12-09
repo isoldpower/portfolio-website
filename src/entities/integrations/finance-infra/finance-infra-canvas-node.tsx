@@ -15,9 +15,9 @@ import type { FC, ReactNode } from "react";
 
 
 const EMPHASIS_CLASSES: Record<FinanceInfraEmphasis, string> = {
-    default: "border-foreground/15",
-    active: "border-accent shadow-sm",
-    muted: "border-foreground/10 opacity-40",
+    default: "border-accent/35",
+    active: "border-accent shadow-[0_0_0_1px_var(--color-accent)]",
+    muted: "border-accent/20 opacity-40",
 };
 
 interface FinanceInfraCanvasNodeProps {
@@ -43,7 +43,7 @@ const FinanceInfraCanvasNode: FinanceInfraCanvasNodeObject = ({ node, children, 
             data-node-id={node.id}
             data-node-type={node.type}
             className={cn(
-                "relative z-10 flex min-w-0 items-center gap-2 rounded-md border bg-background px-2 py-1.5",
+                "relative z-10 flex min-w-0 items-center gap-2 border bg-background px-2 py-1.5",
                 "outline-none transition-[opacity,border-color,box-shadow] duration-200",
                 "focus-visible:ring-2 focus-visible:ring-accent/40",
                 vertical && "px-1.5 py-2 [writing-mode:vertical-rl] [&_svg]:rotate-90",

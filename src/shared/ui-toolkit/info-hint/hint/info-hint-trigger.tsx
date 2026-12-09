@@ -18,7 +18,7 @@ const InfoHintTrigger: FC<InfoHintTriggerProps> = ({ label, className }) => (
             type="button"
             aria-label={label}
             className={cn(
-                "shrink-0 cursor-help rounded-full p-1.5 text-subtle outline-none transition-colors",
+                "shrink-0 cursor-help p-1.5 text-accent outline-none transition-colors",
                 "hover:text-foreground focus-visible:ring-2 focus-visible:ring-accent/40",
                 className
             )}

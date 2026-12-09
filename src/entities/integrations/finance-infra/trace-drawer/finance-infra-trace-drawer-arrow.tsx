@@ -1,10 +1,10 @@
-import { ArrowDownIcon } from "@shared/ui-toolkit";
+import { ArrowUpIcon } from "@shared/ui-toolkit";
 
 import type { FC } from "react";
 
 
 const FinanceInfraTraceDrawerArrow: FC = () => (
-    <ArrowDownIcon size={14} className="shrink-0 text-subtle" />
+    <ArrowUpIcon size={14} className="shrink-0 text-accent" />
 );
 
 FinanceInfraTraceDrawerArrow.displayName = "FinanceInfraTraceDrawerArrow";

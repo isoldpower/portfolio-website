@@ -14,7 +14,7 @@ const DisclosureTrigger: FC<DisclosureTriggerProps> = ({ className, children, ..
         <Collapsible.Trigger
             className={cn(
                 "group flex w-full min-w-0 cursor-pointer items-center justify-between gap-3 px-4 py-3 text-left",
-                "rounded-xl outline-none focus-visible:ring-2 focus-visible:ring-accent/40",
+                "outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-accent/60",
                 className
             )}
             {...props}
@@ -22,7 +22,7 @@ const DisclosureTrigger: FC<DisclosureTriggerProps> = ({ className, children, ..
             <span className="min-w-0 flex-1">{children}</span>
             <ChevronRightIcon
                 size={16}
-                className="shrink-0 text-subtle transition-transform duration-200 group-data-[state=open]:rotate-90"
+                className="shrink-0 text-accent transition-transform duration-200 group-data-[state=open]:rotate-90"
             />
         </Collapsible.Trigger>
     );
