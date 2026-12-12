@@ -12,6 +12,7 @@ const en = {
         portfolio: "portfolio",
         "project-browser": "projects",
         contacts: "contacts",
+        sections_label: "Sections",
     },
     hero: {
         kicker: "[ whoami ]",
@@ -35,7 +36,7 @@ const en = {
         note_label: "// NOTE:",
     },
     experience: {
-        label: "[ 02_experience_&_qualifications ]",
+        label: "[ 03_experience_&_qualifications ]",
         commands: {
             work: "> ls experience/ --tree",
             education: "> ls education/ --tree",
@@ -43,7 +44,7 @@ const en = {
         present: "present",
     },
     journey: {
-        label: "[ 03_portfolio_&_technologies ]",
+        label: "[ 02_portfolio_&_technologies ]",
         region_label: "Scroll-driven portfolio journey",
         player: "PLAYER: PORTFOLIO_VISITOR",
         score: "HI {{high}} · {{current}}",
@@ -55,18 +56,23 @@ const en = {
         finish_marker: "Finish",
         you_are_here: "You are here",
         rabbit: "Pixel rabbit mascot",
-        rabbit_pull: "Help the rabbit pull out the carrot",
         explore: "Explore project",
         no_preview: "no preview yet",
         start: {
             title: "PRESS START",
             action: "Start the journey",
-            note: "{{amount}} LOCATIONS AHEAD · SCROLL TO PLAY",
+            note_one: "{{amount}} LOCATION AHEAD · SCROLL TO PLAY",
+            note_few: "{{amount}} LOCATIONS AHEAD · SCROLL TO PLAY",
+            note_many: "{{amount}} LOCATIONS AHEAD · SCROLL TO PLAY",
+            note_other: "{{amount}} LOCATIONS AHEAD · SCROLL TO PLAY",
         },
         finish: {
             title: "GAME OVER",
             action: "View other projects",
-            note: "{{amount}} LOCATIONS EXPLORED",
+            note_one: "{{amount}} LOCATION EXPLORED",
+            note_few: "{{amount}} LOCATIONS EXPLORED",
+            note_many: "{{amount}} LOCATIONS EXPLORED",
+            note_other: "{{amount}} LOCATIONS EXPLORED",
         },
         hint: "scroll to make the rabbit jump ↓",
         hint_done: "run complete",
@@ -97,6 +103,7 @@ const en = {
         island_pull: "Help the rabbit pull out the carrot",
         island_title: "Stuck carrot.",
         island_done_title: "Got it!",
+        island_hint: "Click me!",
     },
     footer: {
         copyright: "© {{year}} nikita lapin — built line by line.",
@@ -122,9 +129,9 @@ const en = {
         sources: "Source code",
         sources_aria: "Open repository {{title}}",
         intro: {
-            terminal: "This is a terminal, you can test this project here.",
-            web: "This is the live build, you can try this project here.",
-            embedded: "This is the device in action, see how this project works.",
+            terminal: "This is a terminal. You can test this project right here.",
+            web: "This is the live build. You can try this project right here.",
+            embedded: "This is the device in action. See how this project works.",
         },
         previous: "previous",
         next: "next",
@@ -173,6 +180,7 @@ const en = {
         },
     },
     locale: {
+        label: "Language",
         en: "English",
         ru: "Русский",
     },

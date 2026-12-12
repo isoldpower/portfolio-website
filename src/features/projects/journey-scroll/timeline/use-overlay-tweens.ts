@@ -8,7 +8,7 @@ import type { JourneyTweenBuilder } from "../types.ts";
 type UseOverlayTweensReturn = JourneyTweenBuilder;
 
 const useOverlayTweens = (): UseOverlayTweensReturn => {
-    return useCallback(({ timeline, selectElements, travelEnd }) => {
+    return useCallback(({ timeline, frameElement, selectElements, travelEnd }) => {
         const startFadeAt = START_FADE[0] * travelEnd;
         const startFadeDuration = (START_FADE[1] - START_FADE[0]) * travelEnd;
         const finishFadeAt = FINISH_FADE[0] * travelEnd;
@@ -35,6 +35,12 @@ const useOverlayTweens = (): UseOverlayTweensReturn => {
             selectElements('[data-journey="finish"]'),
             { opacity: 0 },
             { opacity: 1, duration: finishFadeDuration, ease: FADE_EASE },
+            finishFadeAt
+        );
+        timeline.fromTo(
+            frameElement,
+            { "--journey-center": 0 },
+            { "--journey-center": 1, duration: finishFadeDuration, ease: FADE_EASE },
             finishFadeAt
         );
         timeline.fromTo(

@@ -34,7 +34,6 @@ const EMERGE_EASE = "power2.out";
 const FORWARD_LANDING_SPLIT = 0.3;
 const BACKWARD_LANDING_SPLIT = 0.7;
 const FINISH_RUN = 360;
-const FINISH_TOLERANCE = 4;
 const RUN_LEG = BURROW_POINT * TRAVEL_LENGTH;
 const LEAP_START = EMERGE_POINT * TRAVEL_LENGTH;
 
@@ -70,12 +69,12 @@ const HOP_CYCLE = 3;
 const TIMELINE_DEFAULTS = { ease: "none" } as const;
 const PIN_SETTINGS = {
     pin: true,
-    scrub: true,
+    scrub: 0.8,
     invalidateOnRefresh: true,
 } as const;
 const SNAP_SETTINGS = {
-    delay: 0.15,
-    duration: { min: 0.2, max: 0.6 },
+    delay: 0.3,
+    duration: { min: 0.3, max: 0.7 },
     ease: "power1.inOut",
     inertia: false,
 } as const;
@@ -153,7 +152,6 @@ export {
     FALL_FRAME,
     FINISH_FADE,
     FINISH_RUN,
-    FINISH_TOLERANCE,
     FLOOR_HEIGHT,
     FLOOR_TWEEN,
     FORWARD_LANDING_SPLIT,

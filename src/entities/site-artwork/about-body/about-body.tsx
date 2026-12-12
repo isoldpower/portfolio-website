@@ -39,7 +39,7 @@ type AboutBodyObject = FC<AboutBodyProps> & {
 const AboutBody: AboutBodyObject = ({ className, ...props }) => {
     return (
         <section
-            className={cn("grid grid-cols-12 gap-x-gutter gap-y-7", className)}
+            className={cn("grid grid-cols-12 gap-x-gutter gap-y-6 lg:grid-rows-[auto_auto_1fr]", className)}
             {...props}
         />
     );

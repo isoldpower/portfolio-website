@@ -1,5 +1,4 @@
 import { LEDGE_HEIGHT } from "./constants.ts";
-import { JourneySceneCarrot } from "./scene/journey-scene-carrot.tsx";
 import { JourneySceneFloor } from "./scene/journey-scene-floor.tsx";
 import { JourneySceneGround } from "./scene/journey-scene-ground.tsx";
 import { JourneySceneHills } from "./scene/journey-scene-hills.tsx";
@@ -12,7 +11,6 @@ import { JourneySceneTower } from "./scene/journey-scene-tower.tsx";
 import { JourneySceneWorldItem } from "./scene/journey-scene-world-item.tsx";
 import { JourneySceneWorld } from "./scene/journey-scene-world.tsx";
 
-import type { JourneySceneCarrotProps } from "./scene/journey-scene-carrot.tsx";
 import type { JourneySceneFloorProps } from "./scene/journey-scene-floor.tsx";
 import type { JourneySceneGroundProps } from "./scene/journey-scene-ground.tsx";
 import type { JourneySceneHillsProps } from "./scene/journey-scene-hills.tsx";
@@ -41,7 +39,6 @@ type JourneySceneObject = FC<JourneySceneProps> & {
     WorldItem: FC<JourneySceneWorldItemProps>;
     Rabbit: FC<JourneySceneRabbitProps>;
     OldTree: FC<JourneySceneOldTreeProps>;
-    Carrot: FC<JourneySceneCarrotProps>;
     Hole: FC<JourneySceneHoleProps>;
     Landmark: FC<JourneySceneLandmarkProps>;
     Ground: FC<JourneySceneGroundProps>;
@@ -70,7 +67,6 @@ JourneyScene.World = JourneySceneWorld;
 JourneyScene.WorldItem = JourneySceneWorldItem;
 JourneyScene.Rabbit = JourneySceneRabbit;
 JourneyScene.OldTree = JourneySceneOldTree;
-JourneyScene.Carrot = JourneySceneCarrot;
 JourneyScene.Hole = JourneySceneHole;
 JourneyScene.Landmark = JourneySceneLandmark;
 JourneyScene.Ground = JourneySceneGround;

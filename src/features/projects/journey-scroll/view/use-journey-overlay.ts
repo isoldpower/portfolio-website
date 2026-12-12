@@ -24,11 +24,11 @@ const useJourneyOverlay = (overlayKind: JourneyOverlayKind): UseJourneyOverlayRe
     return useMemo(() => {
         return {
             titleText: t(`journey.${overlayKind}.title`),
-            noteText: t(`journey.${overlayKind}.note`, { amount: locationAmount }),
+            noteText: t(`journey.${overlayKind}.note`, { count: journeyStops.length, amount: locationAmount }),
             actionText: t(`journey.${overlayKind}.action`),
             isInteractive: journeyState.phase === overlayKind,
         };
-    }, [t, overlayKind, locationAmount, journeyState.phase]);
+    }, [t, overlayKind, journeyStops.length, locationAmount, journeyState.phase]);
 };
 
 export { useJourneyOverlay };

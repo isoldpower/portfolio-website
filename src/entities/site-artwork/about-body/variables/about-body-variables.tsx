@@ -11,7 +11,7 @@ const AboutBodyVariables: FC<AboutBodyVariablesProps> = ({ className, children, 
             className={cn(
                 "col-span-12 self-start p-3 max-md:order-1",
                 "bg-background/55 font-mono text-md text-foreground backdrop-blur-[10px]",
-                "lg:col-span-8 lg:self-end",
+                "lg:col-span-8",
                 className
             )}
             {...props}

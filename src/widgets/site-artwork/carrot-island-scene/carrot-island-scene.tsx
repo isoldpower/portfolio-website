@@ -13,7 +13,10 @@ function CarrotIslandScene() {
 
     return (
         <CarrotIsland ref={ref}>
-            <CarrotIsland.Caption title={t(isPulled ? "contacts.island_done_title" : "contacts.island_title")} />
+            <CarrotIsland.Caption
+                title={t(isPulled ? "contacts.island_done_title" : "contacts.island_title")}
+                hint={isPulled ? undefined : t("contacts.island_hint")}
+            />
             <CarrotIsland.Stage>
                 <CarrotIsland.Rabbit carrot={carrot} label={t("contacts.island_label")} />
                 <AnimationComposer>
