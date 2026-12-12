@@ -6,6 +6,7 @@ import { useIntroStage } from "./use-intro-stage.ts";
 interface UseRabbitReporterReturn {
     reportProgress: (progress: number) => void;
     markReady: (canvas: HTMLCanvasElement) => void;
+    markFailed: () => void;
 }
 
 const ignore = (): void => {
@@ -19,6 +20,7 @@ const useRabbitReporter = (): UseRabbitReporterReturn => {
         return {
             reportProgress: store?.reportRabbitProgress ?? ignore,
             markReady: store?.markRabbitReady ?? ignore,
+            markFailed: store?.markRabbitFailed ?? ignore,
         };
     }, [store]);
 };

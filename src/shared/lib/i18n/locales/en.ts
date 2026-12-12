@@ -28,6 +28,7 @@ const en = {
         note: "rabbit drawn in + $ @",
         pet_title: "Pet me.",
         pet_hint: "I can move my ears",
+        rabbit_label: "Rabbit drawn in glowing + $ @ characters",
     },
     about: {
         label: "[ 01_about_me ]",
@@ -132,6 +133,9 @@ const en = {
         terminal_label: "wasm build",
         terminal_cta: "View release",
         terminal_note: "Click the terminal to play — keyboard and mouse go straight to the program",
+        terminal_aria: "{{title}} terminal",
+        terminal_lock: "Lock",
+        terminal_unlock: "Unlock",
         article_empty: "No write-up for this project yet.",
         pager_label: "More projects",
         previous_aria: "Previous project: {{title}}",
@@ -139,8 +143,25 @@ const en = {
         frame: {
             waiting: "waiting for demo session",
             loading: "loading {{host}}",
+            starting: "starting {{host}}",
             ready: "ready",
+            failed: "demo didn't load",
+            failed_note: "{{host}} didn't respond in time. Try again or open it in a new tab.",
+            terminal_failed: "terminal didn't start",
+            terminal_failed_note: "The WebAssembly build didn't load in time. Try again or open the release.",
+            retry: "[ retry ]",
+            open: "[ open_in_new_tab ]",
         },
+    },
+    not_found: {
+        output: "cd: {{path}}: no such file or directory",
+        title: "This page doesn't exist.",
+        home: "[ go_home ]",
+    },
+    route_error: {
+        output: "error: the page crashed while rendering",
+        title: "Something broke on this page.",
+        reload: "[ reload ]",
     },
     intro: {
         gloss: "[French: Rabbit]",

@@ -1,0 +1,5 @@
+const DEMO_TIMEOUT_EVENT = "demo_load_timed_out";
+const RENDER_ERROR_EVENT = "render_error";
+const MAX_MESSAGE_LENGTH = 300;
+
+export { DEMO_TIMEOUT_EVENT, MAX_MESSAGE_LENGTH, RENDER_ERROR_EVENT };

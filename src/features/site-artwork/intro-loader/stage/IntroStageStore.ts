@@ -5,6 +5,7 @@ class IntroStageStore {
     #snapshot: IntroSnapshot;
     #rabbitProgress = 0;
     #rabbitCanvas: HTMLCanvasElement | null = null;
+    #isRabbitFailed = false;
 
     readonly #listeners = new Set<() => void>();
     readonly #targets = new Map<IntroTargetRole, HTMLElement>();
@@ -46,6 +47,15 @@ class IntroStageStore {
 
         this.#rabbitCanvas = canvas;
         this.#rabbitProgress = 1;
+    };
+
+    readonly markRabbitFailed = (): void => {
+        this.#isRabbitFailed = true;
+        this.#rabbitProgress = 1;
+    };
+
+    readonly isRabbitSettled = (): boolean => {
+        return this.#rabbitCanvas !== null || this.#isRabbitFailed;
     };
 
     readonly getRabbitProgress = (): number => {

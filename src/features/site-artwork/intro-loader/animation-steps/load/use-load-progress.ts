@@ -37,7 +37,7 @@ const useLoadProgress = (): UseLoadProgressReturn => {
     const trackSignals = useLoadSignals();
 
     const loadTarget = useCallback(({ areFontsReady, isPageLoaded }: LoadSignals, elapsed: number): LoadTarget => {
-        const isRabbitReady = !stage || stage.getRabbitCanvas() !== null;
+        const isRabbitReady = !stage || stage.isRabbitSettled();
         const isDone = elapsed > LOAD_TIMEOUT_MS || (isRabbitReady && areFontsReady && isPageLoaded);
         if (isDone) {
             return { isDone, target: 1 };
