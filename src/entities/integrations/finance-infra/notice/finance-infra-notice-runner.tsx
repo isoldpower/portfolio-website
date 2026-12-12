@@ -10,7 +10,7 @@ const PIXEL_STEP_SECONDS = RUNNER_CYCLE_SECONDS / RUNNER_PIXEL_COUNT;
 type FinanceInfraNoticeRunnerProps = Record<never, never>;
 
 const FinanceInfraNoticeRunner: FC<FinanceInfraNoticeRunnerProps> = () => (
-    <span aria-hidden="true" className="flex h-lh items-center gap-1 pt-2">
+    <span aria-hidden="true" className="flex h-lh items-center gap-1">
         {range(RUNNER_PIXEL_COUNT).map((pixelIndex) => (
             <span
                 key={pixelIndex}

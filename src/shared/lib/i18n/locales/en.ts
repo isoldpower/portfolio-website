@@ -84,7 +84,7 @@ const en = {
             note_many: "{{amount}} LOCATIONS EXPLORED",
             note_other: "{{amount}} LOCATIONS EXPLORED",
         },
-        hint: "scroll to make the rabbit jump ↓",
+        hint: "scroll ↓ or press ← → to make the rabbit jump",
         hint_done: "run complete",
         skip: "[[skip_to_projects]]",
     },

@@ -7,6 +7,7 @@ import { FINISH_TOLERANCE } from "./constants.ts";
 import { cameraTravelEnd, jumpAt, runDistanceAt } from "./geometry/journey-geometry.ts";
 import { useRabbitMotion } from "./motion/use-rabbit-motion.ts";
 import { useJourneyJump } from "./navigation/use-journey-jump.ts";
+import { useJourneyKeys } from "./navigation/use-journey-keys.ts";
 import { useJourneyState } from "./state/use-journey-state.ts";
 import { useJourneyTimeline } from "./timeline/use-journey-timeline.ts";
 
@@ -54,6 +55,8 @@ const useJourneyScroll = ({ stageRef, stopCount }: UseJourneyScrollParams): UseJ
         onTeardown: stopRabbit,
     });
     const jumpToStop = useJourneyJump({ scrollTriggerRef, stopCount });
+
+    useJourneyKeys({ scrollTriggerRef, stopCount });
 
     return useMemo(() => {
         return { journeyState, jumpToStop };

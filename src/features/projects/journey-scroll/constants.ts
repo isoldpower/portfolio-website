@@ -80,6 +80,17 @@ const SNAP_SETTINGS = {
     inertia: false,
 } as const;
 const LANDING_OVERSHOOT = 8;
+const KEY_ACTIVE_VIEWPORT_SHARE = 0.5;
+const KEY_SCROLL_SPEED = 520;
+const KEY_SCROLL_RAMP_MS = 160;
+const KEY_TAP_DISTANCE = 60;
+const JOURNEY_KEY_STEPS: Readonly<Partial<Record<string, number>>> = {
+    ArrowLeft: -1,
+    ArrowRight: 1,
+    KeyA: -1,
+    KeyD: 1,
+};
+const TYPING_TARGETS = "input, textarea, select, [contenteditable]:not([contenteditable='false'])";
 
 const START_FADE = [0.003, 0.02] as const;
 const FINISH_FADE = [0.975, 0.995] as const;
@@ -165,6 +176,11 @@ export {
     HOP_RISE_EASE,
     HOP_TWEENS,
     INITIAL_JOURNEY_STATE,
+    JOURNEY_KEY_STEPS,
+    KEY_ACTIVE_VIEWPORT_SHARE,
+    KEY_SCROLL_RAMP_MS,
+    KEY_SCROLL_SPEED,
+    KEY_TAP_DISTANCE,
     LANDING_OVERSHOOT,
     LEAP_APEX_POINT,
     LEAP_DISTANCE,
@@ -205,5 +221,6 @@ export {
     TOWER_HEADROOM,
     TRAVEL_LENGTH,
     TUNNEL_EASE,
+    TYPING_TARGETS,
     VIEW_DIM,
 };

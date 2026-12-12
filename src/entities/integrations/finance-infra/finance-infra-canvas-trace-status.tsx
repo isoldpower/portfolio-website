@@ -24,7 +24,7 @@ type FinanceInfraCanvasTraceStatusObject = FC<FinanceInfraCanvasTraceStatusProps
 };
 
 const FinanceInfraCanvasTraceStatus: FinanceInfraCanvasTraceStatusObject = ({ children }) => (
-    <Text size="sm" className="flex min-h-10 items-start gap-2" aria-live="polite">
+    <Text size="xs" className="flex min-w-0 items-center gap-2" aria-live="polite">
         {children}
     </Text>
 );

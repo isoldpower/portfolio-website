@@ -8,7 +8,7 @@ interface FinanceInfraTraceStatusBodyProps {
 }
 
 const FinanceInfraTraceStatusBody: FC<FinanceInfraTraceStatusBodyProps> = ({ children }) => (
-    <PlainText className="flex min-w-0 flex-col">{children}</PlainText>
+    <PlainText className="flex min-w-0 items-baseline gap-3">{children}</PlainText>
 );
 
 FinanceInfraTraceStatusBody.displayName = "FinanceInfraTraceStatusBody";

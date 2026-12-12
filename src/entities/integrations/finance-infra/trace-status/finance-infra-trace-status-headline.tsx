@@ -23,7 +23,7 @@ const FinanceInfraTraceStatusHeadline: FC<FinanceInfraTraceStatusHeadlineProps> 
     const { flow } = useFinanceInfraCanvas();
 
     return (
-        <Text tone="accent">
+        <Text tone="accent" className="shrink-0 whitespace-nowrap">
             {STATUS_HEADLINES[flow.status]}
             {children}
         </Text>

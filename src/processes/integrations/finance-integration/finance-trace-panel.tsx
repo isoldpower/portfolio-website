@@ -53,7 +53,7 @@ const FinanceTracePanel: FC<FinanceTracePanelProps> = ({ drawerSlot }) => {
                 <FinanceInfraCanvasProvider topology={protectedTopology}>
                     <Disclosure>
                         <Disclosure.Header>
-                            <Disclosure.Trigger ref={triggerRef}>
+                            <Disclosure.Trigger ref={triggerRef} className="min-h-11 px-3 py-2">
                                 <TraceStatusLine />
                             </Disclosure.Trigger>
                             <TraceDeliveryNote />
