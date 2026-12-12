@@ -3,7 +3,13 @@ import type { Translation } from "../types.ts";
 
 const ru: Translation = {
     meta: {
-        title: "Портфолио",
+        title: "Nikita Lapin — Fullstack-разработчик",
+        site_name: "Nikita Lapin",
+        description: "Портфолио Nikita Lapin, fullstack-разработчика: живые демо проектов, опыт работы и контакты.",
+        project_title: "{{title}} | Nikita Lapin",
+        project_description: "{{title}} — проект Nikita Lapin, fullstack-разработчика. Попробуй живое демо и узнай, как он устроен.",
+        not_found_title: "Страница не найдена | Nikita Lapin",
+        job_title: "Fullstack-разработчик",
     },
     home: {
         projects_list: "Список проектов"

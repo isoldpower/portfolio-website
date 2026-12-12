@@ -1,6 +1,12 @@
 const en = {
     meta: {
-        title: "Portfolio",
+        title: "Nikita Lapin — Fullstack Developer",
+        site_name: "Nikita Lapin",
+        description: "Portfolio of Nikita Lapin, a fullstack developer: playable project demos, work experience and contacts.",
+        project_title: "{{title}} | Nikita Lapin",
+        project_description: "{{title}} — a project by Nikita Lapin, fullstack developer. Try the live demo and read how it was built.",
+        not_found_title: "Page not found | Nikita Lapin",
+        job_title: "Fullstack Developer",
     },
     home: {
         projects_list: "Projects"
