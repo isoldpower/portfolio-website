@@ -50,7 +50,7 @@ const JourneySceneRabbit: FC<JourneySceneRabbitProps> = ({ label, pullLabel, hop
                 role="img"
                 aria-label={label}
                 className={cn(
-                    "peer/rabbit group/rabbit absolute bottom-2.5 left-[22%] h-20 w-24 origin-bottom",
+                    "peer/rabbit group/rabbit absolute bottom-2.5 left-[calc(22%_+_round(var(--journey-lead),2px))] h-20 w-24 origin-bottom",
                     "in-data-[direction=backward]:not-data-[pose=carrot]:-scale-x-100",
                     "[translate:0_round(calc(var(--journey-dig)*var(--dig-depth)*1px_-_var(--journey-hop)*var(--hop-height)*1px),2px)]",
                     "motion-safe:data-[landing=true]:animate-journey-land"
@@ -100,7 +100,7 @@ const JourneySceneRabbit: FC<JourneySceneRabbitProps> = ({ label, pullLabel, hop
                 aria-label={pullLabel}
                 onClick={onPull}
                 className={cn(
-                    "pointer-events-auto absolute bottom-2.5 left-[22%] hidden h-20 w-24",
+                    "pointer-events-auto absolute bottom-2.5 left-[calc(22%_+_round(var(--journey-lead),2px))] hidden h-20 w-24",
                     "peer-data-[pose=carrot]/rabbit:peer-data-[carrot=buried]/rabbit:block"
                 )}
             />

@@ -13,7 +13,7 @@ const FinanceInfraTraceStatusNarrative: FC = () => {
     }
 
     return (
-        <Text tone="muted" truncate title={flow.narrative}>
+        <Text tone="muted" truncate className="min-w-0" title={flow.narrative}>
             {flow.narrative}
         </Text>
     );

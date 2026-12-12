@@ -26,7 +26,10 @@ function GlobalLayout({ children }: Readonly<PropsWithChildren<object>>) {
                     <SiteHeader />
                 </div>
             </AnimationComposer>
-            <DefaultGutter element="main" className="relative layer-content">
+            <DefaultGutter
+                element="main"
+                className="relative layer-content min-h-[calc(100svh-var(--spacing-header)-var(--spacing-footer))]"
+            >
                 {children}
             </DefaultGutter>
             <AnimationComposer>

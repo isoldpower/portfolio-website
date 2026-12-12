@@ -23,7 +23,7 @@ const JourneySceneHills: FC<JourneySceneHillsProps> = ({ src, height, parallax }
         <div
             className={cn(
                 "absolute inset-x-0 bottom-0 bg-repeat-x",
-                "[background-position-x:round(calc(var(--journey-cam)*var(--parallax)*-1px),2px)]"
+                "[background-position-x:round(calc(var(--journey-view)*var(--parallax)*-1),2px)]"
             )}
             style={style}
         />

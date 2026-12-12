@@ -35,7 +35,7 @@ const JourneySceneLayer: FC<JourneySceneLayerProps> = ({
         <div
             className={cn(
                 "absolute top-0 left-0 bg-repeat-x [image-rendering:pixelated]",
-                "[background-position-x:round(calc(var(--journey-cam)*var(--parallax)*-1px),2px)]",
+                "[background-position-x:round(calc(var(--journey-view)*var(--parallax)*-1),2px)]",
                 isWide ? "w-[calc(100%+1792px)]" : "right-0",
                 className
             )}

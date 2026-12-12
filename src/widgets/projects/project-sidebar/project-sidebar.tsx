@@ -2,6 +2,7 @@ import { ProjectPage } from "@entities/projects/project-page";
 import { ProjectRepoCard } from "@entities/projects/project-repo-card";
 import { useLocalize } from "@features/localization/localized-value";
 import { useRepoCards } from "@features/projects/source-repos";
+import { CollapsibleSidebarSection } from "./card-item/collapsible-sidebar-section.tsx";
 import { ProjectCard } from "./card-item/project-card.tsx";
 import { ProjectDescriptionGroup } from "./card-item/project-description-group.tsx";
 
@@ -32,9 +33,9 @@ function ProjectSidebar({ project }: ProjectSidebarProps) {
             <ProjectDescriptionGroup project={project} />
             {reflection && (
                 <ProjectPage.SidebarGroup>
-                    <ProjectPage.SidebarSection title="_t(project.reflection)">
+                    <CollapsibleSidebarSection title="_t(project.reflection)">
                         {reflection}
-                    </ProjectPage.SidebarSection>
+                    </CollapsibleSidebarSection>
                 </ProjectPage.SidebarGroup>
             )}
         </ProjectPage.Sidebar>

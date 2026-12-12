@@ -26,14 +26,14 @@ const HomePage: ClientLayoutPage<HomePageData> = ({
             <ShowWhen when={about}>
                 {(about) => <AboutSection profile={about} />}
             </ShowWhen>
-            <ShowWhen when={experience}>
-                {(experience) => <ExperienceSection section={experience} />}
-            </ShowWhen>
             <ShowWhen when={journey.stops.length > 0}>
                 <PortfolioSection journey={journey} />
             </ShowWhen>
             <ShowWhen when={projects.length > 0}>
                 <ProjectBrowserSection projects={projects} />
+            </ShowWhen>
+            <ShowWhen when={experience}>
+                {(experience) => <ExperienceSection section={experience} />}
             </ShowWhen>
             <ShowWhen when={contacts.length > 0}>
                 <ContactsSection contacts={contacts} />

@@ -1,5 +1,6 @@
 import { useCallback } from "react";
 
+import { gsap } from "@shared/lib/gsap";
 import { range } from "@shared/lib/utilities";
 
 import {
@@ -10,7 +11,15 @@ import {
     RUN_LEG,
     TRAVEL_LENGTH
 } from "../constants.ts";
-import { cameraTravelEnd, jumpEnd, jumpStart, runDistanceAt, stopHoldEnd, stopHoldStart } from "../geometry/journey-geometry.ts";
+import {
+    cameraTravelEnd,
+    finishRunDistance,
+    jumpEnd,
+    jumpStart,
+    runDistanceAt,
+    stopHoldEnd,
+    stopHoldStart
+} from "../geometry/journey-geometry.ts";
 
 import type { JourneyTimelineContext, JourneyTweenBuilder, JumpVariableTween } from "../types.ts";
 
@@ -91,6 +100,7 @@ const useJumpTweens = (isReducedMotion: boolean): UseJumpTweensReturn => {
     }, [addJumpVariable]);
 
     return useCallback((timelineContext) => {
+        gsap.set(timelineContext.frameElement, { "--journey-cam-end": finishRunDistance(timelineContext.stopCount) });
         range(timelineContext.stopCount + 1).forEach((jumpIndex) => {
             addRun(timelineContext, jumpIndex);
             addTunnel(timelineContext, jumpIndex);

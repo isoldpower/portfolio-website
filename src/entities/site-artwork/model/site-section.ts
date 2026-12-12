@@ -1,8 +1,8 @@
 const SITE_SECTIONS = [
     "about",
-    "experience",
     "portfolio",
     "project-browser",
+    "experience",
     "contacts"
 ] as const;
 

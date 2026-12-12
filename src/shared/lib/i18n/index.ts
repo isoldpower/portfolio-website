@@ -1,4 +1,8 @@
+export { createLocaleRewrite } from "./locale-rewrite.ts";
 export { persistLocale } from "./persist-locale.ts";
+export { formatMessage, resolveTranslation } from "./resolve-translation.ts";
+export { serializeLocaleCookie } from "./locale-cookie.ts";
+export { localizePath, readPathLocale, readSearchLocale, stripFallbackPrefix, stripPathLocale } from "./locale-path.ts";
 export { TRANSLATION_RESOURCES, mergeTranslationResources } from "./resources.ts";
 export {
     FALLBACK_LOCALE,

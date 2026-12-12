@@ -13,7 +13,7 @@ const JourneySceneWorld: FC<JourneySceneWorldProps> = ({ className, children }) 
         <div
             aria-hidden="true"
             className={cn(
-                "pointer-events-none absolute left-[22%] [translate:round(calc(var(--journey-cam)*-1px),2px)_0]",
+                "pointer-events-none absolute left-[22%] [translate:round(calc(var(--journey-view)*-1),2px)_0]",
                 className
             )}
         >

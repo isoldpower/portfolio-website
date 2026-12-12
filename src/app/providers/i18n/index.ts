@@ -1,5 +1,5 @@
 export { createInternationalizationInstance } from "./create-instance.ts";
 export { InternationalizationProvider } from "./i18n-provider.tsx";
-export { resolveLocale } from "./resolve-locale";
+export { readLocaleCookie } from "./read-locale-cookie.ts";
 
 export type { InternationalizationProviderProps } from "./types.ts";

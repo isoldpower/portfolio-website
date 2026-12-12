@@ -235,6 +235,11 @@
         @apply bg-accent/30 text-highlight;
     }
 
+    :focus-visible {
+        outline: 1px dashed var(--color-accent);
+        outline-offset: 2px;
+    }
+
     @media (prefers-reduced-motion: reduce) {
         *,
         *::before,
@@ -245,6 +250,13 @@
             scroll-behavior: auto !important;
         }
     }
+}
+
+@utility journey-camera {
+    container-type: inline-size;
+    --journey-span: calc(100cqw + (var(--journey-inset) + var(--journey-inset-end)) * 1px / var(--journey-fit));
+    --journey-lead: max(0px, var(--journey-cam) * 1px - var(--journey-cam-end) * 1px + var(--journey-span) * 0.28 - 48px);
+    --journey-view: calc(var(--journey-cam) * 1px - var(--journey-lead));
 }
 
 @utility terminal-theme {

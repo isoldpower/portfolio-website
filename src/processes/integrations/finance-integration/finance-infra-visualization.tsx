@@ -17,7 +17,7 @@ const FinanceInfraVisualization: FC<PropsWithChildren> = ({
 
     return (
         <div>
-            <div className="mb-4">
+            <div className="mb-3">
                 {isTracePanelFitting ? <FinanceTracePanel drawerSlot={drawerSlot} /> : <TraceDesktopNotice />}
             </div>
             {children}

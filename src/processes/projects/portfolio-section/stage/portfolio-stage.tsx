@@ -14,7 +14,11 @@ function PortfolioStage() {
     const { stageRef } = useJourney();
 
     return (
-        <JourneyStage ref={stageRef} aria-label={t("journey.region_label")}>
+        <JourneyStage
+            ref={stageRef}
+            aria-label={t("journey.region_label")}
+            aria-keyshortcuts="ArrowLeft ArrowRight A D"
+        >
             <JourneyScenery />
             <JourneyHud />
             <JourneyCheckpoints />

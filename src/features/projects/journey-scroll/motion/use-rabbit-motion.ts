@@ -25,6 +25,11 @@ interface RabbitElements {
     miniRabbitElement: HTMLElement | undefined;
 }
 
+interface CachedRabbitElements {
+    selectElements: JourneySelector;
+    elements: RabbitElements;
+}
+
 interface UseRabbitMotionReturn {
     moveRabbit: (motionFrame: RabbitMotionFrame) => void;
     stopRabbit: () => void;
@@ -36,12 +41,14 @@ const useRabbitMotion = (): UseRabbitMotionReturn => {
     const idleTimeout = useTimeout();
     const lastRunDistance = useRef<number | null>(null);
     const strideDistance = useRef(0);
+    const cachedElements = useRef<CachedRabbitElements | null>(null);
 
     const stopRabbit = useCallback(() => {
         idleTimeout.cancel();
         currentPose.current = "idle";
         lastRunDistance.current = null;
         strideDistance.current = 0;
+        cachedElements.current = null;
     }, [idleTimeout]);
 
     const advanceStride = useCallback((runDistance: number): number => {
@@ -59,13 +66,26 @@ const useRabbitMotion = (): UseRabbitMotionReturn => {
         return selectElements(selector).find(isHtmlElement);
     }, []);
 
-    const findRabbitElements = useCallback((selectElements: JourneySelector): RabbitElements => {
+    const queryRabbitElements = useCallback((selectElements: JourneySelector): RabbitElements => {
         return {
             rabbitElement: findHtmlElement(selectElements, '[data-journey="rabbit"]'),
             runStripElement: findHtmlElement(selectElements, '[data-journey="rabbit-run"]'),
             miniRabbitElement: findHtmlElement(selectElements, '[data-journey="mini-rabbit"]'),
         };
     }, [findHtmlElement]);
+
+    const findRabbitElements = useCallback((selectElements: JourneySelector): RabbitElements => {
+        const cached = cachedElements.current;
+        const isCacheFresh = cached?.selectElements === selectElements
+            && cached.elements.rabbitElement?.isConnected === true;
+        if (isCacheFresh) {
+            return cached.elements;
+        }
+
+        const elements = queryRabbitElements(selectElements);
+        cachedElements.current = { selectElements, elements };
+        return elements;
+    }, [queryRabbitElements]);
 
     const applyPose = useCallback((
         frameElement: HTMLElement,

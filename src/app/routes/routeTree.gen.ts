@@ -11,6 +11,7 @@
 import { Route as rootRouteImport } from './__root'
 import { Route as IndexRouteImport } from './index'
 import { Route as serverRoutesHealthzRouteImport } from './(server-routes)/healthz'
+import { Route as serverRoutesSitemapDotxmlRouteImport } from './(server-routes)/sitemap[.]xml'
 import { Route as ProjectsSlugRouteImport } from './projects.$slug'
 import { Route as serverProxyImagesSplatRouteImport } from './(server-proxy)/images.$'
 import { Route as serverProxyRemoteImagesHostSplatRouteImport } from './(server-proxy)/remote-images.$host.$'
@@ -26,6 +27,12 @@ const serverRoutesHealthzRoute = serverRoutesHealthzRouteImport.update({
   path: '/healthz',
   getParentRoute: () => rootRouteImport,
 } as any)
+const serverRoutesSitemapDotxmlRoute =
+  serverRoutesSitemapDotxmlRouteImport.update({
+    id: '/(server-routes)/sitemap.xml',
+    path: '/sitemap.xml',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const ProjectsSlugRoute = ProjectsSlugRouteImport.update({
   id: '/projects/$slug',
   path: '/projects/$slug',
@@ -52,6 +59,7 @@ const serverProxyWasmOwnerRepoTagArtifactRoute =
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/healthz': typeof serverRoutesHealthzRoute
+  '/sitemap.xml': typeof serverRoutesSitemapDotxmlRoute
   '/projects/$slug': typeof ProjectsSlugRoute
   '/images/$': typeof serverProxyImagesSplatRoute
   '/remote-images/$host/$': typeof serverProxyRemoteImagesHostSplatRoute
@@ -60,6 +68,7 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/healthz': typeof serverRoutesHealthzRoute
+  '/sitemap.xml': typeof serverRoutesSitemapDotxmlRoute
   '/projects/$slug': typeof ProjectsSlugRoute
   '/images/$': typeof serverProxyImagesSplatRoute
   '/remote-images/$host/$': typeof serverProxyRemoteImagesHostSplatRoute
@@ -69,6 +78,7 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/(server-routes)/healthz': typeof serverRoutesHealthzRoute
+  '/(server-routes)/sitemap.xml': typeof serverRoutesSitemapDotxmlRoute
   '/projects/$slug': typeof ProjectsSlugRoute
   '/(server-proxy)/images/$': typeof serverProxyImagesSplatRoute
   '/(server-proxy)/remote-images/$host/$': typeof serverProxyRemoteImagesHostSplatRoute
@@ -79,6 +89,7 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/healthz'
+    | '/sitemap.xml'
     | '/projects/$slug'
     | '/images/$'
     | '/remote-images/$host/$'
@@ -87,6 +98,7 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/healthz'
+    | '/sitemap.xml'
     | '/projects/$slug'
     | '/images/$'
     | '/remote-images/$host/$'
@@ -95,6 +107,7 @@ export interface FileRouteTypes {
     | '__root__'
     | '/'
     | '/(server-routes)/healthz'
+    | '/(server-routes)/sitemap.xml'
     | '/projects/$slug'
     | '/(server-proxy)/images/$'
     | '/(server-proxy)/remote-images/$host/$'
@@ -104,6 +117,7 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   serverRoutesHealthzRoute: typeof serverRoutesHealthzRoute
+  serverRoutesSitemapDotxmlRoute: typeof serverRoutesSitemapDotxmlRoute
   ProjectsSlugRoute: typeof ProjectsSlugRoute
   serverProxyImagesSplatRoute: typeof serverProxyImagesSplatRoute
   serverProxyRemoteImagesHostSplatRoute: typeof serverProxyRemoteImagesHostSplatRoute
@@ -124,6 +138,13 @@ declare module '@tanstack/react-router' {
       path: '/healthz'
       fullPath: '/healthz'
       preLoaderRoute: typeof serverRoutesHealthzRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/(server-routes)/sitemap.xml': {
+      id: '/(server-routes)/sitemap.xml'
+      path: '/sitemap.xml'
+      fullPath: '/sitemap.xml'
+      preLoaderRoute: typeof serverRoutesSitemapDotxmlRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/projects/$slug': {
@@ -160,6 +181,7 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   serverRoutesHealthzRoute: serverRoutesHealthzRoute,
+  serverRoutesSitemapDotxmlRoute: serverRoutesSitemapDotxmlRoute,
   ProjectsSlugRoute: ProjectsSlugRoute,
   serverProxyImagesSplatRoute: serverProxyImagesSplatRoute,
   serverProxyRemoteImagesHostSplatRoute: serverProxyRemoteImagesHostSplatRoute,
@@ -171,10 +193,11 @@ export const routeTree = rootRouteImport
   ._addFileTypes<FileRouteTypes>()
 
 import type { getRouter } from '../../router.ts'
-import type { createStart } from '@tanstack/react-start'
+import type { startInstance } from '../../start.ts'
 declare module '@tanstack/react-start' {
   interface Register {
     ssr: true
     router: Awaited<ReturnType<typeof getRouter>>
+    config: Awaited<ReturnType<typeof startInstance.getOptions>>
   }
 }

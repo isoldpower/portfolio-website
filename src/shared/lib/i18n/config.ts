@@ -5,9 +5,9 @@ const SUPPORTED_LOCALES = [ "en", "ru" ] as const;
 
 const FALLBACK_LOCALE: Locale = "en";
 
-const LOCALE_COOKIE = "locale";
-
 const LOCALE_PARAM = "lang";
+
+const LOCALE_COOKIE = "locale";
 
 const LOCALE_COOKIE_MAX_AGE = 60 * 60 * 24 * 365;
 

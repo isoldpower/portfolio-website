@@ -1,3 +1,3 @@
-type FrameLoaderStage = "waiting" | "loading" | "ready";
+type FrameLoaderStage = "waiting" | "loading" | "starting" | "ready" | "failed";
 
 export type { FrameLoaderStage };

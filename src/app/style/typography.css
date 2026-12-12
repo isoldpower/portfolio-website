@@ -1,7 +1,7 @@
 @theme {
-    --font-sans: "Onest", ui-sans-serif, system-ui, sans-serif;
-    --font-mono: "IBM Plex Mono", Consolas, ui-monospace, monospace;
-    --font-display: "Noto Sans Mono", ui-monospace, monospace;
+    --font-sans: "Onest", "Onest Fallback", ui-sans-serif, system-ui, sans-serif;
+    --font-mono: "IBM Plex Mono", "IBM Plex Mono Fallback", Consolas, ui-monospace, monospace;
+    --font-display: "Noto Sans Mono", "Noto Sans Mono Fallback", ui-monospace, monospace;
     --font-display--font-variation-settings: "wdth" 68;
 
     --text-2xs: 0.625rem;

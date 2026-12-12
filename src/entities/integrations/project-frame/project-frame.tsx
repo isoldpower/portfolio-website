@@ -1,9 +1,11 @@
 import { cn } from "@shared/lib/utilities";
+import { ProjectFrameFailure } from "./failure/project-frame-failure.tsx";
 import { ProjectFrameStage } from "./layout/project-frame-stage.tsx";
 import { ProjectFrameLoaderBar } from "./loader/project-frame-loader-bar.tsx";
 import { ProjectFrameLoaderStage } from "./loader/project-frame-loader-stage.tsx";
 import { ProjectFrameLoader } from "./loader/project-frame-loader.tsx";
 
+import type { ProjectFrameFailureProps } from "./failure/project-frame-failure.tsx";
 import type { ProjectFrameStageProps } from "./layout/project-frame-stage.tsx";
 import type { ProjectFrameLoaderBarProps } from "./loader/project-frame-loader-bar.tsx";
 import type { ProjectFrameLoaderStageProps } from "./loader/project-frame-loader-stage.tsx";
@@ -18,6 +20,7 @@ type ProjectFrameObject = FC<ProjectFrameProps> & {
     Loader: FC<ProjectFrameLoaderProps>;
     LoaderBar: FC<ProjectFrameLoaderBarProps>;
     LoaderStage: FC<ProjectFrameLoaderStageProps>;
+    Failure: FC<ProjectFrameFailureProps>;
 };
 
 const ProjectFrame: ProjectFrameObject = (props) => {
@@ -36,6 +39,7 @@ ProjectFrame.Stage = ProjectFrameStage;
 ProjectFrame.Loader = ProjectFrameLoader;
 ProjectFrame.LoaderBar = ProjectFrameLoaderBar;
 ProjectFrame.LoaderStage = ProjectFrameLoaderStage;
+ProjectFrame.Failure = ProjectFrameFailure;
 ProjectFrame.displayName = "ProjectFrame";
 
 export { ProjectFrame };

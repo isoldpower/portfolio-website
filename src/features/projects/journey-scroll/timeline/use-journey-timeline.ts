@@ -30,18 +30,33 @@ const useJourneyTimeline = ({
 }: UseJourneyTimelineParams): UseJourneyTimelineReturn => {
     const scrollTriggerRef = useRef<ScrollTrigger | null>(null);
     const findStageElements = useTimelineStage(stageRef);
-    const scrollTriggerOf = useJourneyScrollTrigger({ stopCount, onScroll });
+    const scrollTriggerOf = useJourneyScrollTrigger({ stopCount });
     const addJourneyTweens = useJourneyTweens({ stopCount, isReducedMotion });
 
+    const reportProgress = useCallback((
+        { frameElement, selectElements }: JourneyStageElements,
+        journeyTimeline: gsap.core.Timeline
+    ) => {
+        onScroll({
+            frameElement,
+            selectElements,
+            scrollProgress: journeyTimeline.progress(),
+            scrollDirection: journeyTimeline.scrollTrigger?.direction ?? 1,
+        });
+    }, [onScroll]);
+
     const buildTimeline = useCallback((stageElements: JourneyStageElements): gsap.core.Timeline => {
-        const journeyTimeline = gsap.timeline({
+        const journeyTimeline: gsap.core.Timeline = gsap.timeline({
             defaults: TIMELINE_DEFAULTS,
             scrollTrigger: scrollTriggerOf(stageElements),
+            onUpdate: () => {
+                reportProgress(stageElements, journeyTimeline);
+            },
         });
 
         addJourneyTweens(journeyTimeline, stageElements);
         return journeyTimeline;
-    }, [scrollTriggerOf, addJourneyTweens]);
+    }, [scrollTriggerOf, addJourneyTweens, reportProgress]);
 
     const refreshAfterFonts = useCallback(() => {
         void document.fonts.ready.then(() => {

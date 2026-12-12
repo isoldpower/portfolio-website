@@ -7,6 +7,8 @@ import type { ButtonHTMLAttributes, FC } from "react";
 type JourneyButtonProps = ButtonHTMLAttributes<HTMLElement> & {
     as?: "a" | "button" | "span";
     href?: string;
+    target?: string;
+    rel?: string;
 };
 
 const JourneyButton: FC<JourneyButtonProps> = ({ as = "span", className, children, ...props }) => {

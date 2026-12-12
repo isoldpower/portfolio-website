@@ -11,7 +11,7 @@ const FinanceInfraTraceStatusDot: FC = () => {
     return (
         <span
             className={cn(
-                "mt-1.5 size-2 shrink-0",
+                "size-2 shrink-0",
                 resolveTraceStatusDotClass(flow.status)
             )}
         />

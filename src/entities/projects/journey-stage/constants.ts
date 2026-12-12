@@ -6,6 +6,7 @@ const INITIAL_FRAME_VARIABLES = {
     "--journey-inset": 0,
     "--journey-inset-end": 0,
     "--journey-cam": 0,
+    "--journey-cam-end": 1000000,
     "--journey-floor": 0,
     "--journey-hop": 0,
     "--journey-dig": 0,

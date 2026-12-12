@@ -37,9 +37,8 @@ const HeroIndexTable: HeroIndexTableObject = ({ className, ...props }) => {
     return (
         <div
             className={cn(
-                "mt-24 w-full max-w-[470px] border-b border-dashed border-extrude",
+                "mt-12 w-full max-w-[470px] border-b border-dashed border-extrude",
                 "font-mono text-md text-foreground max-xs:text-sm",
-                "md:mt-40 lg:mt-48",
                 className
             )}
             {...props}
