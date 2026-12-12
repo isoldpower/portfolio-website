@@ -2,7 +2,7 @@ import { useTranslation } from "react-i18next";
 
 import { LocaleTabs } from "@entities/localization/locale-tabs";
 import { SiteHeaderGroup, SiteHeaderShell, SiteNavigation } from "@entities/site-artwork/site-header";
-import { HeaderHomeLink, HeaderLocaleLink, HeaderSectionNavigation } from "@widgets/site-artwork/site-header";
+import { HeaderHomeLink, HeaderLocaleLink, HeaderMenu, HeaderSectionNavigation } from "@widgets/site-artwork/site-header";
 
 
 function SiteHeader() {
@@ -18,11 +18,12 @@ function SiteHeader() {
                     )}
                 </LocaleTabs>
             </SiteHeaderGroup>
-            <SiteNavigation aria-label={t("navigation.sections_label")}>
+            <SiteNavigation aria-label={t("navigation.sections_label")} className="max-sm:hidden">
                 {(section) => (
                     <HeaderSectionNavigation key={section} section={section} />
                 )}
             </SiteNavigation>
+            <HeaderMenu />
         </SiteHeaderShell>
     );
 }

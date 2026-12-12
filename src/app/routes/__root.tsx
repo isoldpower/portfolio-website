@@ -9,11 +9,11 @@ import { TRANSLATION_RESOURCES } from "@shared/lib/i18n";
 import type { RouterContext } from "@app/router-context.ts";
 
 
-const fontsCss = "https://fonts.googleapis.com/css2"
-    + "?family=Onest:wght@400;500;600;700;800"
-    + "&family=IBM+Plex+Mono:wght@400;600;700"
-    + "&family=Noto+Sans+Mono:wdth,wght@62.5..100,100..900"
-    + "&display=swap";
+const PRELOADED_FONTS = [
+    "/fonts/onest-latin-400-800.woff2",
+    "/fonts/ibm-plex-mono-latin-400.woff2",
+    "/fonts/noto-sans-mono-latin-520.woff2",
+] as const;
 
 
 export const Route = createRootRouteWithContext<RouterContext>()({
@@ -46,9 +46,13 @@ export const Route = createRootRouteWithContext<RouterContext>()({
             { rel: "icon", href: "/favicon.svg", type: "image/svg+xml" },
             { rel: "apple-touch-icon", href: "/apple-touch-icon.png" },
             { rel: "manifest", href: "/site.webmanifest" },
-            { rel: "preconnect", href: "https://fonts.googleapis.com" },
-            { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
-            { rel: "stylesheet", href: fontsCss, crossOrigin: "anonymous" },
+            ...PRELOADED_FONTS.map((href) => ({
+                rel: "preload",
+                href,
+                as: "font",
+                type: "font/woff2",
+                crossOrigin: "anonymous" as const,
+            })),
             { rel: "preload", href: mainCss, as: "style" },
             { rel: "stylesheet", href: mainCss },
         ]

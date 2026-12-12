@@ -16,6 +16,9 @@ const ru: Translation = {
         "project-browser": "проекты",
         contacts: "контакты",
         sections_label: "Разделы",
+        menu_open: "[ меню ]",
+        menu_close: "[ закрыть ]",
+        menu_prompt: "ls ~/разделы",
     },
     hero: {
         kicker: "[ кто_я ]",
@@ -129,6 +132,8 @@ const ru: Translation = {
         roles: "Роли",
         context: "Контекст",
         reflection: "Выводы",
+        read_more: "[ читать_дальше ]",
+        read_less: "[ свернуть ]",
         sources: "Исходный код",
         sources_aria: "Открыть репозиторий {{title}}",
         intro: {

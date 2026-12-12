@@ -2,5 +2,6 @@
 @import "tw-animate-css";
 @import "@wterm/dom/css" layer(components);
 
+@import "./fonts.css";
 @import "./typography.css";
 @import "./theme.css";

@@ -235,6 +235,11 @@
         @apply bg-accent/30 text-highlight;
     }
 
+    :focus-visible {
+        outline: 1px dashed var(--color-accent);
+        outline-offset: 2px;
+    }
+
     @media (prefers-reduced-motion: reduce) {
         *,
         *::before,

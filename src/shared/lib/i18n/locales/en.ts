@@ -13,6 +13,9 @@ const en = {
         "project-browser": "projects",
         contacts: "contacts",
         sections_label: "Sections",
+        menu_open: "[ menu ]",
+        menu_close: "[ close ]",
+        menu_prompt: "ls ~/sections",
     },
     hero: {
         kicker: "[ whoami ]",
@@ -126,6 +129,8 @@ const en = {
         roles: "Roles",
         context: "Context",
         reflection: "Reflection",
+        read_more: "[ read_more ]",
+        read_less: "[ collapse ]",
         sources: "Source code",
         sources_aria: "Open repository {{title}}",
         intro: {
