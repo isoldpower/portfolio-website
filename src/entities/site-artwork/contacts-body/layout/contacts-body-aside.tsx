@@ -10,7 +10,7 @@ const ContactsBodyAside: FC<ContactsBodyAsideProps> = ({ className, ...props }) 
         <div
             className={cn(
                 "col-span-12 flex justify-center pt-6",
-                "sm:col-span-5 sm:items-center sm:justify-end sm:self-stretch sm:pt-0 md:pr-8",
+                "sm:relative sm:top-14 sm:col-span-5 sm:justify-end sm:self-end sm:pt-0 md:pr-8",
                 className
             )}
             {...props}

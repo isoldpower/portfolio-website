@@ -68,6 +68,7 @@ const ru: Translation = {
         finish_marker: "Финиш",
         you_are_here: "Ты здесь",
         rabbit: "Пиксельный кролик-талисман",
+        rabbit_pull: "Помоги кролику вытащить морковку",
         explore: "Открыть проект",
         no_preview: "превью пока нет",
         start: {
@@ -115,7 +116,6 @@ const ru: Translation = {
         island_pull: "Помочь кролику вытащить морковку",
         island_title: "Морковка застряла.",
         island_done_title: "Вытащил!",
-        island_hint: "Нажми на меня!",
     },
     footer: {
         copyright: "© {{year}} nikita lapin — написано строка за строкой.",

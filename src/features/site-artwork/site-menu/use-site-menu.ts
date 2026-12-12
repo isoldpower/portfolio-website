@@ -59,13 +59,14 @@ const useSiteMenu = (): UseSiteMenuReturn => {
             return;
         }
 
-        const previousOverflow = document.body.style.overflow;
-        document.body.style.overflow = "hidden";
+        const root = document.documentElement;
+        const previousOverflow = root.style.overflow;
+        root.style.overflow = "hidden";
         document.addEventListener("keydown", handleKeyDown);
         focusFirstLink();
 
         return () => {
-            document.body.style.overflow = previousOverflow;
+            root.style.overflow = previousOverflow;
             document.removeEventListener("keydown", handleKeyDown);
         };
     }, [isOpen, handleKeyDown, focusFirstLink]);

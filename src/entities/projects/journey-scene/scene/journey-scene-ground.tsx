@@ -33,7 +33,7 @@ const JourneySceneGround: FC<JourneySceneGroundProps> = () => {
             <div
                 className={cn(
                     "absolute inset-x-0 bottom-0 bg-repeat-x [image-rendering:pixelated]",
-                    "[background-position-x:round(calc(var(--journey-cam)*-1px),2px)]"
+                    "[background-position-x:round(calc(var(--journey-view)*-1),2px)]"
                 )}
                 style={TILE_STYLE}
             />

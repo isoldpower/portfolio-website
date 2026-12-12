@@ -28,10 +28,19 @@ const localizePath = (pathname: string, locale: Locale): string => {
     return pathname === "/" ? `/${locale}` : `/${locale}${pathname}`;
 };
 
+const stripFallbackPrefix = (pathname: string): string | null => {
+    const [, firstSegment] = pathname.split("/");
+    if (firstSegment?.toLowerCase() !== FALLBACK_LOCALE) {
+        return null;
+    }
+
+    return stripPathLocale(pathname, FALLBACK_LOCALE);
+};
+
 const readSearchLocale = (search: unknown): Locale => {
     const value = (search as Record<string, unknown> | undefined)?.[LOCALE_PARAM];
 
     return typeof value === "string" && isSupportedLocale(value) ? value : FALLBACK_LOCALE;
 };
 
-export { localizePath, readPathLocale, readSearchLocale, stripPathLocale };
+export { localizePath, readPathLocale, readSearchLocale, stripFallbackPrefix, stripPathLocale };

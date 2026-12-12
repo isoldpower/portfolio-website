@@ -252,6 +252,13 @@
     }
 }
 
+@utility journey-camera {
+    container-type: inline-size;
+    --journey-span: calc(100cqw + (var(--journey-inset) + var(--journey-inset-end)) * 1px / var(--journey-fit));
+    --journey-lead: max(0px, var(--journey-cam) * 1px - var(--journey-cam-end) * 1px + var(--journey-span) * 0.28 - 48px);
+    --journey-view: calc(var(--journey-cam) * 1px - var(--journey-lead));
+}
+
 @utility terminal-theme {
     --term-bg: var(--color-background);
     --term-fg: var(--color-foreground);

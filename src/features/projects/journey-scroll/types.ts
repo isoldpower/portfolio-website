@@ -19,7 +19,7 @@ interface JumpState {
     progress: number;
 }
 
-type RabbitPose = "idle" | "run" | "rise" | "fall";
+type RabbitPose = "idle" | "run" | "rise" | "fall" | "carrot";
 
 interface FloorLayout {
     holeCenters: readonly number[];

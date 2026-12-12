@@ -65,6 +65,7 @@ const en = {
         finish_marker: "Finish",
         you_are_here: "You are here",
         rabbit: "Pixel rabbit mascot",
+        rabbit_pull: "Help the rabbit pull out the carrot",
         explore: "Explore project",
         no_preview: "no preview yet",
         start: {
@@ -112,7 +113,6 @@ const en = {
         island_pull: "Help the rabbit pull out the carrot",
         island_title: "Stuck carrot.",
         island_done_title: "Got it!",
-        island_hint: "Click me!",
     },
     footer: {
         copyright: "© {{year}} nikita lapin — built line by line.",

@@ -1,10 +1,8 @@
 import { ProjectPage } from "@entities/projects/project-page";
 import { ProjectRepoCard } from "@entities/projects/project-repo-card";
-import { useTranslation } from "react-i18next";
-
 import { useLocalize } from "@features/localization/localized-value";
 import { useRepoCards } from "@features/projects/source-repos";
-import { useTextCollapse } from "@features/projects/text-collapse";
+import { CollapsibleSidebarSection } from "./card-item/collapsible-sidebar-section.tsx";
 import { ProjectCard } from "./card-item/project-card.tsx";
 import { ProjectDescriptionGroup } from "./card-item/project-description-group.tsx";
 
@@ -19,8 +17,6 @@ function ProjectSidebar({ project }: ProjectSidebarProps) {
     const localize = useLocalize();
     const repoCards = useRepoCards(project.sourceRepos);
     const reflection = localize(project.story.reflection);
-    const reflectionCollapse = useTextCollapse();
-    const { t } = useTranslation();
 
     return (
         <ProjectPage.Sidebar>
@@ -37,22 +33,9 @@ function ProjectSidebar({ project }: ProjectSidebarProps) {
             <ProjectDescriptionGroup project={project} />
             {reflection && (
                 <ProjectPage.SidebarGroup>
-                    <ProjectPage.SidebarSection
-                        title="_t(project.reflection)"
-                        contentRef={reflectionCollapse.contentRef}
-                        contentId={reflectionCollapse.contentId}
-                        isClamped={!reflectionCollapse.isExpanded}
-                        action={reflectionCollapse.isOverflowing && (
-                            <ProjectPage.SidebarToggle
-                                aria-expanded={reflectionCollapse.isExpanded}
-                                aria-controls={reflectionCollapse.contentId}
-                                label={t(reflectionCollapse.isExpanded ? "project.read_less" : "project.read_more")}
-                                onClick={reflectionCollapse.toggle}
-                            />
-                        )}
-                    >
+                    <CollapsibleSidebarSection title="_t(project.reflection)">
                         {reflection}
-                    </ProjectPage.SidebarSection>
+                    </CollapsibleSidebarSection>
                 </ProjectPage.SidebarGroup>
             )}
         </ProjectPage.Sidebar>

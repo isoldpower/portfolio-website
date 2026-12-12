@@ -1,6 +1,8 @@
 import { useEffect, useState } from "react";
 import { I18nextProvider } from "react-i18next";
 
+import { persistLocale } from "@shared/lib/i18n";
+
 import { createInternationalizationInstance } from "./create-instance.ts";
 
 import type { InternationalizationProviderProps } from "./types.ts";
@@ -17,6 +19,8 @@ const InternationalizationProvider: FC<InternationalizationProviderProps> = ({
     });
 
     useEffect(() => {
+        persistLocale(locale);
+
         if (instance.language !== locale) {
             void instance.changeLanguage(locale);
         }

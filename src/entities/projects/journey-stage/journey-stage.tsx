@@ -41,7 +41,7 @@ const JourneyStage: JourneyStageObject = ({ className, children, ...props }) => 
             >
                 <div
                     className={cn(
-                        "absolute top-0 left-0 h-190 w-[calc(100%/var(--journey-fit))] origin-top-left",
+                        "journey-camera absolute top-0 left-0 h-190 w-[calc(100%/var(--journey-fit))] origin-top-left",
                         "scale-(--journey-fit) overflow-hidden py-8 font-mono text-accent",
                         "pr-[calc(var(--journey-inset-end)*1px/var(--journey-fit))]",
                         "pl-[calc(var(--journey-inset)*1px/var(--journey-fit))]"

@@ -15,6 +15,7 @@ interface RabbitMotionFrame {
     activeJump: JumpState | null;
     runDistance: number;
     scrollDirection: number;
+    isAtFinish: boolean;
     isAnimated: boolean;
 }
 
@@ -133,17 +134,21 @@ const useRabbitMotion = (): UseRabbitMotionReturn => {
             activeJump,
             runDistance,
             scrollDirection,
+            isAtFinish,
             isAnimated
         } = motionFrame;
         const rabbitElements = findRabbitElements(selectElements);
         const { rabbitElement, runStripElement, miniRabbitElement } = rabbitElements;
-        const restPose: RabbitPose = "idle";
+        const restPose: RabbitPose = isAtFinish ? "carrot" : "idle";
         const rabbitPose = isAnimated ? rabbitPoseOf(activeJump, scrollDirection) : restPose;
         const stripFrame = stripFrameOf(rabbitPose, advanceStride(runDistance));
 
         frameElement.dataset.direction = scrollDirection < 0 ? "backward" : "forward";
         applyStripFrame(runStripElement, stripFrame);
         applyLanding(rabbitElement, rabbitPose);
+        if (!isAtFinish) {
+            rabbitElement?.setAttribute("data-carrot", "buried");
+        }
 
         applyPose(frameElement, rabbitElement, rabbitPose);
         miniRabbitElement?.setAttribute("data-hop", String(isHopFrameOf(rabbitPose, stripFrame)));

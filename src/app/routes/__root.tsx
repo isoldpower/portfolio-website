@@ -1,9 +1,10 @@
 import { createRootRouteWithContext, redirect, retainSearchParams } from "@tanstack/react-router";
+import { readLocaleCookie } from "@app/providers/i18n";
 import { RootLayout } from "@app/root-layout.tsx";
 import mainCss from "@app/style/globals.css?url";
 import { resolveChoiceRequirement } from "@features/analytics/visitor-region";
 import { loadTranslationOverrides } from "@features/localization/translation-overrides";
-import { isSupportedLocale, LOCALE_PARAM, readSearchLocale, resolveTranslation } from "@shared/lib/i18n";
+import { FALLBACK_LOCALE, isSupportedLocale, LOCALE_PARAM, readSearchLocale, resolveTranslation } from "@shared/lib/i18n";
 
 import type { RouterContext } from "@app/router-context.ts";
 import type { Locale } from "@shared/lib/i18n";
@@ -19,8 +20,22 @@ const PRELOADED_FONTS = [
     "/fonts/noto-sans-mono-latin-520.woff2",
 ] as const;
 
+const UNCACHED_REDIRECT_HEADERS = {
+    "Cache-Control": "private, no-store",
+    "Vary": "Cookie",
+};
+
 const hasPublicLocaleParam = (publicHref: string): boolean => {
     return new URL(publicHref, "http://localhost").searchParams.has(LOCALE_PARAM);
+};
+
+const preferredLocaleOf = (search: RootSearch): Locale | null => {
+    if (search.lang) {
+        return null;
+    }
+
+    const cookieLocale = readLocaleCookie();
+    return cookieLocale && cookieLocale !== FALLBACK_LOCALE ? cookieLocale : null;
 };
 
 
@@ -42,6 +57,17 @@ export const Route = createRootRouteWithContext<RouterContext>()({
                 hash: location.hash,
                 replace: true,
                 statusCode: 301,
+            });
+        }
+
+        const preferredLocale = preferredLocaleOf(location.search);
+        if (preferredLocale) {
+            throw redirect({
+                to: location.pathname,
+                search: { ...location.search, lang: preferredLocale },
+                hash: location.hash,
+                replace: true,
+                headers: UNCACHED_REDIRECT_HEADERS,
             });
         }
 

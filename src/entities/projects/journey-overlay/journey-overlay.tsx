@@ -29,8 +29,8 @@ const JourneyOverlay: JourneyOverlayObject = ({ kind, isInteractive, children })
             inert={!isInteractive}
             className={cn(
                 "absolute top-67.5 right-[calc(var(--journey-inset-end)*1px/var(--journey-fit))]",
-                "left-[calc(var(--journey-inset)*1px/var(--journey-fit))]",
-                kind === "finish" && "flex flex-col items-center text-center opacity-0",
+                "left-[calc(var(--journey-inset)*1px/var(--journey-fit))] flex flex-col items-center text-center",
+                kind === "finish" && "opacity-0",
                 !isInteractive && "pointer-events-none"
             )}
         >

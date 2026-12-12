@@ -1,6 +1,8 @@
 import { ProjectPage } from "@entities/projects/project-page";
 import { useLocalize } from "@features/localization/localized-value";
 
+import { CollapsibleSidebarSection } from "./collapsible-sidebar-section.tsx";
+
 import type { FC } from "react";
 import type { ProjectDetails } from "@entities/projects/model";
 
@@ -17,14 +19,14 @@ const ProjectDescriptionGroup: FC<ProjectDescriptionGroupProps> = ({ project }) 
     return (roles || context) && (
         <ProjectPage.SidebarGroup>
             {roles && (
-                <ProjectPage.SidebarSection title="_t(project.roles)">
+                <CollapsibleSidebarSection title="_t(project.roles)">
                     {roles}
-                </ProjectPage.SidebarSection>
+                </CollapsibleSidebarSection>
             )}
             {context && (
-                <ProjectPage.SidebarSection title="_t(project.context)">
+                <CollapsibleSidebarSection title="_t(project.context)">
                     {context}
-                </ProjectPage.SidebarSection>
+                </CollapsibleSidebarSection>
             )}
         </ProjectPage.SidebarGroup>
     );

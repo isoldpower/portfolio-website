@@ -88,6 +88,8 @@ const JOURNEY_SPRITES = {
     oldTree: spriteUrl("meadow", "old-tree"),
     rabbitIdle: spriteUrl("rabbit-idle"),
     rabbitRun: spriteUrl("rabbit-run"),
+    rabbitCarrot: spriteUrl("rabbit-carrot"),
+    rabbitCarrotSuccess: spriteUrl("rabbit-carrot-success"),
 } as const;
 
 const FOREST_SPRITES: BackdropSprites = {

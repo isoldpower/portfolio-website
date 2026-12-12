@@ -1,5 +1,6 @@
 export { JourneyProvider } from "./context/journey-provider.tsx";
 export { useJourney } from "./context/use-journey.ts";
+export { useCarrotPull } from "./motion/use-carrot-pull.ts";
 export { useJourneyCheckpoints } from "./view/use-journey-checkpoints.ts";
 export { useJourneyHud } from "./view/use-journey-hud.ts";
 export { useJourneyMeadow } from "./view/use-journey-meadow.ts";
@@ -9,6 +10,7 @@ export { useJourneyTower } from "./view/use-journey-tower.ts";
 
 export type { JourneyProviderProps } from "./context/journey-provider.tsx";
 export type { UseJourneyReturn } from "./context/use-journey.ts";
+export type { UseCarrotPullReturn } from "./motion/use-carrot-pull.ts";
 export type { JourneyCheckpointView, UseJourneyCheckpointsReturn } from "./view/use-journey-checkpoints.ts";
 export type { UseJourneyHudReturn } from "./view/use-journey-hud.ts";
 export type { UseJourneyMeadowReturn } from "./view/use-journey-meadow.ts";
